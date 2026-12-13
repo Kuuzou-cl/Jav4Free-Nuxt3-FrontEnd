@@ -116,13 +116,14 @@ let videoPreview = "";
 const viewCategories = ref(false);
 const viewIdols = ref(false);
 
-const { data: dataCategories } = await useFetch('https://jav.souzou.dev/categories/v2');
+const api = useRuntimeConfig().public.apiBase;
+const { data: dataCategories } = await useFetch(api + '/categories/v2');
 const newSceneCategories = ref(dataCategories._rawValue.Categories);
 newSceneCategories._rawValue.forEach(element => {
     element.selected = false;
 });
 
-const { data: dataIdols } = await useFetch('https://jav.souzou.dev/idols/getAllv2');
+const { data: dataIdols } = await useFetch(api + '/idols/getAllv2');
 const newSceneIdols = ref(dataIdols._rawValue.Idols);
 newSceneIdols._rawValue.forEach(element => {
     element.selected = false;
@@ -153,7 +154,7 @@ const postScene = async () => {
         }
     });
 
-    const { data, error } = await useFetch('https://jav.souzou.dev/scenes/newScenev2', {
+    const { data, error } = await useFetch(api + '/scenes/newScenev2', {
         method: 'POST',
         headers: myHeaders,
         body: {

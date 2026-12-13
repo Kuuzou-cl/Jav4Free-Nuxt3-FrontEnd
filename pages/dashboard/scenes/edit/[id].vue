@@ -108,7 +108,8 @@ definePageMeta({
 const route = useRoute();
 let id = route.params.id;
 
-const { data: dataScene } = await useFetch('https://jav.souzou.dev/scenes/sceneIdv2?id=' + id);
+const api = useRuntimeConfig().public.apiBase;
+const { data: dataScene } = await useFetch(api + '/scenes/sceneIdv2?id=' + id);
 
 const videoPreviewMini = ref(0);
 
@@ -123,7 +124,7 @@ console.log(videoPreviewMini._rawValue.src);
 const viewCategories = ref(false);
 const viewIdols = ref(false);
 
-const { data: dataCategories } = await useFetch('https://jav.souzou.dev/categories/v2');
+const { data: dataCategories } = await useFetch(api + '/categories/v2');
 const newSceneCategories = ref(dataCategories._rawValue.Categories);
 newSceneCategories._rawValue.forEach(element => {
     if (dataScene._rawValue.Categories.find((objCategory) => objCategory.id === element.id)) {
@@ -133,7 +134,7 @@ newSceneCategories._rawValue.forEach(element => {
     }
 });
 
-const { data: dataIdols } = await useFetch('https://jav.souzou.dev/idols/getAllv2');
+const { data: dataIdols } = await useFetch(api + '/idols/getAllv2');
 const newSceneIdols = ref(dataIdols._rawValue.Idols);
 newSceneIdols._rawValue.forEach(element => {
     if (dataScene._rawValue.Categories.find((objCategory) => objCategory.id === element.id)) {
@@ -168,7 +169,7 @@ const postScene = async () => {
         }
     });
 
-    const { data, error } = await useFetch('https://jav.souzou.dev/scenes/updateScenev2', {
+    const { data, error } = await useFetch(api + '/scenes/updateScenev2', {
         method: 'PATCH',
         headers: myHeaders,
         body: {

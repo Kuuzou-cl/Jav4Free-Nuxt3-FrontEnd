@@ -1,7 +1,7 @@
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-13',
   devServer: {
-    port: 8080
+    port: 3000
   },
   app: {
     head: {

@@ -58,7 +58,8 @@ definePageMeta({
 const route = useRoute();
 let id = route.params.id;
 
-const {data : dataIdol} = await useFetch('https://jav.souzou.dev/idols/getIdolv2?id='+id);
+const api = useRuntimeConfig().public.apiBase;
+const {data : dataIdol} = await useFetch(api + '/idols/getIdolv2?id='+id);
 
 const imgCodePreview = ref(0);
 
@@ -78,7 +79,7 @@ const postIdol = async () => {
     const myHeaders = new Headers();
     myHeaders.append("authorization", cookieBearer);
 
-    const { data, error } = await useFetch('https://jav.souzou.dev/idols/updateIdolv2', {
+    const { data, error } = await useFetch(api + '/idols/updateIdolv2', {
         method: 'PATCH',
         headers: myHeaders,
         body: {

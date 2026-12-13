@@ -9,7 +9,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
         const myHeaders = new Headers();
         myHeaders.append("authorization", cookieToken.value);
 
-        const { data, error } = await useFetch('https://jav.souzou.dev/users/currentAlive', {
+        const { data, error } = await useFetch(config.public.apiBase + '/users/currentAlive', {
             method: 'POST',
             headers: myHeaders,
             body: { email: cookieEmail },

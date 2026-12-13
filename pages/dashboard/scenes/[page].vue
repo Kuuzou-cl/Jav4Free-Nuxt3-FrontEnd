@@ -112,7 +112,8 @@ if (page == null || page == "" || page < 1) {
     page = "1";
 }
 
-const { data: allScenes } = await useFetch('https://jav.souzou.dev/aws/stateFiles/scenes/?page=' + page);
+const api = useRuntimeConfig().public.apiBase;
+const { data: allScenes } = await useFetch(api + '/aws/stateFiles/scenes/?page=' + page);
 
 const nextClick = () => {
     let nextPage = '/dashboard/scenes/' + (parseInt(page) + 1) ;
