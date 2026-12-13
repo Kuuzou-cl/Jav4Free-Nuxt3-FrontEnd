@@ -1,4 +1,5 @@
 export default defineNuxtConfig({
+  compatibilityDate: '2026-12-13',
   devServer: {
     port: 8080
   },
@@ -22,6 +23,18 @@ export default defineNuxtConfig({
   modules: [
     '@nuxtjs/device'
   ],
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          // Bootstrap 5.3 todavía usa @import y funciones globales de Sass:
+          // silenciamos los avisos de deprecación de dependencias para mantener el log limpio.
+          quietDeps: true,
+          silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function']
+        }
+      }
+    }
+  },
   build: {
     transpile: [
       '@fortawesome/fontawesome-svg-core',

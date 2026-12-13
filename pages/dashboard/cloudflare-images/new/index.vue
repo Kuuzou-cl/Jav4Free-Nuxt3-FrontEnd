@@ -75,15 +75,15 @@ const postImage = async () => {
         headers: myHeaders
     })
 
-    console.log(getURL._value.Response.result.uploadURL);
+    console.log(getURL.value.Response.result.uploadURL);
 
-    if (!getURL._value.Response) {
+    if (!getURL.value.Response) {
         throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
     }
-    let urlToUpload = getURL._value.Response.result.uploadURL;
+    let urlToUpload = getURL.value.Response.result.uploadURL;
 
     const formdata = new FormData();
-    formdata.append("file", formFile._value.files[0], formFile._value.files[0].name);
+    formdata.append("file", formFile.value.files[0], formFile.value.files[0].name);
 
     const requestOptions = {
         method: "POST",
@@ -97,10 +97,10 @@ const postImage = async () => {
 
     const { data: getURLImage } = await useFetch(urlToUpload, requestOptions);
 
-    variantsURL = getURLImage._value.result.variants;
+    variantsURL = getURLImage.value.result.variants;
 
     console.log(variantsURL);
-    console.log(getURLImage._value.result.variants);
+    console.log(getURLImage.value.result.variants);
     renderComponent.value = true;
 }
 

@@ -59,11 +59,11 @@ const api = runtimeConfig.public.apiBase;
 
 const { data: getSearch } = await useFetch(api+'/search/userSearch?keyword=' + query + '&page=' + page);
 
-if (getSearch._value.Response == null) {
+if (getSearch.value.Response == null) {
     throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
 }
 
-const javbysearch = getSearch._value.Response;
+const javbysearch = getSearch.value.Response;
 
 useHead({
     title: '"' + query + '" | Jav4Free | Watch Adult Porn Videos ',

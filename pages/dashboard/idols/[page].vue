@@ -85,11 +85,11 @@ if (page == null || page == "" || page < 1) {
 
 const { data: getIdols } = await useFetch(api + '/idols/getidolbypage?page=' + page);
 
-if (getIdols._value.Response == null) {
+if (getIdols.value.Response == null) {
     throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
 }
 
-const idolsbypage = getIdols._value.Response;
+const idolsbypage = getIdols.value.Response;
 
 const nextClick = () => {
     let nextPage = '/dashboard/idols/' + (parseInt(page) + 1) ;

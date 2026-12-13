@@ -16,11 +16,11 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
             body: { email: cookieEmail },
 
         })
-        if (!data._value.alive || data._value.data.userAdmin == 0) {
+        if (!data.value.alive || data.value.data.userAdmin == 0) {
             return navigateTo('/');
         } else {
             const regexAdmin = new RegExp('^\/dashboard');
-            if (data._value.data.userAdmin == 1 && regexAdmin.test(to.path)) {
+            if (data.value.data.userAdmin == 1 && regexAdmin.test(to.path)) {
                 console.log("Entering protected route...");
             }else{
                 return navigateTo('/');

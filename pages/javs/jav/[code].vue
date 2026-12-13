@@ -50,13 +50,13 @@ if (!code || code.trim().length === 0) {
 const { data: getJav } = await useFetch(api + '/javs/getjavbycode?code=' + code);
 const { data: getrandomJavs } = await useFetch(api + '/javs/getrandom?limit=' + 8);
 
-if (!getJav._value.Response || !getrandomJavs._value.Response) {
+if (!getJav.value.Response || !getrandomJavs.value.Response) {
     console.log('NULL Jav');
     throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
 }
 
-let javData = getJav._value.Response;
-let randomJavData = getrandomJavs._value.Response;
+let javData = getJav.value.Response;
+let randomJavData = getrandomJavs.value.Response;
 
 //Set Meta
 useHead({

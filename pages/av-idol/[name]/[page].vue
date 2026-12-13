@@ -54,11 +54,11 @@ if (page == null || page == "" || page < 1) {
 
 const { data: getIdol } = await useFetch(api + '/idols/getjavbyidol?page=' + page + '&name=' + name);
 
-if (getIdol._value.Response == null) {
+if (getIdol.value.Response == null) {
     throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
 }
 
-const javsbyidol = getIdol._value.Response;
+const javsbyidol = getIdol.value.Response;
 
 useHead({
     title: name + " Porn Videos | Jav4Free",

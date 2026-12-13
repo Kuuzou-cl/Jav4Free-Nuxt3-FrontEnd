@@ -118,11 +118,11 @@ const { data: getCategories } = await useFetch(api + '/categories/getHotCategori
 const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + 12 + '&order=id');
 const { data: getIdols } = await useFetch(api + '/idols/getrandombylimit?limit=' + 6);
 
-let newestJavs = getnewestJavs._value.Response;
-let newestJavsbyId = getnewestJavsbyId._value.Response;
-let hotCategories = getCategories._value.Response;
-let latestHomeJavs = getJavs._value.Response;
-let randomIdols = getIdols._value.Response;
+let newestJavs = getnewestJavs.value.Response;
+let newestJavsbyId = getnewestJavsbyId.value.Response;
+let hotCategories = getCategories.value.Response;
+let latestHomeJavs = getJavs.value.Response;
+let randomIdols = getIdols.value.Response;
 
 for (let index = 0; index < newestJavsbyId.length; index++) {
   if (!newestJavs.find((obj) => obj.id === newestJavsbyId[index].id) && newestJavs.length < 4 ) {

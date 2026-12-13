@@ -4,7 +4,7 @@ $dark: #212121;
 $theme1: #33a8d1;
 $font-family-base: 'Raleway', sans-serif;
 //  Load bootstrap 5 style
-@import "node_modules/bootstrap/scss/bootstrap.scss";
+@import "bootstrap/scss/bootstrap";
 //  Load custom font
 @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@100;300;400;500;600;700&display=swap');
 

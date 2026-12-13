@@ -54,11 +54,11 @@ if (page == null || page == "" || page < 1) {
 
 const { data: CategoryData } = await useFetch(api + '/categories/getJavsByCategories?page=' + page + '&name=' + name);
 
-if (CategoryData._value.Response == null) {
+if (CategoryData.value.Response == null) {
     throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
 }
 
-const getJavs = CategoryData._value.Response;
+const getJavs = CategoryData.value.Response;
 
 
 useHead({

@@ -53,11 +53,11 @@ const api = runtimeConfig.public.apiBase;
 
 const { data: getIdols } = await useFetch(api + '/idols/getidolbypage?page=' + page);
 
-if (getIdols._value.Response == null) {
+if (getIdols.value.Response == null) {
     throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
 }
 
-const idolsbypage = getIdols._value.Response;
+const idolsbypage = getIdols.value.Response;
 
 useHead({
     title: "Search for your favorite Idol on Jav4Free | Japanese Adult Videos for Free",

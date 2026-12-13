@@ -79,8 +79,8 @@ if (cookieEmail.value != null && cookieToken.value != null) {
 
   })
 
-  if (data._value.alive) {
-    stateUser = data._value.alive
+  if (data.value.alive) {
+    stateUser = data.value.alive
   } else {
     stateUser = false;
     cookieEmail.value = null;

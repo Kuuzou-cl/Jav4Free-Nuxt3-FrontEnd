@@ -52,10 +52,10 @@ const api = runtimeConfig.public.apiBase;
 
 const { data: getCategories } = await useFetch(api + '/categories/getCategories');
 
-if (getCategories._value.Response == null) {
+if (getCategories.value.Response == null) {
     throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
 }
 
-const allCategories = getCategories._value.Response;
+const allCategories = getCategories.value.Response;
 
 </script>

@@ -16,7 +16,7 @@ export default defineNuxtPlugin(async (nuxtApp) => {
 
         })
 
-        console.log(data._value.alive)        
+        console.log(data.value.alive)        
     }else{
         console.log("not user log in!");
     }

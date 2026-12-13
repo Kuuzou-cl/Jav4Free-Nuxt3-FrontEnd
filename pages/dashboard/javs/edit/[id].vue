@@ -194,14 +194,14 @@ const { data: getJav } = await useFetch(api + '/javs/getjavbyid?id=' + id);
 const { data: getCategories } = await useFetch(api + '/categories/getCategories');
 const { data: getIdols } = await useFetch(api + '/idols/getIdols');
 
-if (!getJav._value.Response || !getCategories._value.Response || !getIdols._value.Response) {
+if (!getJav.value.Response || !getCategories.value.Response || !getIdols.value.Response) {
     console.log('NULL Jav');
     throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
 }
 
-let javData = getJav._value.Response;
-let categoriesData = getCategories._value.Response;
-let idolsData = getIdols._value.Response;
+let javData = getJav.value.Response;
+let categoriesData = getCategories.value.Response;
+let idolsData = getIdols.value.Response;
 
 let newJAVTitle = javData.title.replace(/'/g, '');
 let newJAVCode = javData.code;

@@ -61,8 +61,8 @@ if (cookieEmail.value != null && cookieToken.value != null) {
 
   })
 
-  if (data._value.alive) {
-    stateUser = data._value.alive
+  if (data.value.alive) {
+    stateUser = data.value.alive
 
     const { data } = await useFetch(api + '/javs/checkFavorite', {
       method: 'POST',
@@ -72,7 +72,7 @@ if (cookieEmail.value != null && cookieToken.value != null) {
       }
     });
 
-    favoriteState.value = data._value.Response;
+    favoriteState.value = data.value.Response;
 
   } else {
     stateUser = false;
@@ -106,7 +106,7 @@ const addFavorite = async () => {
     }
   });
 
-  favoriteState.value = dataUpdate._value.Response;
+  favoriteState.value = dataUpdate.value.Response;
 }
 
 const deleteFavorite = async () => {
@@ -131,7 +131,7 @@ const deleteFavorite = async () => {
     }
   });
 
-  favoriteState.value = dataUpdate._value.Response;
+  favoriteState.value = dataUpdate.value.Response;
 }
 
 </script>

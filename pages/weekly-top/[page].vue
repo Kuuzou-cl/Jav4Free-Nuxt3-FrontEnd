@@ -54,11 +54,11 @@ const api = runtimeConfig.public.apiBase;
 
 const { data: getJavs } = await useFetch(api + '/javs/getjavbyviews?page=' + page);
 
-if (getJavs._value.Response == null) {
+if (getJavs.value.Response == null) {
     throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
 }
 
-const javbypage = getJavs._value.Response;
+const javbypage = getJavs.value.Response;
 
 useHead({
     title: "Recently Videos | Jav4Free | Japanese Adult Videos for Free",
