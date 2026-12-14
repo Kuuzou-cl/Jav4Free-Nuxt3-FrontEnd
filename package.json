@@ -16,6 +16,7 @@
     "sass": "^1.109.0"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "@fortawesome/free-regular-svg-icons": "^7.3.1",

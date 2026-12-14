@@ -1,0 +1,136 @@
+// =============================================================================
+// Design tokens — Midnight Purple
+// Single source of truth: these Sass values feed Bootstrap's variables
+// (_bootstrap-theme.scss) and are emitted as CSS custom properties (:root),
+// which is what components use. See docs/DESIGN_SYSTEM.md.
+// =============================================================================
+
+// Color
+$color-bg: #0D0D12;
+$color-surface: #16161F;
+$color-surface-elevated: #22222E;
+$color-border: #292936;          // decorative only (1.35:1)
+$color-border-strong: #6B6B78;   // form controls: 3.7:1 on bg, 3.4:1 on surface (WCAG 1.4.11)
+
+$color-primary: #8B5CF6;         // fills only; as text it is 4.2:1 on surface
+$color-primary-hover: #A78BFA;   // hover lightens so dark text keeps AA (7.3:1)
+$color-primary-strong: #7C3AED;  // non-text accents only (indicators); dark text fails on it
+$color-primary-light: #A78BFA;   // links, accent text, focus ring (6.6–7.1:1)
+$color-on-primary: #09090B;      // 4.7:1 on primary, 7.3:1 on primary-hover
+
+$color-text: #F4F4F5;
+$color-text-secondary: #A1A1AA;
+$color-text-disabled: #71717A;
+
+$color-success: #22C55E;
+$color-warning: #F59E0B;
+$color-error: #EF4444;
+
+// Typography
+$font-family: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-size-base: 0.875rem; // 14px
+
+// Radius
+$radius-sm: 6px;
+$radius-button: 8px;
+$radius-card: 10px;
+$radius-modal: 12px;
+
+:root {
+    color-scheme: dark;
+
+    // Color
+    --color-bg: #{$color-bg};
+    --color-surface: #{$color-surface};
+    --color-surface-elevated: #{$color-surface-elevated};
+    --color-surface-hover: #{mix($color-surface-elevated, $color-surface, 50%)};
+    --color-border: #{$color-border};
+    --color-border-strong: #{$color-border-strong};
+    --color-overlay: rgb(9 9 11 / 72%);
+    --color-scrim: rgb(9 9 11 / 80%);
+
+    --color-primary: #{$color-primary};
+    --color-primary-hover: #{$color-primary-hover};
+    --color-primary-strong: #{$color-primary-strong};
+    --color-primary-light: #{$color-primary-light};
+    --color-primary-subtle: #{rgba($color-primary, 0.16)};
+    --color-on-primary: #{$color-on-primary};
+
+    --color-text: #{$color-text};
+    --color-text-secondary: #{$color-text-secondary};
+    --color-text-disabled: #{$color-text-disabled};
+
+    --color-success: #{$color-success};
+    --color-warning: #{$color-warning};
+    --color-error: #{$color-error};
+    --color-success-subtle: #{rgba($color-success, 0.14)};
+    --color-warning-subtle: #{rgba($color-warning, 0.14)};
+    --color-error-subtle: #{rgba($color-error, 0.14)};
+
+    // Typography
+    --font-family: #{$font-family};
+    --font-size-xs: 0.75rem;     // 12px
+    --font-size-sm: 0.8125rem;   // 13px
+    --font-size-base: 0.875rem;  // 14px
+    --font-size-md: 1rem;        // 16px
+    --font-size-lg: 1.125rem;    // 18px
+    --font-size-xl: 1.25rem;     // 20px
+    --font-size-2xl: 1.5rem;     // 24px
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --line-height-tight: 1.25;
+    --line-height-base: 1.5;
+
+    // Spacing (4px scale)
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+
+    // Radius
+    --radius-sm: #{$radius-sm};
+    --radius-button: #{$radius-button};
+    --radius-card: #{$radius-card};
+    --radius-modal: #{$radius-modal};
+    --radius-pill: 999px;
+
+    // Layout
+    --navbar-height: 64px;
+    --sidebar-width: 240px;
+    --sidebar-width-collapsed: 72px;
+    --content-max-width: 1600px;
+    --content-padding: var(--space-4);
+    --grid-gap: 16px;
+    --thumb-ratio: 16 / 9;
+    --control-height: 40px;
+    --control-height-sm: 32px;
+
+    // Motion
+    --duration-fast: 150ms;
+    --duration-base: 200ms;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+
+    // Elevation (used sparingly: menus and modals only)
+    --shadow-overlay: 0 12px 32px rgb(0 0 0 / 45%);
+
+    // Focus
+    --focus-ring-color: var(--color-primary-light);
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+
+    // Layers
+    --z-navbar: 1030;
+    --z-drawer: 1040;
+    --z-modal: 1055;
+
+    @media (min-width: 768px) {
+        --content-padding: var(--space-6);
+    }
+}

@@ -1,0 +1,183 @@
+// =============================================================================
+// Bootstrap 5.3 configured from the design tokens.
+// Only the modules the app uses are compiled. Bootstrap stays for the grid,
+// utilities and the modal/dropdown JS used by existing pages.
+// =============================================================================
+
+@import "bootstrap/scss/functions";
+
+// Theme
+$enable-dark-mode: false; // the app is dark-only: no duplicated [data-bs-theme] rules
+$enable-shadows: false;
+$enable-gradients: false;
+$enable-smooth-scroll: false;
+
+$primary: $color-primary;
+$secondary: $color-surface-elevated;
+$success: $color-success;
+$info: $color-primary-light;
+$warning: $color-warning;
+$danger: $color-error;
+$light: $color-text;
+$dark: $color-surface;
+
+$body-bg: $color-bg;
+$body-color: $color-text;
+$body-secondary-color: $color-text-secondary;
+$body-tertiary-color: $color-text-disabled;
+$border-color: $color-border;
+$headings-color: $color-text;
+$link-color: $color-primary-light;
+$link-hover-color: $color-text;
+$link-decoration: none;
+$min-contrast-ratio: 4.5;
+$color-contrast-dark: $color-on-primary;
+$color-contrast-light: $color-text;
+
+// Typography
+$font-family-sans-serif: $font-family;
+$font-size-root: 16px;
+$font-size-base: $font-size-base;
+$font-size-sm: 0.8125rem;
+$font-size-lg: 1rem;
+$h1-font-size: 1.5rem;
+$h2-font-size: 1.25rem;
+$h3-font-size: 1.125rem;
+$h4-font-size: 1rem;
+$h5-font-size: 0.875rem;
+$h6-font-size: 0.875rem;
+$headings-font-weight: 600;
+$headings-margin-bottom: 0;
+$paragraph-margin-bottom: 0;
+
+// Shape
+$border-radius: $radius-button;
+$border-radius-sm: $radius-sm;
+$border-radius-lg: $radius-card;
+$border-radius-xl: $radius-modal;
+
+// Grid
+$grid-gutter-width: 16px;
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1440px);
+
+// Focus: one visible outline everywhere (see _base.scss), no Bootstrap glow
+$focus-ring-width: 0;
+$focus-ring-opacity: 0;
+$input-btn-focus-width: 0;
+$input-btn-focus-box-shadow: none;
+$btn-focus-box-shadow: none;
+$btn-active-box-shadow: none;
+
+// Buttons
+$btn-padding-y: 0.5rem;
+$btn-padding-x: 1rem;
+$btn-font-weight: 500;
+$btn-border-radius: $radius-button;
+$btn-border-radius-sm: $radius-sm;
+$btn-border-radius-lg: $radius-button;
+$btn-transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+$btn-disabled-opacity: 0.5;
+
+// Forms
+$input-bg: $color-surface;
+$input-color: $color-text;
+$input-border-color: $color-border-strong;
+$input-focus-bg: $color-surface;
+$input-focus-color: $color-text;
+$input-focus-border-color: $color-primary-light;
+$input-placeholder-color: $color-text-disabled;
+$input-disabled-bg: $color-bg;
+$input-disabled-border-color: $color-border;
+$input-border-radius: $radius-button;
+$input-border-radius-sm: $radius-sm;
+$input-padding-y: 0.5625rem;
+$input-padding-x: 0.75rem;
+$form-label-font-weight: 500;
+$form-label-color: $color-text;
+$form-check-input-bg: $color-surface;
+$form-check-input-border: 1px solid $color-border-strong;
+$form-check-input-checked-bg-color: $color-primary;
+$form-check-input-checked-border-color: $color-primary;
+$form-select-indicator-color: $color-text-secondary;
+$form-file-button-bg: $color-surface-elevated;
+$form-file-button-color: $color-text;
+$form-file-button-hover-bg: $color-border;
+
+// Tables
+$table-color: $color-text;
+$table-bg: transparent;
+$table-border-color: $color-border;
+$table-hover-bg: rgba($color-text, 0.04);
+$table-striped-bg: rgba($color-text, 0.02);
+$table-cell-padding-y: 0.75rem;
+$table-cell-padding-x: 0.75rem;
+
+// Dropdowns
+$dropdown-bg: $color-surface-elevated;
+$dropdown-color: $color-text;
+$dropdown-border-color: $color-border;
+$dropdown-border-radius: $radius-card;
+$dropdown-link-color: $color-text;
+$dropdown-link-hover-color: $color-text;
+$dropdown-link-hover-bg: rgba($color-text, 0.06);
+$dropdown-link-active-color: $color-text;
+$dropdown-link-active-bg: rgba($color-primary, 0.16);
+$dropdown-dark-bg: $color-surface-elevated;
+$dropdown-dark-border-color: $color-border;
+$dropdown-dark-link-hover-bg: rgba($color-text, 0.06);
+$dropdown-dark-link-active-color: $color-text;
+$dropdown-dark-link-active-bg: rgba($color-primary, 0.16);
+$dropdown-padding-y: 0.375rem;
+$dropdown-item-padding-y: 0.5rem;
+$dropdown-item-padding-x: 0.75rem;
+$dropdown-box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+// Modal
+$modal-content-bg: $color-surface;
+$modal-content-color: $color-text;
+$modal-content-border-color: $color-border;
+$modal-content-border-radius: $radius-modal;
+$modal-header-border-color: $color-border;
+$modal-footer-border-color: $color-border;
+$modal-backdrop-bg: #09090B;
+$modal-backdrop-opacity: 0.8;
+$modal-inner-padding: 1.5rem;
+$modal-transition: transform 200ms ease;
+$modal-fade-transform: translate(0, 8px);
+$btn-close-color: $color-text;
+$btn-close-opacity: 0.7;
+$btn-close-hover-opacity: 1;
+$btn-close-focus-shadow: none;
+
+// Alerts (dashboard notifications)
+$alert-border-radius: $radius-card;
+
+$transition-fade: opacity 150ms linear;
+$transition-collapse: height 200ms ease;
+
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/utilities";
+
+@import "bootstrap/scss/root";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/modal";
+// Still used by the current navbar/cards; removed in later phases.
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+
+@import "bootstrap/scss/helpers";
+@import "bootstrap/scss/utilities/api";

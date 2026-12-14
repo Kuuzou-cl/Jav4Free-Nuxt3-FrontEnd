@@ -8,6 +8,8 @@ export default defineNuxtConfig({
       title: 'Jav4Free | Japanese Adult Videos for Free | Streaming Service',
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
+      htmlAttrs: { lang: 'en' },
+      meta: [{ name: 'theme-color', content: '#0D0D12' }],
       link: [{ rel: 'icon', type: 'image/png', href: '/faviconJ4F.ico' }],
       script: [{ src: 'https://cdn.fluidplayer.com/v3/current/fluidplayer.min.js' }]
     },
@@ -19,7 +21,8 @@ export default defineNuxtConfig({
       apiTokenCloudflare: process.env.API_TOKEN_CLOUDFLARE_IMAGES
     }
   },
-  css: ['~/assets/scss/main.scss', '~/assets/scss/main-mobile.scss', '@fortawesome/fontawesome-svg-core/styles.css'],
+  // Inter is self-hosted (no requests to Google Fonts); the variable font covers every weight.
+  css: ['@fontsource-variable/inter', '~/assets/scss/main.scss', '@fortawesome/fontawesome-svg-core/styles.css'],
   modules: [
     '@nuxtjs/device'
   ],
