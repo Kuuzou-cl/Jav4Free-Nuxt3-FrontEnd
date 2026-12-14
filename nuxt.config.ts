@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-13',
   devServer: {
@@ -24,7 +26,14 @@ export default defineNuxtConfig({
   // Inter is self-hosted (no requests to Google Fonts); the variable font covers every weight.
   css: ['@fontsource-variable/inter', '~/assets/scss/main.scss'],
   modules: [
-    '@nuxtjs/device'
+    '@nuxtjs/device',
+    // /design-system: component catalogue with synthetic data, registered in development only.
+    (_options, nuxt) => {
+      if (!nuxt.options.dev) return
+      nuxt.hook('pages:extend', (pages) => {
+        pages.push({ name: 'design-system', path: '/design-system', file: fileURLToPath(new URL('./dev/design-system.vue', import.meta.url)) })
+      })
+    }
   ],
   vite: {
     css: {

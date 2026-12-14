@@ -1,0 +1,59 @@
+// =============================================================================
+// Layout primitives shared by every page. Components style themselves (scoped);
+// only page-level structure lives here.
+// =============================================================================
+
+// Page container: fluid up to --content-max-width, padded by breakpoint.
+.page {
+    width: 100%;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: var(--space-6) var(--content-padding) var(--space-12);
+}
+
+.page-section + .page-section {
+    margin-top: var(--space-10);
+}
+
+// Video grid: 1 column on phones, 2–3 on tablets, 4–5 on desktop.
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 480px) and (max-width: 575.98px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+// Featured videos: wider cards.
+.media-grid--featured {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+}
+
+// Portrait grid (idols).
+.portrait-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--grid-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    }
+}
+
+// Wrapping list of chips (categories, tags).
+.chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}

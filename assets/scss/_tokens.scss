@@ -44,6 +44,7 @@ $radius-modal: 12px;
     --color-surface: #{$color-surface};
     --color-surface-elevated: #{$color-surface-elevated};
     --color-surface-hover: #{mix($color-surface-elevated, $color-surface, 50%)};
+    --color-surface-elevated-hover: #2C2C3A;
     --color-border: #{$color-border};
     --color-border-strong: #{$color-border-strong};
     --color-overlay: rgb(9 9 11 / 72%);
@@ -63,6 +64,7 @@ $radius-modal: 12px;
     --color-success: #{$color-success};
     --color-warning: #{$color-warning};
     --color-error: #{$color-error};
+    --color-error-hover: #F87171;   // lightens like primary: dark text 7.2:1
     --color-success-subtle: #{rgba($color-success, 0.14)};
     --color-warning-subtle: #{rgba($color-warning, 0.14)};
     --color-error-subtle: #{rgba($color-error, 0.14)};
