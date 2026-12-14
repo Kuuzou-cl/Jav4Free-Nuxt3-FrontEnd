@@ -1,61 +1,55 @@
 <template>
     <div class="container">
-        <div class="row my-2 py-1">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h3 class="title">Update JAV {{ newJAVCode }}</h3>
-                </div>
-            </div>
-        </div>
+        <h1 class="admin-title">Update JAV {{ newJAVCode }}</h1>
         <div class="row my-4">
             <div class="col-lg-6">
                 <div class="row">
-                    <label class="title">JAV Code</label>
+                    <label class="title" for="f-jav-code">JAV Code</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVCode" class="input-admin" placeholder="Enter JAV code, example 'ABC-000'" />
+                    <input id="f-jav-code" v-model="newJAVCode" class="input-admin" placeholder="Enter JAV code, example 'ABC-000'" />
                 </div>
                 <div class="row">
-                    <label class="title">JAV Title</label>
+                    <label class="title" for="f-jav-title">JAV Title</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVTitle" class="input-admin" placeholder="Enter JAV title, no characters limit" />
+                    <input id="f-jav-title" v-model="newJAVTitle" class="input-admin" placeholder="Enter JAV title, no characters limit" />
                 </div>
                 <div class="row">
-                    <label class="title">Release Date</label>
+                    <label class="title" for="startDate">Release Date</label>
                 </div>
                 <div class="row mb-2">
                     <input v-model="newJAVDate" id="startDate" class="form-control" type="date" />
                 </div>
                 <div class="row">
-                    <label class="title">JAV Video Link</label>
+                    <label class="title" for="f-jav-video-link">JAV Video Link</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVVideo" class="input-admin" placeholder="Enter JAV title, no characters limit" />
+                    <input id="f-jav-video-link" v-model="newJAVVideo" class="input-admin" placeholder="Enter JAV title, no characters limit" />
                 </div>
                 <div class="row">
-                    <label class="title">JAV Static Image</label>
+                    <label class="title" for="f-jav-static-image">JAV Static Image</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVStatic" placeholder="Enter JAV title, no characters limit" />
+                    <input id="f-jav-static-image" v-model="newJAVStatic" placeholder="Enter JAV title, no characters limit" />
                 </div>
                 <div class="row">
-                    <label class="title">JAV Preview</label>
+                    <label class="title" for="f-jav-preview">JAV Preview</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVPreview" class="input-admin" placeholder="Enter JAV title, no characters limit" />
+                    <input id="f-jav-preview" v-model="newJAVPreview" class="input-admin" placeholder="Enter JAV title, no characters limit" />
                 </div>
                 <div class="row">
-                    <label class="title">JAV Poster</label>
+                    <label class="title" for="f-jav-poster">JAV Poster</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVPoster" class="input-admin" placeholder="Enter JAV title, no characters limit" />
+                    <input id="f-jav-poster" v-model="newJAVPoster" class="input-admin" placeholder="Enter JAV title, no characters limit" />
                 </div>
                 <div class="row">
-                    <label class="title">JAV VTT</label>
+                    <label class="title" for="f-jav-vtt">JAV VTT</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVVtt" class="input-admin" placeholder="Enter JAV title, no characters limit" />
+                    <input id="f-jav-vtt" v-model="newJAVVtt" class="input-admin" placeholder="Enter JAV title, no characters limit" />
                 </div>
             </div>
             <div class="col-lg-6">
@@ -107,10 +101,10 @@
                 <div class="row">
                     <div class="col-lg-12 text-center">
                         <div class="row">
-                            <label class="title">Hidden</label>
+                            <label class="title" for="f-hidden">Hidden</label>
                         </div>
                         <div class="row justify-content-center mb-4">
-                            <input type="checkbox" class="input-admin" v-model="newJAVHide" />
+                            <input id="f-hidden" type="checkbox" class="input-admin" v-model="newJAVHide" />
                         </div>
                     </div>
                 </div>

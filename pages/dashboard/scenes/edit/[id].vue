@@ -1,37 +1,33 @@
 <template>
     <div class="container-fluid">
-        <div class="row row-title my-2 py-1">
-            <div class="col-lg-12 text-center">
-                <h6>New Scene</h6>
-            </div>
-        </div>
+        <h1 class="admin-title">Update scene</h1>
         <div class="container">
             <div class="row my-4">
                 <div class="col-lg-6 ">
                     <div class="row">
                         <div class="col-lg-12">
-                            <label class="title-input-admin">Scene Title</label>
-                            <input v-model="newSceneTitle" class="input-admin"
+                            <label class="title-input-admin" for="f-scene-title">Scene Title</label>
+                            <input id="f-scene-title" v-model="newSceneTitle" class="input-admin"
                                 placeholder="Enter video title, no characters limit" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-lg-12">
-                            <label class="title-input-admin">Scene Code</label>
-                            <input v-model="newSceneCode" class="input-admin"
+                            <label class="title-input-admin" for="f-scene-code">Scene Code</label>
+                            <input id="f-scene-code" v-model="newSceneCode" class="input-admin"
                                 placeholder="Enter video code, example 'ABC-000'" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-lg-12">
-                            <label class="title-input-admin">Scene Duration</label>
-                            <input v-model="newSceneDuration" class="input-admin" placeholder="Enter duration in minutes" />
+                            <label class="title-input-admin" for="f-scene-duration">Scene Duration</label>
+                            <input id="f-scene-duration" v-model="newSceneDuration" class="input-admin" placeholder="Enter duration in minutes" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-lg-12">
-                            <label class="title-input-admin">Hidden</label>
-                            <input type="checkbox" class="input-admin" v-model="newSceneHide" />
+                            <label class="title-input-admin" for="f-hidden">Hidden</label>
+                            <input id="f-hidden" type="checkbox" class="input-admin" v-model="newSceneHide" />
                         </div>
                     </div>
                 </div>
@@ -97,12 +93,8 @@
 
 <script setup>
 definePageMeta({
-    middleware: [
-        'auth'
-    ]
-});
-definePageMeta({
-    layout: "admin",
+    middleware: ['auth'],
+    layout: 'admin',
 });
 
 const route = useRoute();
@@ -113,21 +105,21 @@ const { data: dataScene } = await useFetch(api + '/scenes/sceneIdv2?id=' + id);
 
 const videoPreviewMini = ref(0);
 
-let newSceneTitle = dataScene._rawValue.Scene.title;
-let newSceneCode = dataScene._rawValue.Scene.code;
-let newSceneDuration = dataScene._rawValue.Scene.duration;
-let newSceneHide = dataScene._rawValue.Scene.hide;
+let newSceneTitle = dataScene.value.Scene.title;
+let newSceneCode = dataScene.value.Scene.code;
+let newSceneDuration = dataScene.value.Scene.duration;
+let newSceneHide = dataScene.value.Scene.hide;
 
-let videoPreview = dataScene._rawValue.Scene.video480p;
+let videoPreview = dataScene.value.Scene.video480p;
 console.log(videoPreviewMini._rawValue.src);
 
 const viewCategories = ref(false);
 const viewIdols = ref(false);
 
 const { data: dataCategories } = await useFetch(api + '/categories/v2');
-const newSceneCategories = ref(dataCategories._rawValue.Categories);
+const newSceneCategories = ref(dataCategories.value.Categories);
 newSceneCategories._rawValue.forEach(element => {
-    if (dataScene._rawValue.Categories.find((objCategory) => objCategory.id === element.id)) {
+    if (dataScene.value.Categories.find((objCategory) => objCategory.id === element.id)) {
         element.selected = true;
     } else {
         element.selected = false;
@@ -135,9 +127,9 @@ newSceneCategories._rawValue.forEach(element => {
 });
 
 const { data: dataIdols } = await useFetch(api + '/idols/getAllv2');
-const newSceneIdols = ref(dataIdols._rawValue.Idols);
+const newSceneIdols = ref(dataIdols.value.Idols);
 newSceneIdols._rawValue.forEach(element => {
-    if (dataScene._rawValue.Categories.find((objCategory) => objCategory.id === element.id)) {
+    if (dataScene.value.Categories.find((objCategory) => objCategory.id === element.id)) {
         element.selected = true;
     } else {
         element.selected = false;

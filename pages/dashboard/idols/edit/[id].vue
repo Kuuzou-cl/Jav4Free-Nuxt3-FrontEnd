@@ -1,24 +1,20 @@
 <template>
     <div class="container-fluid">
-        <div class="row row-title my-2 py-1">
-            <div class="col-lg-12 text-center">
-                <h6>New Idol</h6>
-            </div>
-        </div>
+        <h1 class="admin-title">Update idol</h1>
         <div class="container">
             <div class="row my-4">
                 <div class="col-lg-6 ">
                     <div class="row">
                         <div class="col-lg-12">
-                            <label class="title-input-admin">Idol Name</label>
-                            <input v-model="newIdolName" class="input-admin"
+                            <label class="title-input-admin" for="f-idol-name">Idol Name</label>
+                            <input id="f-idol-name" v-model="newIdolName" class="input-admin"
                                 placeholder="Enter Idol name" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-lg-12">
-                            <label class="title-input-admin">Hidden</label>
-                            <input type="checkbox" class="input-admin" v-model="newIdolHide" />
+                            <label class="title-input-admin" for="f-hidden">Hidden</label>
+                            <input id="f-hidden" type="checkbox" class="input-admin" v-model="newIdolHide" />
                         </div>
                     </div>
                 </div>
@@ -47,12 +43,8 @@
 
 <script setup>
 definePageMeta({
-    middleware: [
-        'auth'
-    ]
-});
-definePageMeta({
-    layout: "admin",
+    middleware: ['auth'],
+    layout: 'admin',
 });
 
 const route = useRoute();
@@ -63,10 +55,10 @@ const {data : dataIdol} = await useFetch(api + '/idols/getIdolv2?id='+id);
 
 const imgCodePreview = ref(0);
 
-let newIdolName = dataIdol._rawValue.Idol.name;
-let newIdolHide = dataIdol._rawValue.Idol.hide;
+let newIdolName = dataIdol.value.Idol.name;
+let newIdolHide = dataIdol.value.Idol.hide;
 
-let imgPreview = dataIdol._rawValue.Idol.image;
+let imgPreview = dataIdol.value.Idol.image;
 
 const changeUrlImg = async () => {
     imgPreview = "https://d27vxor1f495av.cloudfront.net/idols/" + newIdolName.toLowerCase().replace(" ", "-") + ".jpg";

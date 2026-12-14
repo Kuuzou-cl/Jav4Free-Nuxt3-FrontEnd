@@ -1,17 +1,13 @@
 <template>
     <div class="container-fluid">
-        <div class="row row-title my-2 py-1">
-            <div class="col-lg-12 text-center">
-                <h6>New Category</h6>
-            </div>
-        </div>
+        <h1 class="admin-title">New Category</h1>
         <div class="container">
             <div class="row my-4">
                 <div class="col-lg-12">
                     <div class="row">
                         <div class="col-lg-12">
-                            <label class="title-input-admin">Category Name</label>
-                            <input v-model="newCategoryName" class="input-admin"
+                            <label class="title-input-admin" for="f-category-name">Category Name</label>
+                            <input id="f-category-name" v-model="newCategoryName" class="input-admin"
                                 placeholder="Enter category name" />
                         </div>
                     </div>
@@ -30,12 +26,8 @@
 
 <script setup>
 definePageMeta({
-    middleware: [
-        'auth'
-    ]
-});
-definePageMeta({
-    layout: "admin",
+    middleware: ['auth'],
+    layout: 'admin',
 });
 
 const runtimeConfig = useRuntimeConfig();

@@ -1,38 +1,34 @@
 <template>
     <div class="container">
-        <div class="row my-2 py-1">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h3 class="title">New Idol</h3>
-                </div>
-            </div>
-        </div>
+        <h1 class="admin-title">New Idol</h1>
         <div class="row my-4">
             <div class="col-lg-3">
                 <div class="row">
-                    <label class="title">Select file</label>
+                    <label class="title" for="f-select-file">Select file</label>
                 </div>
                 <div class="row mb-4">
-                    <input class="form-control form-control-sm" ref="formFile" type="file">
+                    <input id="f-select-file" class="form-control form-control-sm" ref="formFile" type="file">
                 </div>
             </div>
             <div class="col-lg-6">
                 <div class="row">
-                    <label class="title">Variants Created</label>
+                    <h2 class="title-input-admin">Variants created</h2>
                 </div>
                 <div class="row mb-4">
-                    <table class="table table-bordered table-admin" v-if="renderComponent">
-                        <thead>
-                            <tr>
-                                <th>Url</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr v-for="url in variantsURL">
-                                <th>{{ url }}</th>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="table-wrap">
+                        <table class="table table-bordered table-admin" v-if="renderComponent">
+                            <thead>
+                                <tr>
+                                    <th>Url</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="url in variantsURL">
+                                    <th>{{ url }}</th>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-3">
@@ -48,16 +44,16 @@
         <div class="row my-4">
             <div class="col-lg-6 ">
                 <div class="row">
-                    <label class="title">Idol Name</label>
+                    <label class="title" for="f-idol-name">Idol Name</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newIdolName" class="input-admin" placeholder="Enter Idol name" />
+                    <input id="f-idol-name" v-model="newIdolName" class="input-admin" placeholder="Enter Idol name" />
                 </div>
                 <div class="row">
-                    <label class="title">Image link</label>
+                    <label class="title" for="f-image-link">Image link</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newIdolImage" class="input-admin" placeholder="Enter cloudflare image link" />
+                    <input id="f-image-link" v-model="newIdolImage" class="input-admin" placeholder="Enter cloudflare image link" />
                 </div>
             </div>
             <div class="col-lg-6 ">

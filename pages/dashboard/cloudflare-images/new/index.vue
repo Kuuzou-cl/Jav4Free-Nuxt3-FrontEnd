@@ -1,36 +1,34 @@
 <template>
     <div class="container">
-        <div class="row my-2 py-1">
-            <div class="col-lg-12">
-                <h3 class="title">Upload image to Cloudflare</h3>
-            </div>
-        </div>
+        <h1 class="admin-title">Upload image to Cloudflare</h1>
         <div class="row my-4">
             <div class="col-lg-6">
                 <div class="row">
-                    <label class="title">Select file</label>
+                    <label class="title" for="f-select-file">Select file</label>
                 </div>
                 <div class="row mb-4">
-                    <input class="form-control form-control-sm" ref="formFile" type="file">
+                    <input id="f-select-file" class="form-control form-control-sm" ref="formFile" type="file">
                 </div>
             </div>
             <div class="col-lg-6">
                 <div class="row">
-                    <label class="title">Variants Created</label>
+                    <h2 class="title-input-admin">Variants created</h2>
                 </div>
                 <div class="row mb-4">
-                    <table class="table table-bordered table-admin" v-if="renderComponent">
-                        <thead>
-                            <tr>
-                                <th>Url</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr v-for="url in variantsURL">
-                                <th>{{ url }}</th>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="table-wrap">
+                        <table class="table table-bordered table-admin" v-if="renderComponent">
+                            <thead>
+                                <tr>
+                                    <th>Url</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="url in variantsURL">
+                                    <th>{{ url }}</th>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -47,12 +45,8 @@
 <script setup>
 
 definePageMeta({
-    middleware: [
-        'auth'
-    ]
-});
-definePageMeta({
-    layout: "admin",
+    middleware: ['auth'],
+    layout: 'admin',
 });
 
 const runtimeConfig = useRuntimeConfig();

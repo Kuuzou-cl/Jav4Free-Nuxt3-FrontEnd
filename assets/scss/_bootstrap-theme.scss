@@ -174,9 +174,6 @@ $transition-collapse: height 200ms ease;
 @import "bootstrap/scss/alert";
 @import "bootstrap/scss/close";
 @import "bootstrap/scss/modal";
-// Still used by the admin sidebar markup; removed in phase 7.
-@import "bootstrap/scss/nav";
-@import "bootstrap/scss/navbar";
 
 @import "bootstrap/scss/helpers";
 @import "bootstrap/scss/utilities/api";

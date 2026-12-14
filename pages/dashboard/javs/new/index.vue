@@ -1,38 +1,34 @@
 <template>
     <div class="container">
-        <div class="row my-2 py-1">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h3 class="title">New JAV</h3>
-                </div>
-            </div>
-        </div>
+        <h1 class="admin-title">New JAV</h1>
         <div class="row my-4">
             <div class="col-lg-3">
                 <div class="row">
-                    <label class="title">Select file</label>
+                    <label class="title" for="f-select-file">Select file</label>
                 </div>
                 <div class="row mb-4">
-                    <input class="form-control form-control-sm" ref="formFile" type="file">
+                    <input id="f-select-file" class="form-control form-control-sm" ref="formFile" type="file">
                 </div>
             </div>
             <div class="col-lg-6">
                 <div class="row">
-                    <label class="title">Variants Created</label>
+                    <h2 class="title-input-admin">Variants created</h2>
                 </div>
                 <div class="row mb-4">
-                    <table class="table table-bordered table-admin" v-if="renderComponent">
-                        <thead>
-                            <tr>
-                                <th>Url</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr v-for="url in variantsURL">
-                                <th>{{ url }}</th>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="table-wrap">
+                        <table class="table table-bordered table-admin" v-if="renderComponent">
+                            <thead>
+                                <tr>
+                                    <th>Url</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="url in variantsURL">
+                                    <th>{{ url }}</th>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
             <div class="col-lg-3">
@@ -48,29 +44,29 @@
         <div class="row my-4">
             <div class="col-lg-6">
                 <div class="row">
-                    <label class="title">JAV Code</label>
+                    <label class="title" for="f-jav-code">JAV Code</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVCode" class="input-admin" placeholder="Enter JAV code, example 'ABC-000'" />
+                    <input id="f-jav-code" v-model="newJAVCode" class="input-admin" placeholder="Enter JAV code, example 'ABC-000'" />
                 </div>
                 <div class="row">
-                    <label class="title">JAV Title</label>
+                    <label class="title" for="f-jav-title">JAV Title</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVTitle" class="input-admin"
+                    <input id="f-jav-title" v-model="newJAVTitle" class="input-admin"
                         placeholder="Enter JAV title, no characters limit" />
                 </div>
                 <div class="row">
-                    <label class="title">Release Date</label>
+                    <label class="title" for="startDate">Release Date</label>
                 </div>
                 <div class="row mb-2">
                     <input v-model="newJAVDate" id="startDate" class="form-control" type="date" />
                 </div>
                 <div class="row">
-                    <label class="title">JAV Poster</label>
+                    <label class="title" for="f-jav-poster">JAV Poster</label>
                 </div>
                 <div class="row mb-4">
-                    <input v-model="newJAVPoster" class="input-admin"
+                    <input id="f-jav-poster" v-model="newJAVPoster" class="input-admin"
                         placeholder="Enter JAV title, no characters limit" />
                 </div>
             </div>
@@ -123,10 +119,10 @@
                 <div class="row">
                     <div class="col-lg-12 text-center">
                         <div class="row">
-                            <label class="title">Hidden</label>
+                            <label class="title" for="f-hidden">Hidden</label>
                         </div>
                         <div class="row justify-content-center mb-4">
-                            <input type="checkbox" class="input-admin" v-model="newJAVHide" />
+                            <input id="f-hidden" type="checkbox" class="input-admin" v-model="newJAVHide" />
                         </div>
                     </div>
                 </div>
@@ -176,18 +172,20 @@
         </div>
         <div class="row my-2">
             <div class="col-lg-12 d-flex justify-content-center">
-                <table class="table table-bordered table-admin">
-                    <thead>
-                        <tr>
-                            <th>Code</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="jav in pendingJAVData.javObjects">
-                            <th>{{ jav }}</th>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="table-wrap">
+                    <table class="table table-bordered table-admin">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="jav in pendingJAVData.javObjects">
+                                <th>{{ jav }}</th>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
