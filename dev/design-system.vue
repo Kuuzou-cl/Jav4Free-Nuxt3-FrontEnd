@@ -61,6 +61,32 @@
         </section>
 
         <section class="page-section">
+            <UiSectionHeader title="Featured cards (CardJav)" />
+            <ul class="media-grid media-grid--featured">
+                <li v-for="j in fixtureJavs.slice(0, 2)" :key="j.id"><CardJav :data="j" /></li>
+            </ul>
+        </section>
+
+        <section class="page-section">
+            <UiSectionHeader title="Video cards (CardScene)" to="#" />
+            <ul class="media-grid">
+                <li v-for="j in fixtureJavs" :key="j.id"><CardScene :data="j" /></li>
+            </ul>
+        </section>
+
+        <section class="page-section">
+            <UiSectionHeader title="Idol cards (CardIdol)" />
+            <ul class="portrait-grid">
+                <li v-for="i in fixtureIdols" :key="i.id"><CardIdol :data="i" /></li>
+            </ul>
+        </section>
+
+        <section class="page-section">
+            <UiSectionHeader title="Video details (CardJavFull)" />
+            <CardJavFull :data="fixtureJavs[1]" />
+        </section>
+
+        <section class="page-section">
             <UiSectionHeader title="Media thumbnails" to="#" link-label="View all" />
             <ul class="media-grid">
                 <li v-for="j in fixtureJavs.slice(0, 4)" :key="j.id">
@@ -108,7 +134,7 @@
 
 <script setup>
 import { Heart, Menu, Play, Search } from '@lucide/vue';
-import { fixtureCategories, fixtureJavs } from './fixtures';
+import { fixtureCategories, fixtureIdols, fixtureJavs } from './fixtures';
 
 useHead({ title: 'Design system | Jav4Free', meta: [{ name: 'robots', content: 'noindex' }] });
 

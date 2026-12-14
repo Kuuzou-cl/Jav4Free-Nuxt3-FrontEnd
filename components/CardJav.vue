@@ -1,37 +1,132 @@
 <template>
-    <NuxtLink :to="'/javs/jav/' + props.data.code" class="movie my-2">
-        <div class="movie-hero">
-            <img :src="props.data.poster" class="movie-img">
+    <article class="feature-card">
+        <div class="feature-card__inner">
+            <NuxtLink :to="'/javs/jav/' + data.code" class="feature-card__media" tabindex="-1" aria-hidden="true">
+                <MediaThumb :src="data.poster" alt="" :label="data.code" :eager="eager" />
+            </NuxtLink>
+            <div class="feature-card__body">
+                <span class="feature-card__code">{{ data.code }}</span>
+                <h3 class="feature-card__title">
+                    <NuxtLink :to="'/javs/jav/' + data.code" class="feature-card__title-link">
+                        <span class="visually-hidden">{{ data.code }}: </span>{{ data.title }}
+                    </NuxtLink>
+                </h3>
+                <ul v-if="data.categories?.length" class="chip-list" aria-label="Categories">
+                    <li v-for="category in data.categories.slice(0, 2)" :key="category.id">
+                        <UiChip size="sm" :to="'/categories/' + category.name + '/1'">{{ category.name }}</UiChip>
+                    </li>
+                </ul>
+                <p v-if="data.idols?.[0]" class="feature-card__idol">
+                    <UserRound :size="14" />
+                    <NuxtLink :to="'/av-idol/' + data.idols[0].name + '/1'">{{ data.idols[0].name }}</NuxtLink>
+                </p>
+            </div>
         </div>
-        <div class="movie-content">
-            <div class="movie-title">
-                <h1 class="heading-primary">{{ props.data.code }}</h1>
-            </div>
-            <div class="movie-title">
-                <div class="movie-tag movie-tag-1">{{ props.data.categories[0].name }}</div>
-                <div class="movie-tag movie-tag-1">{{ props.data.categories[1].name }}</div>
-            </div>
-            <p class="movie-description">
-                {{ shortTitle(props.data.title) }}
-            </p>
-            <div class="movie-title">
-                <div v-if="props.data.idols[0]" class="movie-tag movie-tag-idol">{{ props.data.idols[0].name }}</div>
-            </div>
-        </div>
-    </NuxtLink>
+    </article>
 </template>
 
 <script setup>
-const props = defineProps(['data']);
-const { isMobile, isTablet } = useDevice();
+import { UserRound } from '@lucide/vue';
 
-const shortTitle = (title) => {
-    let newTitle;
-    if (title.length > 120) {
-        newTitle = title.slice(0, 120) + " ...";
-        return newTitle;
-    } else {
-        return title;
-    }
-};
+// Featured video (home page): cover, code, title, two categories and an idol.
+defineProps({
+    data: { type: Object, required: true },
+    eager: { type: Boolean, default: false },
+});
 </script>
+
+<style scoped lang="scss">
+.feature-card {
+    container-type: inline-size;
+    height: 100%;
+}
+
+// Layout follows the card's own width (container query), not the viewport.
+.feature-card__inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    transition: border-color var(--duration-fast) var(--ease);
+
+    &:hover {
+        border-color: var(--color-border-strong);
+    }
+
+    :deep(.media-thumb) {
+        border-radius: 0;
+    }
+}
+
+@container (min-width: 560px) {
+    .feature-card__inner {
+        flex-direction: row;
+    }
+
+    .feature-card__media {
+        flex: 0 0 52%;
+    }
+
+    .feature-card__media :deep(.media-thumb) {
+        height: 100%;
+        min-height: 100%;
+    }
+}
+
+.feature-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-4);
+}
+
+.feature-card__code {
+    color: var(--color-primary-light);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.feature-card__title {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+.feature-card__title-link {
+    color: var(--color-text);
+
+    &:hover {
+        color: var(--color-primary-light);
+    }
+}
+
+.feature-card__idol {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: auto 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+
+    a {
+        color: var(--color-text-secondary);
+
+        &:hover {
+            color: var(--color-text);
+        }
+    }
+}
+</style>

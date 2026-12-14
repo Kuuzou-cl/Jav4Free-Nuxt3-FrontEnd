@@ -1,136 +1,210 @@
 <template>
-  <NuxtLink :to="'/javs/jav/' + props.data.code" class="movie my-2">
-    <div class="movie-hero">
-      <img :src="props.data.poster" class="movie-img">
-    </div>
-    <div class="movie-content">
-      <div class="movie-title">
-        <h1 class="heading-primary">{{ props.data.code }}</h1>
-        <Heart :size="20" v-if="stateUser && !favoriteState" class="icon-color-light-green" @click="addFavorite()" />
-        <HeartOff :size="20" v-if="stateUser && favoriteState" class="icon-color-light-blue" @click="deleteFavorite()" />
-      </div>
-      <div class="movie-title">
-        <div class="row">
-          <div v-for="category in props.data.categories" :key="category.id" class="col-lg-4 text-center">
-            <div class="my-1 movie-tag movie-tag-1">{{ category.name }}</div>
-          </div>
+  <section class="jav-details" aria-labelledby="jav-title">
+    <div class="jav-details__main">
+      <div class="jav-details__heading">
+        <div class="jav-details__titles">
+          <p class="jav-details__code">{{ data.code }}</p>
+          <h1 id="jav-title" class="jav-details__title">{{ data.title }}</h1>
         </div>
+        <UiButton
+          v-if="stateUser"
+          class="jav-details__favorite"
+          :variant="favoriteState ? 'secondary' : 'primary'"
+          :loading="favoriteBusy"
+          :aria-pressed="String(!!favoriteState)"
+          @click="favoriteState ? deleteFavorite() : addFavorite()"
+        >
+          <template #icon="{ size }">
+            <Heart :size="size" :fill="favoriteState ? 'currentColor' : 'none'" />
+          </template>
+          {{ favoriteState ? 'In favorites' : 'Add to favorites' }}
+        </UiButton>
       </div>
-      <p class="movie-description">
-        {{ props.data.title }}
-      </p>
-      <div class="movie-title">
-        <div class="row">
-          <div v-for="idol in props.data.idols" :key="idol.id" class="col-lg-12 text-center">
-            <div class="my-1 movie-tag movie-tag-idol">{{ idol.name }}</div>
-          </div>
+
+      <dl class="jav-details__facts">
+        <div v-if="releaseDate">
+          <dt>Release date</dt>
+          <dd><time :datetime="data.release_date">{{ releaseDate }}</time></dd>
         </div>
-      </div>
+        <div v-if="data.categories?.length">
+          <dt>Categories</dt>
+          <dd>
+            <ul class="chip-list">
+              <li v-for="category in data.categories" :key="category.id">
+                <UiChip size="sm" :to="'/categories/' + category.name + '/1'">{{ category.name }}</UiChip>
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div v-if="data.idols?.length">
+          <dt>Idols</dt>
+          <dd>
+            <ul class="chip-list">
+              <li v-for="idol in data.idols" :key="idol.id">
+                <UiChip size="sm" variant="accent" :to="'/av-idol/' + idol.name + '/1'">
+                  <template #icon="{ size }"><UserRound :size="size" /></template>
+                  {{ idol.name }}
+                </UiChip>
+              </li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
     </div>
-  </NuxtLink>
+
+    <div v-if="data.poster" class="jav-details__poster">
+      <MediaThumb :src="data.poster" :alt="'Cover of ' + data.code" :label="data.code" />
+    </div>
+  </section>
 </template>
 
 <script setup>
-import { Heart, HeartOff } from '@lucide/vue';
+import { Heart, UserRound } from '@lucide/vue';
+
 const props = defineProps(['data']);
 
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
 
-const cookieEmail = useCookie('email');
 const cookieToken = useCookie('token');
+const { isLoggedIn } = await useAuthUser();
 
-const cookieBearer = 'Bearer ' + cookieToken.value;
-const myHeaders = new Headers();
-myHeaders.append("authorization", cookieBearer);
+const stateUser = isLoggedIn.value;
+const favoriteState = ref(false);
+const favoriteBusy = ref(false);
 
-let stateUser = false;
-let favoriteState = ref(false);
+const releaseDate = computed(() => {
+  if (!props.data.release_date) return '';
+  const date = new Date(props.data.release_date);
+  return isNaN(date) ? props.data.release_date : date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+});
 
-
-
-if (cookieEmail.value != null && cookieToken.value != null) {
+// Same requests as before: the initial check sends the bare token,
+// add/delete/re-check send "Bearer <token>".
+if (stateUser) {
   const myHeaders = new Headers();
   myHeaders.append("authorization", cookieToken.value);
 
-  const { data, error } = await useFetch(api + '/users/currentAlive', {
+  const { data } = await useFetch(api + '/javs/checkFavorite', {
     method: 'POST',
     headers: myHeaders,
-    body: { email: cookieEmail },
+    body: {
+      id: props.data.id
+    }
+  });
 
-  })
+  favoriteState.value = data.value?.Response ?? false;
+}
 
-  if (data.value.alive) {
-    stateUser = data.value.alive
+const bearerHeaders = () => {
+  const myHeaders = new Headers();
+  myHeaders.append("authorization", 'Bearer ' + cookieToken.value);
+  return myHeaders;
+};
 
-    const { data } = await useFetch(api + '/javs/checkFavorite', {
+const refreshFavorite = async () => {
+  const dataUpdate = await $fetch(api + '/javs/checkFavorite', {
+    method: 'POST',
+    headers: bearerHeaders(),
+    body: {
+      id: props.data.id
+    }
+  }).catch(() => null);
+  if (dataUpdate) favoriteState.value = dataUpdate.Response;
+};
+
+const toggleFavorite = async (endpoint) => {
+  favoriteBusy.value = true;
+  try {
+    await $fetch(api + endpoint, {
       method: 'POST',
-      headers: myHeaders,
+      headers: bearerHeaders(),
       body: {
         id: props.data.id
       }
-    });
+    }).catch(() => null);
+    await refreshFavorite();
+  } finally {
+    favoriteBusy.value = false;
+  }
+};
 
-    favoriteState.value = data.value.Response;
+const addFavorite = () => toggleFavorite('/javs/addFavorite');
+const deleteFavorite = () => toggleFavorite('/javs/deleteFavorite');
+</script>
 
-  } else {
-    stateUser = false;
-    cookieEmail.value = null;
-    cookieToken.value = null;
+<style scoped lang="scss">
+.jav-details {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--color-border);
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+}
+
+.jav-details__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.jav-details__titles {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.jav-details__code {
+  margin: 0 0 var(--space-1);
+  color: var(--color-primary-light);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jav-details__title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.jav-details__facts {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-6) 0 0;
+
+  > div {
+    display: grid;
+    gap: var(--space-2);
+
+    @media (min-width: 576px) {
+      grid-template-columns: 120px minmax(0, 1fr);
+      align-items: baseline;
+    }
   }
 
-} else {
-  stateUser = false;
+  dt {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+  }
+
+  dd {
+    margin: 0;
+  }
 }
 
-const addFavorite = async () => {
-  const cookieToken = useCookie('token');
-  const cookieBearer = 'Bearer ' + cookieToken.value;
-  const myHeaders = new Headers();
-  myHeaders.append("authorization", cookieBearer);
+.jav-details__poster {
+  display: none;
 
-  const { data, error } = await useFetch(api + '/javs/addFavorite', {
-    method: 'POST',
-    headers: myHeaders,
-    body: {
-      id: props.data.id
-    }
-  });
-
-  const { data: dataUpdate } = await useFetch(api + '/javs/checkFavorite', {
-    method: 'POST',
-    headers: myHeaders,
-    body: {
-      id: props.data.id
-    }
-  });
-
-  favoriteState.value = dataUpdate.value.Response;
+  @media (min-width: 768px) {
+    display: block;
+  }
 }
-
-const deleteFavorite = async () => {
-  const cookieToken = useCookie('token');
-  const cookieBearer = 'Bearer ' + cookieToken.value;
-  const myHeaders = new Headers();
-  myHeaders.append("authorization", cookieBearer);
-
-  const { data, error } = await useFetch(api + '/javs/deleteFavorite', {
-    method: 'POST',
-    headers: myHeaders,
-    body: {
-      id: props.data.id
-    }
-  });
-
-  const { data: dataUpdate } = await useFetch(api + '/javs/checkFavorite', {
-    method: 'POST',
-    headers: myHeaders,
-    body: {
-      id: props.data.id
-    }
-  });
-
-  favoriteState.value = dataUpdate.value.Response;
-}
-
-</script>
+</style>

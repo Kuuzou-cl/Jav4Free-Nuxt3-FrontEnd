@@ -1,51 +1,104 @@
 <template>
-    <NuxtLink :to="'/javs/jav/' + data.code + '?' + data.title" class="card card-scene my-2"
-        style="text-decoration: none; color: inherit;">
-        <div class="card-scene-media">
-            <img :src="data.static" />
-            <video :id="data.id" @mouseleave="restart()" @mouseover="start()" preload="auto" loop>
-                <source :src="data.preview" type="video/mp4" />
-            </video>
-        </div>
-        <div class="box-code2">
-            <b class="post">{{ data.code}}</b>
-        </div>
-        <div class="box-content">
-            <p class="title"> {{ formatDescription(data.code, data.title) }} </p>
-        </div>
-    </NuxtLink>
+    <article
+        class="video-card"
+        @mouseenter="previewing = true"
+        @mouseleave="previewing = false"
+        @focusin="previewing = true"
+        @focusout="previewing = false"
+    >
+        <NuxtLink :to="'/javs/jav/' + data.code + '?' + data.title" class="video-card__link">
+            <MediaThumb
+                :src="data.static"
+                :preview-src="data.preview"
+                :preview-active="previewing"
+                :alt="''"
+                :label="data.code"
+                :eager="eager"
+            >
+                <span class="video-card__code">{{ data.code }}</span>
+            </MediaThumb>
+            <h3 class="video-card__title">
+                <span class="visually-hidden">{{ data.code }}: </span>{{ data.title }}
+            </h3>
+        </NuxtLink>
+        <p v-if="idolName" class="video-card__meta">{{ idolName }}</p>
+    </article>
 </template>
 
 <script setup>
-const props = defineProps(['data']);
-const { isMobile, isTablet } = useDevice();
+// Video card: 16:9 thumbnail with hover/focus preview, code badge and title.
+const props = defineProps({
+    data: { type: Object, required: true },
+    eager: { type: Boolean, default: false }, // first row: load immediately (LCP)
+});
 
-function formatDescription(_code, _title) {
-    let newTitle;
-    let maxLenght = 80;
-    if (isMobile) {
-        maxLenght = 80
-    }
-    if (_title.length > maxLenght) {
-        newTitle = _title.slice(0, maxLenght) + " ...";
-    } else {
-        newTitle = _title;
-    }
-    return newTitle;
-};
-
-function formatCode(_code) {
-    return _code.slice(0, _code.length - 4);
-};
-
-
-function restart() {
-    var video = document.getElementById(props.data.id);
-    video.load();
-};
-
-function start() {
-    var video = document.getElementById(props.data.id);
-    video.play();
-};
+const previewing = ref(false);
+const idolName = computed(() => props.data.idols?.[0]?.name ?? '');
 </script>
+
+<style scoped lang="scss">
+.video-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.video-card__link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+
+    &:hover {
+        color: var(--color-text);
+    }
+
+    &:hover .video-card__title {
+        color: var(--color-primary-light);
+    }
+
+    :deep(.media-thumb) {
+        transition: transform var(--duration-base) var(--ease);
+    }
+
+    &:hover :deep(.media-thumb) {
+        transform: translateY(-2px);
+    }
+}
+
+.video-card__code {
+    display: inline-block;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-overlay);
+    color: var(--color-text);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.03em;
+}
+
+.video-card__title {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    transition: color var(--duration-fast) var(--ease);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.video-card__meta {
+    margin: 0;
+    overflow: hidden;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+</style>
