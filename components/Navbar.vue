@@ -43,46 +43,6 @@
                     <Search v-else :size="20" />
                 </UiIconButton>
 
-                <div v-if="isLoggedIn" class="dropdown">
-                    <UiIconButton
-                        label="Account menu"
-                        variant="secondary"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                    >
-                        <CircleUserRound :size="20" />
-                    </UiIconButton>
-                    <ul class="dropdown-menu dropdown-menu-end app-navbar__menu">
-                        <li v-if="email" class="app-navbar__menu-email">{{ email }}</li>
-                        <li>
-                            <NuxtLink class="dropdown-item" to="/favorites/1"><Heart :size="16" /> Favorites</NuxtLink>
-                        </li>
-                        <li>
-                            <NuxtLink class="dropdown-item" to="/history/1"><ClockArrowLeft :size="16" /> History</NuxtLink>
-                        </li>
-                        <li v-if="isAdmin">
-                            <NuxtLink class="dropdown-item" to="/dashboard"><LayoutDashboard :size="16" /> Dashboard</NuxtLink>
-                        </li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li>
-                            <button type="button" class="dropdown-item" @click="logOut"><LogOut :size="16" /> Log out</button>
-                        </li>
-                    </ul>
-                </div>
-                <template v-else>
-                    <UiButton class="app-navbar__login" variant="primary" data-bs-toggle="modal" data-bs-target="#login-modal">
-                        Log in
-                    </UiButton>
-                    <UiIconButton
-                        class="app-navbar__login-icon"
-                        label="Log in"
-                        variant="secondary"
-                        data-bs-toggle="modal"
-                        data-bs-target="#login-modal"
-                    >
-                        <LogIn :size="20" />
-                    </UiIconButton>
-                </template>
             </div>
         </div>
 
@@ -107,22 +67,16 @@
 </template>
 
 <script setup>
-import {
-    CircleUserRound, ClockArrowLeft, Film, Flame, Heart, LayoutDashboard,
-    LogIn, LogOut, Menu, Search, Tags, UserRound, X,
-} from '@lucide/vue';
+import { ClockArrowLeft, Film, Flame, Menu, Search, Tags, UserRound, X } from '@lucide/vue';
 
 const route = useRoute();
-const { isLoggedIn, isAdmin, email, logOut } = await useAuthUser();
-
-const links = computed(() => [
+const links = [
     { label: 'JAVs', to: '/javs/1/Latest J4F Added', match: '/javs', icon: Film },
     { label: 'Weekly top', to: '/weekly-top/1', match: '/weekly-top', icon: Flame },
     { label: 'Categories', to: '/categories', match: '/categories', icon: Tags },
     { label: 'AV Idol', to: '/av-idol/1', match: '/av-idol', icon: UserRound },
-    ...(isLoggedIn.value ? [{ label: 'Favorites', to: '/favorites/1', match: '/favorites', icon: Heart }] : []),
     { label: 'History', to: '/history/1', match: '/history', icon: ClockArrowLeft },
-]);
+];
 
 const isActive = (link) => route.path.startsWith(link.match);
 
@@ -217,30 +171,6 @@ watch(() => route.fullPath, closePanels);
     margin-left: auto;
 }
 
-.app-navbar__login {
-    display: none;
-}
-
-.app-navbar__menu {
-    min-width: 220px;
-
-    .dropdown-item {
-        display: flex;
-        align-items: center;
-        gap: var(--space-2);
-        border-radius: var(--radius-sm);
-    }
-}
-
-.app-navbar__menu-email {
-    padding: var(--space-2) var(--space-3);
-    overflow: hidden;
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-sm);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
 .app-navbar__mobile-search {
     padding: 0 var(--content-padding) var(--space-3);
 }
@@ -271,28 +201,15 @@ watch(() => route.fullPath, closePanels);
     }
 }
 
-@media (min-width: 576px) {
-    .app-navbar__login {
-        display: inline-flex;
-    }
-
-    .app-navbar__login-icon {
-        display: none;
-    }
-}
-
 @media (min-width: 768px) {
     .app-navbar__search {
         display: block;
     }
 
-    .app-navbar__search-toggle,
+    // The actions only hold the search toggle, which is not needed from here on.
+    .app-navbar__actions,
     .app-navbar__mobile-search {
         display: none !important;
-    }
-
-    .app-navbar__actions {
-        margin-left: 0;
     }
 }
 

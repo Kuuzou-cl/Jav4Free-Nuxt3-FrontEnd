@@ -105,8 +105,6 @@ $radius-modal: 12px;
 
     // Layout
     --navbar-height: 64px;
-    --sidebar-width: 240px;
-    --sidebar-width-collapsed: 72px;
     --content-max-width: 1600px;
     --content-padding: var(--space-4);
     --grid-gap: 16px;
@@ -129,7 +127,6 @@ $radius-modal: 12px;
 
     // Layers
     --z-navbar: 1030;
-    --z-drawer: 1040;
     --z-modal: 1055;
 
     @media (min-width: 768px) {

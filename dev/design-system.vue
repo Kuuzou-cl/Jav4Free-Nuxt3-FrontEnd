@@ -26,8 +26,8 @@
                     Small
                 </UiButton>
                 <UiButton variant="primary" size="lg">Large</UiButton>
-                <UiIconButton label="Add to favorites"><template #default="{ size }"><Heart :size="size" /></template></UiIconButton>
-                <UiIconButton label="Remove from favorites" :pressed="true"><template #default="{ size }"><Heart :size="size" fill="currentColor" /></template></UiIconButton>
+                <UiIconButton label="Mute"><template #default="{ size }"><Volume2 :size="size" /></template></UiIconButton>
+                <UiIconButton label="Muted" :pressed="true"><template #default="{ size }"><VolumeX :size="size" /></template></UiIconButton>
                 <UiIconButton label="Menu" variant="secondary"><template #default="{ size }"><Menu :size="size" /></template></UiIconButton>
             </div>
         </section>
@@ -133,7 +133,7 @@
 </template>
 
 <script setup>
-import { Heart, Menu, Play, Search } from '@lucide/vue';
+import { Menu, Play, Search, Volume2, VolumeX } from '@lucide/vue';
 import { fixtureCategories, fixtureIdols, fixtureJavs } from './fixtures';
 
 useHead({ title: 'Design system | Jav4Free', meta: [{ name: 'robots', content: 'noindex' }] });

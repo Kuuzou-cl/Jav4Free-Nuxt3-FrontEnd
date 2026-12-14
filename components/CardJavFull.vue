@@ -6,19 +6,6 @@
           <p class="jav-details__code">{{ data.code }}</p>
           <h1 id="jav-title" class="jav-details__title">{{ data.title }}</h1>
         </div>
-        <UiButton
-          v-if="stateUser"
-          class="jav-details__favorite"
-          :variant="favoriteState ? 'secondary' : 'primary'"
-          :loading="favoriteBusy"
-          :aria-pressed="String(!!favoriteState)"
-          @click="favoriteState ? deleteFavorite() : addFavorite()"
-        >
-          <template #icon="{ size }">
-            <Heart :size="size" :fill="favoriteState ? 'currentColor' : 'none'" />
-          </template>
-          {{ favoriteState ? 'In favorites' : 'Add to favorites' }}
-        </UiButton>
       </div>
 
       <dl class="jav-details__facts">
@@ -59,78 +46,15 @@
 </template>
 
 <script setup>
-import { Heart, UserRound } from '@lucide/vue';
+import { UserRound } from '@lucide/vue';
 
 const props = defineProps(['data']);
-
-const runtimeConfig = useRuntimeConfig();
-const api = runtimeConfig.public.apiBase;
-
-const cookieToken = useCookie('token');
-const { isLoggedIn } = await useAuthUser();
-
-const stateUser = isLoggedIn.value;
-const favoriteState = ref(false);
-const favoriteBusy = ref(false);
 
 const releaseDate = computed(() => {
   if (!props.data.release_date) return '';
   const date = new Date(props.data.release_date);
   return isNaN(date) ? props.data.release_date : date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 });
-
-// Same requests as before: the initial check sends the bare token,
-// add/delete/re-check send "Bearer <token>".
-if (stateUser) {
-  const myHeaders = new Headers();
-  myHeaders.append("authorization", cookieToken.value);
-
-  const { data } = await useFetch(api + '/javs/checkFavorite', {
-    method: 'POST',
-    headers: myHeaders,
-    body: {
-      id: props.data.id
-    }
-  });
-
-  favoriteState.value = data.value?.Response ?? false;
-}
-
-const bearerHeaders = () => {
-  const myHeaders = new Headers();
-  myHeaders.append("authorization", 'Bearer ' + cookieToken.value);
-  return myHeaders;
-};
-
-const refreshFavorite = async () => {
-  const dataUpdate = await $fetch(api + '/javs/checkFavorite', {
-    method: 'POST',
-    headers: bearerHeaders(),
-    body: {
-      id: props.data.id
-    }
-  }).catch(() => null);
-  if (dataUpdate) favoriteState.value = dataUpdate.Response;
-};
-
-const toggleFavorite = async (endpoint) => {
-  favoriteBusy.value = true;
-  try {
-    await $fetch(api + endpoint, {
-      method: 'POST',
-      headers: bearerHeaders(),
-      body: {
-        id: props.data.id
-      }
-    }).catch(() => null);
-    await refreshFavorite();
-  } finally {
-    favoriteBusy.value = false;
-  }
-};
-
-const addFavorite = () => toggleFavorite('/javs/addFavorite');
-const deleteFavorite = () => toggleFavorite('/javs/deleteFavorite');
 </script>
 
 <style scoped lang="scss">

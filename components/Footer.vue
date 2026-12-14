@@ -10,14 +10,13 @@
                 <NuxtLink to="/weekly-top/1">Weekly top</NuxtLink>
                 <NuxtLink to="/categories">Categories</NuxtLink>
                 <NuxtLink to="/av-idol/1">AV Idol</NuxtLink>
-                <NuxtLink v-if="isAdmin" to="/dashboard">Dashboard</NuxtLink>
+                <NuxtLink to="/history/1">History</NuxtLink>
             </nav>
         </div>
     </footer>
 </template>
 
 <script setup>
-const { isAdmin } = await useAuthUser();
 const year = new Date().getFullYear();
 </script>
 

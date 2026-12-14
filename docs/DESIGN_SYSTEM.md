@@ -12,10 +12,9 @@ Dirección visual: oscura, minimalista, centrada en el vídeo y pensada primero 
 | `assets/scss/_bootstrap-theme.scss` | Pasa los tokens a las variables de Bootstrap y compila solo los módulos de Bootstrap que se usan. |
 | `assets/scss/_base.scss` | Estilos globales: tipografía, foco visible, enlace "Skip to content", scrollbars, `prefers-reduced-motion`, iconos. |
 | `assets/scss/_layout.scss` | Primitivas de maquetación: `.page`, `.page-section`, `.media-grid`, `.portrait-grid`, `.chip-list`. |
-| `assets/scss/_admin.scss` | Estilos del dashboard, todos bajo `.admin-content`. |
 | `assets/scss/main.scss` | Punto de entrada; importa los anteriores en orden. |
 | `components/ui/*` | Componentes base reutilizables (prefijo `Ui`). |
-| `components/*` | Componentes de dominio: tarjetas, navbar, sidebar, etc. |
+| `components/*` | Componentes de dominio: tarjetas, navbar, buscador, etc. |
 | `dev/design-system.vue` | Catálogo visual en `/design-system`, **solo en `nuxi dev`** (no entra en el build de producción). |
 
 Regla: los estilos de un componente van en su `<style scoped>` y usan `var(--…)`. No escribas colores, radios ni tiempos de transición literales; si falta un valor, añádelo como token en `_tokens.scss`.
@@ -27,8 +26,8 @@ Regla: los estilos de un componente van en su `<style scoped>` y usan `var(--…
 | Token | Valor | Uso |
 | --- | --- | --- |
 | `--color-bg` | `#0D0D12` | Fondo de la página |
-| `--color-surface` | `#16161F` | Tarjetas, sidebar, inputs |
-| `--color-surface-elevated` | `#22222E` | Dropdowns, modales, botón secundario |
+| `--color-surface` | `#16161F` | Tarjetas, inputs, menú móvil |
+| `--color-surface-elevated` | `#22222E` | Modales, botón secundario, hover de navegación |
 | `--color-surface-hover` / `--color-surface-elevated-hover` | mezcla / `#2C2C3A` | Hover de superficies |
 | `--color-border` | `#292936` | Separadores y bordes decorativos |
 | `--color-border-strong` | `#6B6B78` | Bordes de controles (inputs, selects, checkboxes) |
@@ -36,14 +35,14 @@ Regla: los estilos de un componente van en su `<style scoped>` y usan `var(--…
 | `--color-primary-hover` | `#A78BFA` | Hover de botones primarios (aclara, ver §3) |
 | `--color-primary-strong` | `#7C3AED` | Reservado; **no usar con texto encima** |
 | `--color-primary-light` | `#A78BFA` | Texto y iconos de acento, anillo de foco |
-| `--color-primary-subtle` | primario al 16 % | Fondo de elementos activos (sidebar, chips) |
+| `--color-primary-subtle` | primario al 16 % | Fondo de elementos activos (chips) |
 | `--color-on-primary` | `#09090B` | Texto sobre primario y sobre rojo |
 | `--color-text` | `#F4F4F5` | Texto principal |
 | `--color-text-secondary` | `#A1A1AA` | Texto secundario, metadatos |
 | `--color-text-disabled` | `#71717A` | Deshabilitado y etiquetas decorativas ("Ad") |
 | `--color-success` / `warning` / `error` | `#22C55E` / `#F59E0B` / `#EF4444` | Estados; cada uno con su variante `*-subtle` para fondos |
 | `--color-error-hover` | `#F87171` | Hover del botón de peligro |
-| `--color-overlay` / `--color-scrim` | negro al 72 % / 80 % | Badges sobre imágenes / fondo del drawer |
+| `--color-overlay` / `--color-scrim` | negro al 72 % / 80 % | Badges sobre imágenes / botones sobre imágenes |
 
 ### Tipografía
 
@@ -57,7 +56,6 @@ Regla: los estilos de un componente van en su `<style scoped>` y usan `var(--…
 - Radios: `--radius-button` 8, `--radius-card` 10, `--radius-modal` 12, `--radius-sm`, `--radius-pill`.
 - Layout:
   - `--navbar-height` 64px
-  - `--sidebar-width` 240px y `--sidebar-width-collapsed` 72px
   - `--content-max-width` 1600px
   - `--content-padding`: 16px, 24px desde 768px
   - `--grid-gap` 16px
@@ -67,15 +65,15 @@ Regla: los estilos de un componente van en su `<style scoped>` y usan `var(--…
 ### Movimiento, sombras, foco y capas
 
 - Movimiento: `--duration-fast` 150 ms y `--duration-base` 200 ms, con `--ease`. Anima solo `color`, `background-color`, `border-color`, `opacity` y `transform`.
-- Una sola sombra, `--shadow-overlay`, para lo que flota (dropdown, drawer, modal).
+- Una sola sombra, `--shadow-overlay`, para lo que flota (modal).
 - Foco: `--focus-ring-color`, `--focus-ring-width`, `--focus-ring-offset`.
-- Capas: `--z-navbar` 1030, `--z-drawer` 1040, `--z-modal` 1055 (alineadas con Bootstrap).
+- Capas: `--z-navbar` 1030 y `--z-modal` 1055 (alineadas con Bootstrap).
 
 ### Integración con Bootstrap
 
-Bootstrap se compila desde SCSS con las variables que salen de los tokens (`$primary`, fondos, bordes, radios, inputs, tablas, dropdown y modal), con `$enable-dark-mode: false` y sin el anillo de foco propio de Bootstrap: el foco es global (ver §6).
+Bootstrap se compila desde SCSS con las variables que salen de los tokens (`$primary`, fondos, bordes, radios, inputs y modal), con `$enable-dark-mode: false` y sin el anillo de foco propio de Bootstrap: el foco es global (ver §6).
 
-Solo se importan los módulos que se usan: reboot, type, grid, tables, forms, buttons, dropdown, alert, close, modal, utilities y helpers. Si un componente nuevo necesita otro módulo, añádelo en `_bootstrap-theme.scss`.
+Solo se importan los módulos que se usan: reboot, type, grid, forms, buttons, transitions, modal, utilities y helpers. Si un componente nuevo necesita otro módulo, añádelo en `_bootstrap-theme.scss`.
 
 ## 3. Decisiones de contraste (WCAG AA)
 
@@ -120,20 +118,18 @@ Medidas sobre los colores reales:
   - El nivel del título se fija con `headingLevel`.
 - **`CardJav`**: tarjeta destacada de la home. Pasa a horizontal con una *container query* (≥ 560 px de ancho propio).
 - **`CardIdol`**: retrato 3:4 con las iniciales como placeholder.
-- **`CardJavFull`**: panel de detalles de la página de vídeo, con el botón de favoritos (`aria-pressed`).
+- **`CardJavFull`**: panel de detalles de la página de vídeo (código, título, fecha, categorías e idols).
 - **`VideoGrid`**: rejilla de `CardScene`, o `UiEmptyState` si no hay elementos.
   - Usa `headingLevel` 2 (por defecto) cuando va justo bajo el `h1`, y 3 dentro de una sección con `h2`.
-- **`Navbar`**, **`SearchBar`**, **`Footer`**, **`ModalLogin`**, **`AppLogo`**: estructura de la web pública.
-- **`SideBar`**: navegación del dashboard. 240 px, plegable a 72 px; en móvil es un drawer.
+- **`Navbar`**, **`SearchBar`**, **`Footer`**, **`AppLogo`**: estructura de la web pública.
 - **`AdSlot`**: zona de anuncio con su tamaño reservado, para que la página no salte al cargar.
 
 Iconos: [Lucide](https://lucide.dev) importados uno a uno desde `@lucide/vue` (`import { Play } from '@lucide/vue'`). Tamaño 16–20 px. Los iconos decorativos no llevan etiqueta; los botones solo con icono usan `UiIconButton`.
 
 ## 5. Layouts y patrones de página
 
-- **`layouts/default.vue`** (web pública): enlace "Skip to content", `Navbar` fija de 64 px, `<main id="main">`, `Footer` y el modal de login. No hay sidebar.
-- **`layouts/admin.vue`** (dashboard): `SideBar` fija desde 1024 px; por debajo, barra superior con botón de menú y drawer. El estado plegado se guarda en la cookie `admin-sidebar-collapsed`.
-- **Breakpoints** (mobile-first, `min-width`): 576 px (iconos → texto en acciones), 768 px (buscador en la barra y más padding) y 1024 px (navegación completa y sidebar fija). Se comprueban las vistas a 375, 768 y 1440 px.
+- **`layouts/default.vue`** (único layout): enlace "Skip to content", `Navbar` fija de 64 px, `<main id="main">` y `Footer`. La web no tiene cuentas de usuario; el historial se guarda en una cookie del navegador (`utils/historyCookie.ts`).
+- **Breakpoints** (mobile-first, `min-width`): 576 px (datos del vídeo en dos columnas), 768 px (buscador en la barra y más padding) y 1024 px (navegación completa en la barra). Se comprueban las vistas a 375, 768 y 1440 px.
 - **Rejillas**: usa `.media-grid` (vídeos 16:9), `.media-grid--featured` (destacados) o `.portrait-grid` (idols). Las columnas salen solas con `auto-fill`/`auto-fit`; no uses las clases `col-*` para el contenido.
 
 Esqueleto de una página pública nueva:
@@ -153,7 +149,7 @@ Esqueleto de una página pública nueva:
 | Estado | Cómo |
 | --- | --- |
 | Cargando | Entre páginas, `NuxtLoadingIndicator` (barra de 2 px). Dentro de una página, `UiSkeleton`. |
-| Vacío | `UiEmptyState`, con un título que dice qué falta y una acción si existe (p. ej. "Log in" en favoritos). |
+| Vacío | `UiEmptyState`, con un título que dice qué falta y una acción si existe (p. ej. "Browse videos" en un historial vacío). |
 | Error de carga | `throw loadFailedError()` (503). |
 | No existe | `throw deadEndError()` (404). |
 | Parámetros inválidos | `throw invalidParamsError()` (500). |
@@ -165,11 +161,11 @@ Los tres errores están en `utils/pageErrors.ts`, son `fatal` y los muestra `err
 - **Foco visible**: outline de 2 px en `--color-primary-light` con `:focus-visible`, global en `_base.scss`. No lo quites con `outline: none` salvo en contenedores que reciben foco por programa (`<main tabindex="-1">`).
 - **Teclado**:
   - todo lo interactivo es un `<a>` o un `<button>` reales; no uses `div @click`;
-  - menús y drawer se cierran con Esc y devuelven el foco al botón que los abrió;
-  - el drawer cerrado lleva `visibility: hidden`, así que sus enlaces no entran en el orden de tabulación.
+  - el menú móvil y el buscador móvil se cierran con Esc y al cambiar de página;
+  - los modales (`UiModal`) atrapan el foco y lo devuelven al cerrarse.
 - **Nombres accesibles**:
   - los botones solo con icono usan `UiIconButton` (su `label` es obligatorio);
-  - cada `<label>` tiene `for` apuntando a su input (lo hace `UiInput`; en el dashboard, con ids `f-…`).
+  - cada `<label>` tiene `for` apuntando a su input (lo hace `UiInput`).
 - **Estructura**:
   - un `h1` por página, sin saltar niveles de encabezado;
   - landmarks: `header`, `nav`, `main`, `aside`, `footer`;

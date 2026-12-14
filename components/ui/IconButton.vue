@@ -19,7 +19,7 @@ defineProps({
     variant: { type: String, default: 'ghost' }, // ghost | secondary | overlay
     size: { type: String, default: 'md' },       // sm (32px) | md (40px)
     to: { type: [String, Object], default: null },
-    pressed: { type: Boolean, default: null },   // toggle buttons (e.g. favorite)
+    pressed: { type: Boolean, default: null },   // toggle buttons (sets aria-pressed)
 });
 
 const NuxtLink = resolveComponent('NuxtLink');

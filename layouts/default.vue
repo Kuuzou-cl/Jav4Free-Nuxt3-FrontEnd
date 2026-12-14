@@ -6,7 +6,6 @@
             <slot />
         </main>
         <Footer />
-        <ModalLogin />
     </div>
 </template>
 
