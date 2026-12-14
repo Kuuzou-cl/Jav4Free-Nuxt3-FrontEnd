@@ -14,12 +14,6 @@
     font-weight: var(--font-weight-semibold);
 }
 
-.alert-dark {
-    color: var(--color-text-secondary);
-    background-color: var(--color-surface);
-    border-color: var(--color-border);
-}
-
 .category-title {
     width: 250px;
     margin: var(--space-1) 0;
@@ -32,11 +26,6 @@
         background-color: var(--color-surface-elevated);
         color: var(--color-text);
     }
-}
-
-.video-jav-player {
-    width: 100% !important;
-    height: auto;
 }
 
 // Pagination — replaced by UiPagination in phase 6

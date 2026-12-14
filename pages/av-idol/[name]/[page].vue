@@ -1,37 +1,20 @@
 <template>
-    <div class="container">
-        <div class="row my-2 py-1">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h3 class="title">{{ javsbyidol.Idol.name }} | AV Idol Videos</h3>
-                </div>
+    <div class="page">
+        <header class="idol-header">
+            <MediaThumb class="idol-header__photo" :src="javsbyidol.Idol.poster" alt="" ratio="portrait" :label="initials" eager />
+            <div class="idol-header__text">
+                <p class="idol-header__eyebrow">AV Idol</p>
+                <h1 class="idol-header__name">{{ javsbyidol.Idol.name }}</h1>
             </div>
-            <div class="row">
-                <div v-for="jav in javsbyidol.Javs" :key="jav.id" class="col-lg-3">
-                    <CardScene v-bind:data="jav" />
-                </div>
-            </div>
-            <div class="row mt-4">
-                <div class="col-lg-12 d-flex justify-content-center">
-                    <div class="container-pagination">
-                        <ul class="pagination">
-                            <li v-if="page != 1"><a :href="prevClick()">Previous</a></li>
-                            <li v-else><a :href="'/av-idol/' + javsbyidol.Idol.name + '/' + page">Previous</a></li>
-                            <li v-if="!isMobile" v-for="(prevPage, index) in previousPages(page)" :key="index">
-                                <a :href="'/av-idol/'+ javsbyidol.Idol.name + '/' + prevPage">{{ prevPage }}</a>
-                            </li>
-                            <li class="active"><a :href="'/av-idol/'+ javsbyidol.Idol.name + '/' + page">{{ page }}</a></li>
-                            <li v-if="!isMobile" v-for="(nextPage, index) in nextPages(page, javsbyidol.lastPage)"
-                                :key="index">
-                                <a :href="'/av-idol/'+ javsbyidol.Idol.name + '/' + nextPage">{{ nextPage }}</a>
-                            </li>
-                            <li v-if="page < javsbyidol.lastPage"><a :href="nextClick()">Next</a></li>
-                            <li v-else><a :href="'/av-idol/'+ javsbyidol.Idol.name + '/' + page">Next</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+        </header>
+
+        <VideoGrid :items="javsbyidol.Javs" empty-title="No videos for this idol yet">
+            <template #empty-action>
+                <UiButton to="/av-idol/1" variant="primary">Browse idols</UiButton>
+            </template>
+        </VideoGrid>
+
+        <UiPagination :page="page" :last-page="javsbyidol.lastPage" :to="(p) => '/av-idol/' + javsbyidol.Idol.name + '/' + p" />
     </div>
 </template>
 
@@ -39,26 +22,32 @@
 const route = useRoute();
 let name = route.params.name;
 let page = route.params.page;
-const { isMobile, isTablet } = useDevice();
 
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
 
 if (isNaN(page) || !name || name.trim().length === 0) {
-    throw createError({ statusCode: 500, statusMessage: 'It seems that you are using invalid parameters!' })
+    throw invalidParamsError();
 }
 
 if (page == null || page == "" || page < 1) {
     page = 1;
 }
 
-const { data: getIdol } = await useFetch(api + '/idols/getjavbyidol?page=' + page + '&name=' + name);
+const { data: getIdol, error } = await useFetch(api + '/idols/getjavbyidol?page=' + page + '&name=' + name);
 
-if (getIdol.value.Response == null) {
-    throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
+if (error.value) {
+    throw loadFailedError();
+}
+
+// An unknown idol comes back as `Idol: []` (no name).
+if (getIdol.value.Response == null || !getIdol.value.Response.Idol?.name) {
+    throw deadEndError();
 }
 
 const javsbyidol = getIdol.value.Response;
+
+const initials = (javsbyidol.Idol.name || '').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 
 useHead({
     title: name + " Porn Videos | Jav4Free",
@@ -70,79 +59,36 @@ useHead({
         }
     ]
 })
-
-const nextClick = () => {
-    let nextPage = '/av-idol/' + name + '/' + (parseInt(page) + 1);
-    return nextPage;
-};
-
-const prevClick = () => {
-    let prevPage = '/av-idol/' + name + '/' + (parseInt(page) - 1);
-    return prevPage;
-};
-
-const previousPages = (page) => {
-    let prevPages = [];
-    for (let index = 1; index < Number(page); index++) {
-        prevPages.push(index);
-    }
-    if (isTablet) {
-        if (prevPages.length > 2) {
-            return prevPages.slice(
-                prevPages.length - 2,
-                prevPages.length
-            );
-        } else {
-            return prevPages;
-        }
-    } else {
-        if (prevPages.length > 4) {
-            return prevPages.slice(
-                prevPages.length - 4,
-                prevPages.length
-            );
-        } else {
-            return prevPages;
-        }
-    }
-
-};
-
-const nextPages = (page, lastPage) => {
-    let nextPages = [];
-    for (
-        let index = Number(page) + 1;
-        index <= Number(lastPage);
-        index++
-    ) {
-        nextPages.push(index);
-    }
-    if (isTablet) {
-        if (nextPages.length > 2) {
-            return nextPages.slice(0, 2);
-        } else {
-            return nextPages;
-        }
-    } else {
-        if (nextPages.length > 4) {
-            return nextPages.slice(0, 4);
-        } else {
-            return nextPages;
-        }
-    }
-
-};
-
-const getColumnsScenes = () => {
-    if (isMobile) {
-        return 'col-lg-6 col-md-6 col-sm-6 col-xs-6'
-    } else {
-        if (isTablet) {
-            return 'col-lg-6 col-md-6 col-sm-6 col-xs-6'
-        } else {
-            return 'col-lg-6 col-md-6 col-sm-6 col-xs-6'
-        }
-
-    }
-};
 </script>
+
+<style scoped lang="scss">
+.idol-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+}
+
+.idol-header__photo {
+    flex: 0 0 88px;
+
+    @media (min-width: 768px) {
+        flex-basis: 120px;
+    }
+}
+
+.idol-header__eyebrow {
+    margin: 0 0 var(--space-1);
+    color: var(--color-primary-light);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.idol-header__name {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+}
+</style>

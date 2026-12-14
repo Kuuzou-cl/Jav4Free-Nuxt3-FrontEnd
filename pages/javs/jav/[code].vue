@@ -1,38 +1,17 @@
 <template>
-    <div class="container">
-        <div class="row my-2 py-1">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h3 class="title">{{ javData.code + " - " + javData.title }}</h3>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <video class="video-jav-player" id="jav_player">
-                        <source :src="javData.video" type='video/mp4' />
-                    </video>
-                </div>
-            </div>
+    <div class="page watch-page">
+        <div class="player">
+            <video class="video-jav-player" id="jav_player" :poster="javData.static || undefined">
+                <source :src="javData.video" type='video/mp4' />
+            </video>
         </div>
-        <div class="row my-2 py-1">
-            <div class="row">
-                <div class="col-lg-12">
-                    <CardJavFull v-bind:data="javData" />
-                </div>
-            </div>
-        </div>
-        <div class="row my-2 py-1">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h3 class="title">View more Porn Videos</h3>
-                </div>
-            </div>
-            <div class="row">
-                <div v-for="jav in randomJavData" :key="jav.id" class="col-lg-3">
-                    <CardScene v-bind:data="jav" />
-                </div>
-            </div>
-        </div>
+
+        <CardJavFull v-bind:data="javData" />
+
+        <section class="page-section watch-page__more" aria-labelledby="more-videos">
+            <UiSectionHeader id="more-videos" title="More videos" to="/javs/1/Latest J4F Added" link-label="View all" />
+            <VideoGrid :items="randomJavData" :eager-count="0" />
+        </section>
     </div>
 </template>
 
@@ -44,15 +23,20 @@ const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
 
 if (!code || code.trim().length === 0) {
-    throw createError({ statusCode: 500, statusMessage: 'It seems that you are using invalid parameters!' })
+    throw invalidParamsError();
 }
 
-const { data: getJav } = await useFetch(api + '/javs/getjavbycode?code=' + code);
+const { data: getJav, error } = await useFetch(api + '/javs/getjavbycode?code=' + code);
 const { data: getrandomJavs } = await useFetch(api + '/javs/getrandom?limit=' + 8);
 
-if (!getJav.value.Response || !getrandomJavs.value.Response) {
+if (error.value) {
+    throw loadFailedError();
+}
+
+// An unknown code comes back as `Response: []` (no code).
+if (!getJav.value?.Response?.code || !getrandomJavs.value?.Response) {
     console.log('NULL Jav');
-    throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
+    throw deadEndError();
 }
 
 let javData = getJav.value.Response;
@@ -105,16 +89,42 @@ onMounted(() => {
 
 //Cookie history
 let historyCookie = useCookie('history')
-if (!historyCookie.value) {
-    historyCookie.value = [];
-}
-let tempCookie = [] = historyCookie.value;
+let tempCookie = parseHistoryCookie(historyCookie.value);
 for (let index = 0; index < tempCookie.length; index++) {
     if (tempCookie[index] == javData.id) {
         tempCookie.splice(index,1);
-    }    
+    }
 }
 tempCookie.push(javData.id);
 historyCookie.value = JSON.stringify(tempCookie);
 
 </script>
+
+<style scoped lang="scss">
+.watch-page {
+    max-width: 1280px;
+}
+
+/* Video-first: the player keeps its 16:9 box before Fluid Player mounts. */
+.player {
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    background: #000;
+    aspect-ratio: var(--thumb-ratio);
+
+    @media (max-width: 575.98px) {
+        margin: calc(var(--space-6) * -1) calc(var(--content-padding) * -1) 0;
+        border-radius: 0;
+    }
+
+    :deep(.fluid_video_wrapper),
+    :deep(video) {
+        width: 100% !important;
+        height: 100% !important;
+    }
+}
+
+.watch-page__more {
+    margin-top: var(--space-8);
+}
+</style>

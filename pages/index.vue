@@ -1,111 +1,51 @@
 <template>
-  <div class="container">
-    <div class="row my-2 py-1">
-      <div class="col-lg-12 text-center">
-        <div class="alert alert-dark" role="alert">
-          Newest JAV Added
-          <NuxtLink to="/javs/1/Latest J4F Added" tag="button" class="btn btn-dark">View More <CirclePlay :size="16" />
-          </NuxtLink>
-        </div>
-        <div class="row">
-          <div v-for="jav in newestJavs" :key="jav.id" class="col-lg-6">
-            <CardJav v-bind:data="jav" />
-          </div>
-        </div>
-      </div>
-    </div>
-    <div v-if="isMobile" class="row my-2 py-1">
-      <div class="row">
-        <div class="col-lg-12 text-center">
-          <iframe src="//a.magsrv.com/iframe.php?idzone=5244428&size=300x250" width="300" height="250" scrolling="no"
-            marginwidth="0" marginheight="0" frameborder="0"></iframe>
-        </div>
-      </div>
-    </div>
-    <div v-if="isDesktop" class="row my-2 py-1">
-      <div class="row">
-        <div class="col-lg-12 text-center">
-          <iframe src="//a.magsrv.com/iframe.php?idzone=4445412&size=728x90" width="728" height="90" scrolling="no"
-            marginwidth="0" marginheight="0" frameborder="0"></iframe>
-        </div>
-      </div>
-    </div>
-    <div class="row my-2 py-1">
-      <div class="row">
-        <div class="col-lg-12">
-          <h3 class="title">Hot Categories</h3>
-        </div>
-      </div>
-      <div class="row">
-        <div v-for="category in hotCategories" :key="category.id" class="col-lg-2 text-center"><button
-            class="btn btn-dark">{{ category.name }}</button></div>
-      </div>
-    </div>
-    <div class="row my-2 py-1">
-      <div class="row">
-        <div class="col-lg-12">
-          <h3 class="title">Latest Porn Videos Added</h3>
-        </div>
-      </div>
-      <div class="row">
-        <div v-for="jav in latestHomeJavs" :key="jav.id" class="col-lg-3">
-          <CardScene v-bind:data="jav" />
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-lg-12 text-center">
-          <div class="alert alert-dark" role="alert">
-            Newest Videos Added
-            <NuxtLink to="/javs/1/Latest J4F Added" tag="button" class="btn btn-dark">View More <CirclePlay :size="16" />
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div v-if="isMobile" class="row my-2 py-1">
-      <div class="row">
-        <div class="col-lg-12 text-center">
-          <iframe src="//a.magsrv.com/iframe.php?idzone=5244434&size=300x250" width="300" height="250" scrolling="no"
-            marginwidth="0" marginheight="0" frameborder="0"></iframe>
-        </div>
-      </div>
-    </div>
-    <div v-if="isDesktop" class="row my-2 py-1">
-      <div class="row">
-        <div class="col-lg-12 text-center">
-          <iframe src="//a.magsrv.com/iframe.php?idzone=5243932&size=728x90" width="728" height="90" scrolling="no"
-            marginwidth="0" marginheight="0" frameborder="0"></iframe>
-        </div>
-      </div>
-    </div>
-    <div class="row my-2 py-1">
-      <div class="row">
-        <div class="col-lg-12">
-          <h3 class="title">Hot Pornstars</h3>
-        </div>
-      </div>
-      <div class="row mb-3">
-        <div v-for="idol in randomIdols" :key="idol.id" :class="getColumnsScenes()">
-          <CardIdol v-bind:data="idol" />
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-lg-12 text-center">
-          <div class="alert alert-dark" role="alert">
-            Most Viewed Pornstars
-            <NuxtLink to="/av-idol/1" tag="button" class="btn btn-dark">View More <CirclePlay :size="16" />
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="page">
+    <h1 class="visually-hidden">Jav4Free</h1>
+
+    <section class="page-section" aria-labelledby="home-newest">
+      <UiSectionHeader id="home-newest" title="Newest JAV added" to="/javs/1/Latest J4F Added" link-label="View more" />
+      <ul v-if="newestJavs.length" class="media-grid media-grid--featured">
+        <li v-for="(jav, index) in newestJavs" :key="jav.id">
+          <CardJav :data="jav" :eager="index < 2" />
+        </li>
+      </ul>
+      <UiEmptyState v-else title="No videos yet" description="Check back soon: new videos are added every day." />
+    </section>
+
+    <AdSlot v-if="isMobile" zone="5244428" :width="300" :height="250" />
+    <AdSlot v-if="isDesktop" zone="4445412" :width="728" :height="90" />
+
+    <section v-if="hotCategories.length" class="page-section" aria-labelledby="home-categories">
+      <UiSectionHeader id="home-categories" title="Hot categories" to="/categories" link-label="All categories" />
+      <ul class="chip-list">
+        <li v-for="category in hotCategories" :key="category.id">
+          <UiChip :to="'/categories/' + category.name + '/1'">{{ category.name }}</UiChip>
+        </li>
+      </ul>
+    </section>
+
+    <section class="page-section" aria-labelledby="home-latest">
+      <UiSectionHeader id="home-latest" title="Latest videos added" to="/javs/1/Latest J4F Added" link-label="View more" />
+      <VideoGrid :items="latestHomeJavs" :eager-count="0" />
+    </section>
+
+    <AdSlot v-if="isMobile" zone="5244434" :width="300" :height="250" />
+    <AdSlot v-if="isDesktop" zone="5243932" :width="728" :height="90" />
+
+    <section v-if="randomIdols.length" class="page-section" aria-labelledby="home-idols">
+      <UiSectionHeader id="home-idols" title="Hot pornstars" to="/av-idol/1" link-label="Most viewed" />
+      <ul class="portrait-grid">
+        <li v-for="idol in randomIdols" :key="idol.id">
+          <CardIdol :data="idol" />
+        </li>
+      </ul>
+    </section>
   </div>
 </template>
 
 <script setup>
-import { CirclePlay } from '@lucide/vue';
 
-const { isDesktop, isMobile, isTablet } = useDevice();
+const { isDesktop, isMobile } = useDevice();
 
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
@@ -116,27 +56,19 @@ const { data: getCategories } = await useFetch(api + '/categories/getHotCategori
 const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + 12 + '&order=id');
 const { data: getIdols } = await useFetch(api + '/idols/getrandombylimit?limit=' + 6);
 
-let newestJavs = getnewestJavs.value.Response;
-let newestJavsbyId = getnewestJavsbyId.value.Response;
-let hotCategories = getCategories.value.Response;
-let latestHomeJavs = getJavs.value.Response;
-let randomIdols = getIdols.value.Response;
+if (!getnewestJavs.value && !getJavs.value && !getCategories.value) {
+  throw loadFailedError();
+}
+
+let newestJavs = getnewestJavs.value?.Response ?? [];
+let newestJavsbyId = getnewestJavsbyId.value?.Response ?? [];
+let hotCategories = getCategories.value?.Response ?? [];
+let latestHomeJavs = getJavs.value?.Response ?? [];
+let randomIdols = getIdols.value?.Response ?? [];
 
 for (let index = 0; index < newestJavsbyId.length; index++) {
   if (!newestJavs.find((obj) => obj.id === newestJavsbyId[index].id) && newestJavs.length < 4 ) {
     newestJavs.push(newestJavsbyId[index]);
-  } 
-}
-
-const getColumnsScenes = () => {
-  if (isMobile) {
-    return 'col-lg-6 col-md-6 col-sm-6 col-6 d-flex'
-  } else {
-    if (isTablet) {
-      return 'col-lg-6 col-md-6 col-sm-6'
-    } else {
-      return 'col-lg-2 col-md-2 col-sm-2 d-flex'
-    }
   }
-};
+}
 </script>

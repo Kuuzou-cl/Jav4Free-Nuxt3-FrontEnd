@@ -1,48 +1,31 @@
 <template>
-    <div class="container">
-        <div class="row my-2 py-1">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h3 class="title">Recently Added Porn Videos</h3>
-                </div>
-            </div>
-            <div class="row">
-                <div v-for="jav in javbypage.Javs" :key="jav.id" class="col-lg-3">
-                    <CardScene v-bind:data="jav" />
-                </div>
-            </div>
-            <div class="row mt-4">
-                <div class="col-lg-12 d-flex justify-content-center">
-                    <div class="container-pagination">
-                        <ul class="pagination">
-                            <li v-if="page != 1"><a :href="prevClick()">Previous</a></li>
-                            <li v-else><a :href="'/weekly-top/' + page">Previous</a></li>
-                            <li v-if="!isMobile" v-for="(prevPage, index) in previousPages(page)" :key="index">
-                                <a :href="'/weekly-top/' + prevPage">{{ prevPage }}</a>
-                            </li>
-                            <li class="active"><a :href="'/weekly-top/' + page">{{ page }}</a></li>
-                            <li v-if="!isMobile" v-for="(nextPage, index) in nextPages(page, javbypage.lastPage)"
-                                :key="index">
-                                <a :href="'/weekly-top/' + nextPage">{{ nextPage }}</a>
-                            </li>
-                            <li v-if="page < javbypage.lastPage"><a :href="nextClick()">Next</a></li>
-                            <li v-else><a :href="'/weekly-top/' + page">Next</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="page">
+        <UiSectionHeader :level="1" title="Weekly top" subtitle="The most watched videos this week." />
+
+        <VideoGrid
+            :items="javbypage.Javs"
+            empty-title="No views this week yet"
+            empty-description="The ranking fills up as videos are watched. Browse the latest videos meanwhile."
+        >
+            <template #icon="{ size }"><Flame :size="size" /></template>
+            <template #empty-action>
+                <UiButton to="/javs/1/Latest J4F Added" variant="primary">Browse videos</UiButton>
+            </template>
+        </VideoGrid>
+
+        <UiPagination :page="page" :last-page="javbypage.lastPage" :to="(p) => '/weekly-top/' + p" />
     </div>
 </template>
 
 <script setup>
+import { Flame } from '@lucide/vue';
+
 const route = useRoute();
-const { isMobile, isTablet } = useDevice();
 
 let page = route.params.page;
 
 if (isNaN(page)) {
-    throw createError({ statusCode: 500, statusMessage: 'It seems that you are using invalid parameters!' })
+    throw invalidParamsError();
 }
 
 if (page == null || page == "" || page < 1) {
@@ -52,10 +35,14 @@ if (page == null || page == "" || page < 1) {
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
 
-const { data: getJavs } = await useFetch(api + '/javs/getjavbyviews?page=' + page);
+const { data: getJavs, error } = await useFetch(api + '/javs/getjavbyviews?page=' + page);
+
+if (error.value) {
+    throw loadFailedError();
+}
 
 if (getJavs.value.Response == null) {
-    throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
+    throw deadEndError();
 }
 
 const javbypage = getJavs.value.Response;
@@ -68,66 +55,4 @@ useHead({
         }
     ]
 })
-
-const nextClick = () => {
-    let nextPage = '/weekly-top/' + (parseInt(page) + 1);
-    return nextPage;
-};
-
-const prevClick = () => {
-    let prevPage = '/weekly-top/' + (parseInt(page) - 1);
-    return prevPage;
-};
-
-const previousPages = (page) => {
-    let prevPages = [];
-    for (let index = 1; index < Number(page); index++) {
-        prevPages.push(index);
-    }
-    if (isTablet) {
-        if (prevPages.length > 2) {
-            return prevPages.slice(
-                prevPages.length - 2,
-                prevPages.length
-            );
-        } else {
-            return prevPages;
-        }
-    } else {
-        if (prevPages.length > 4) {
-            return prevPages.slice(
-                prevPages.length - 4,
-                prevPages.length
-            );
-        } else {
-            return prevPages;
-        }
-    }
-
-};
-
-const nextPages = (page, lastPage) => {
-    let nextPages = [];
-    for (
-        let index = Number(page) + 1;
-        index <= Number(lastPage);
-        index++
-    ) {
-        nextPages.push(index);
-    }
-    if (isTablet) {
-        if (nextPages.length > 2) {
-            return nextPages.slice(0, 2);
-        } else {
-            return nextPages;
-        }
-    } else {
-        if (nextPages.length > 4) {
-            return nextPages.slice(0, 4);
-        } else {
-            return nextPages;
-        }
-    }
-};
-
 </script>

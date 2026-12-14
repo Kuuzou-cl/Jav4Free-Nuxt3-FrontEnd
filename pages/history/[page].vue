@@ -1,49 +1,32 @@
 <template>
-    <div class="container">
-        <div class="row my-2 py-1">
-            <div class="row">
-                <div class="col-lg-12">
-                    <h3 class="title">Recently Added Porn Videos</h3>
-                </div>
-            </div>
-            <div class="row">
-                <div v-for="jav in javbypage.Javs" :key="jav.id" class="col-lg-3">
-                    <CardScene v-bind:data="jav" />
-                </div>
-            </div>
-            <div class="row mt-4">
-                <div class="col-lg-12 d-flex justify-content-center">
-                    <div class="container-pagination">
-                        <ul class="pagination">
-                            <li v-if="page != 1"><a :href="prevClick()">Previous</a></li>
-                            <li v-else><a :href="'/history/' + page">Previous</a></li>
-                            <li v-if="!isMobile" v-for="(prevPage, index) in previousPages(page)" :key="index">
-                                <a :href="'/history/' + prevPage">{{ prevPage }}</a>
-                            </li>
-                            <li class="active"><a :href="'/history/' + page">{{ page }}</a></li>
-                            <li v-if="!isMobile" v-for="(nextPage, index) in nextPages(page, javbypage.lastPage)"
-                                :key="index">
-                                <a :href="'/history/' + nextPage">{{ nextPage }}</a>
-                            </li>
-                            <li v-if="page < javbypage.lastPage"><a :href="nextClick()">Next</a></li>
-                            <li v-else><a :href="'/history/' + page">Next</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="page">
+        <UiSectionHeader :level="1" title="History" subtitle="Videos you watched on this device, most recent first." />
+
+        <VideoGrid
+            :items="javbypage.Javs"
+            empty-title="No history yet"
+            empty-description="Videos you watch appear here. History is stored only on this device."
+        >
+            <template #icon="{ size }"><ClockArrowLeft :size="size" /></template>
+            <template #empty-action>
+                <UiButton to="/javs/1/Latest J4F Added" variant="primary">Browse videos</UiButton>
+            </template>
+        </VideoGrid>
+
+        <UiPagination :page="page" :last-page="javbypage.lastPage" :to="(p) => '/history/' + p" />
     </div>
 </template>
 
 <script setup>
+import { ClockArrowLeft } from '@lucide/vue';
+
 const route = useRoute();
-const { isMobile, isTablet } = useDevice();
 let historyCookie = useCookie('history')
 
 let page = route.params.page;
 
-if (isNaN(page) || !historyCookie.value) {
-    throw createError({ statusCode: 500, statusMessage: 'It seems that you are using invalid parameters!' })
+if (isNaN(page)) {
+    throw invalidParamsError();
 }
 
 if (page == null || page == "" || page < 1) {
@@ -53,20 +36,29 @@ if (page == null || page == "" || page < 1) {
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
 
-const { data: getJavs } = await useFetch(api + '/javs/historyJav', {
-        method: 'POST',
-        body: {
-            history: historyCookie.value.reverse(),
-            page: page
-        }
-    })
+// No history cookie yet: show the empty state instead of an error page.
+let javbypage = { Javs: [], lastPage: 0 };
+const historyIds = parseHistoryCookie(historyCookie.value);
 
+if (historyIds.length) {
+    const { data: getJavs, error } = await useFetch(api + '/javs/historyJav', {
+            method: 'POST',
+            body: {
+                history: historyIds.reverse(),
+                page: page
+            }
+        })
 
-if (getJavs.value.Response == null) {
-    throw createError({ statusCode: 404, statusMessage: 'You found a dead end!' })
+    if (error.value) {
+        throw loadFailedError();
+    }
+
+    if (getJavs.value.Response == null) {
+        throw deadEndError();
+    }
+
+    javbypage = getJavs.value.Response;
 }
-
-const javbypage = getJavs.value.Response;
 
 useHead({
     title: "Recently Videos | Jav4Free | Japanese Adult Videos for Free",
@@ -76,66 +68,4 @@ useHead({
         }
     ]
 })
-
-const nextClick = () => {
-    let nextPage = '/history/' + (parseInt(page) + 1);
-    return nextPage;
-};
-
-const prevClick = () => {
-    let prevPage = '/history/' + (parseInt(page) - 1);
-    return prevPage;
-};
-
-const previousPages = (page) => {
-    let prevPages = [];
-    for (let index = 1; index < Number(page); index++) {
-        prevPages.push(index);
-    }
-    if (isTablet) {
-        if (prevPages.length > 2) {
-            return prevPages.slice(
-                prevPages.length - 2,
-                prevPages.length
-            );
-        } else {
-            return prevPages;
-        }
-    } else {
-        if (prevPages.length > 4) {
-            return prevPages.slice(
-                prevPages.length - 4,
-                prevPages.length
-            );
-        } else {
-            return prevPages;
-        }
-    }
-
-};
-
-const nextPages = (page, lastPage) => {
-    let nextPages = [];
-    for (
-        let index = Number(page) + 1;
-        index <= Number(lastPage);
-        index++
-    ) {
-        nextPages.push(index);
-    }
-    if (isTablet) {
-        if (nextPages.length > 2) {
-            return nextPages.slice(0, 2);
-        } else {
-            return nextPages;
-        }
-    } else {
-        if (nextPages.length > 4) {
-            return nextPages.slice(0, 4);
-        } else {
-            return nextPages;
-        }
-    }
-};
-
 </script>
