@@ -4,8 +4,7 @@
       <div class="col-lg-12 text-center">
         <div class="alert alert-dark" role="alert">
           Newest JAV Added
-          <NuxtLink to="/javs/1/Latest J4F Added" tag="button" class="btn btn-dark">View More <font-awesome-icon
-              icon="fa-solid fa-circle-play" />
+          <NuxtLink to="/javs/1/Latest J4F Added" tag="button" class="btn btn-dark">View More <CirclePlay :size="16" />
           </NuxtLink>
         </div>
         <div class="row">
@@ -57,8 +56,7 @@
         <div class="col-lg-12 text-center">
           <div class="alert alert-dark" role="alert">
             Newest Videos Added
-            <NuxtLink to="/javs/1/Latest J4F Added" tag="button" class="btn btn-dark">View More <font-awesome-icon
-                icon="fa-solid fa-circle-play" />
+            <NuxtLink to="/javs/1/Latest J4F Added" tag="button" class="btn btn-dark">View More <CirclePlay :size="16" />
             </NuxtLink>
           </div>
         </div>
@@ -95,8 +93,7 @@
         <div class="col-lg-12 text-center">
           <div class="alert alert-dark" role="alert">
             Most Viewed Pornstars
-            <NuxtLink to="/av-idol/1" tag="button" class="btn btn-dark">View More <font-awesome-icon
-                icon="fa-solid fa-circle-play" />
+            <NuxtLink to="/av-idol/1" tag="button" class="btn btn-dark">View More <CirclePlay :size="16" />
             </NuxtLink>
           </div>
         </div>
@@ -106,6 +103,7 @@
 </template>
 
 <script setup>
+import { CirclePlay } from '@lucide/vue';
 
 const { isDesktop, isMobile, isTablet } = useDevice();
 

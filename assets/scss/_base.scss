@@ -88,3 +88,9 @@ a {
         scroll-behavior: auto !important;
     }
 }
+
+// Lucide icons: inline SVGs that follow the text color.
+.lucide {
+    flex-shrink: 0;
+    vertical-align: -0.125em;
+}

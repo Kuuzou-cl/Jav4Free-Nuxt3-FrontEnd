@@ -48,34 +48,34 @@
                                 <th>{{ scene.code }}</th>
                                 <td>{{ scene.hide }}</td>
                                 <td>
-                                    <font-awesome-icon v-if="scene.video720p != 'false'" icon="fa-solid fa-check"
+                                    <Check :size="16" v-if="scene.video720p != 'false'"
                                         class="icon-green" />
-                                    <font-awesome-icon v-else icon="fa-solid fa-xmark" class="icon-red" />
+                                    <X :size="16" v-else class="icon-red" />
                                 </td>
                                 <td>
-                                    <font-awesome-icon v-if="scene.video480p != 'false'" icon="fa-solid fa-check"
+                                    <Check :size="16" v-if="scene.video480p != 'false'"
                                         class="icon-green" />
-                                    <font-awesome-icon v-else icon="fa-solid fa-xmark" class="icon-red" />
+                                    <X :size="16" v-else class="icon-red" />
                                 </td>
                                 <td>
-                                    <font-awesome-icon v-if="scene.videoPreview != 'false'" icon="fa-solid fa-check"
+                                    <Check :size="16" v-if="scene.videoPreview != 'false'"
                                         class="icon-green" />
-                                    <font-awesome-icon v-else icon="fa-solid fa-xmark" class="icon-red" />
+                                    <X :size="16" v-else class="icon-red" />
                                 </td>
                                 <td>
-                                    <font-awesome-icon v-if="scene.videoStatic != 'false'" icon="fa-solid fa-check"
+                                    <Check :size="16" v-if="scene.videoStatic != 'false'"
                                         class="icon-green" />
-                                    <font-awesome-icon v-else icon="fa-solid fa-xmark" class="icon-red" />
+                                    <X :size="16" v-else class="icon-red" />
                                 </td>
                                 <td>
-                                    <font-awesome-icon v-if="scene.videoVtt != 'false'" icon="fa-solid fa-check"
+                                    <Check :size="16" v-if="scene.videoVtt != 'false'"
                                         class="icon-green" />
-                                    <font-awesome-icon v-else icon="fa-solid fa-xmark" class="icon-red" />
+                                    <X :size="16" v-else class="icon-red" />
                                 </td>
                                 <td>
-                                    <font-awesome-icon v-if="scene.videoSprite != 'false'" icon="fa-solid fa-check"
+                                    <Check :size="16" v-if="scene.videoSprite != 'false'"
                                         class="icon-green" />
-                                    <font-awesome-icon v-else icon="fa-solid fa-xmark" class="icon-red" />
+                                    <X :size="16" v-else class="icon-red" />
                                 </td>
                                 <td>
                                     <nuxt-link :to="'/dashboard/scenes/edit/'+scene.id"
@@ -96,6 +96,7 @@
 </template>
 
 <script setup>
+import { Check, X } from '@lucide/vue';
 definePageMeta({
     middleware: [
         'auth'

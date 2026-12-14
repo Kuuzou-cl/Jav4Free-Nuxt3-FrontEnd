@@ -22,7 +22,7 @@ export default defineNuxtConfig({
     }
   },
   // Inter is self-hosted (no requests to Google Fonts); the variable font covers every weight.
-  css: ['@fontsource-variable/inter', '~/assets/scss/main.scss', '@fortawesome/fontawesome-svg-core/styles.css'],
+  css: ['@fontsource-variable/inter', '~/assets/scss/main.scss'],
   modules: [
     '@nuxtjs/device'
   ],
@@ -37,14 +37,5 @@ export default defineNuxtConfig({
         }
       }
     }
-  },
-  build: {
-    transpile: [
-      '@fortawesome/fontawesome-svg-core',
-      '@fortawesome/free-brands-svg-icons',
-      '@fortawesome/free-regular-svg-icons',
-      '@fortawesome/free-solid-svg-icons',
-      '@fortawesome/vue-fontawesome'
-    ]
   }
 })

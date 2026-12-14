@@ -19,7 +19,7 @@
                         </div>
                         <div class="form-group mt-3">
                             <button @click="login()" type="button" class="btn btn-block btn-primary btn-lg">
-                                <font-awesome-icon icon="fa-solid fa-right-to-bracket" /> Log In
+                                <LogIn :size="18" /> Log In
                             </button>
                         </div>
                     </form>
@@ -30,6 +30,7 @@
 </template>
 
 <script setup>
+import { LogIn } from '@lucide/vue';
 let email = '';
 let password = '';
 

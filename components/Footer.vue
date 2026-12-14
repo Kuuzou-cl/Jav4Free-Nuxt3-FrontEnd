@@ -4,19 +4,20 @@
       <p>
         © 2023 Copyright |
         <NuxtLink to="/" tag="a"> | JAV4Free.watch || </NuxtLink>
-        <font-awesome-icon v-if="!stateUser" icon="fa-solid fa-right-to-bracket" type="button" data-bs-toggle="modal"
+        <LogIn :size="16" v-if="!stateUser" type="button" data-bs-toggle="modal"
           data-bs-target="#exampleModal" />
         <NuxtLink to="/dashboard">
-          <font-awesome-icon v-if="stateUser" icon="fa-solid fa-user" type="button" />
+          <User :size="16" v-if="stateUser" type="button" />
         </NuxtLink>
         ||
-        <font-awesome-icon v-if="stateUser" @click="logOut()" icon="fa-solid fa-door-closed" type="button" />
+        <LogOut :size="16" v-if="stateUser" @click="logOut()" type="button" />
       </p>
     </div>
   </footer>
 </template>
 
 <script setup>
+import { LogIn, LogOut, User } from '@lucide/vue';
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
 

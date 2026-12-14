@@ -41,9 +41,9 @@
                             <tr v-for="idol in idolsbypage.Idols" :key="idol.id">
                                 <th>{{ idol.name }}</th>
                                 <td>
-                                    <font-awesome-icon v-if="idol.poster != ''" icon="fa-solid fa-check"
+                                    <Check :size="16" v-if="idol.poster != ''"
                                         class="icon-green" />
-                                    <font-awesome-icon v-else icon="fa-solid fa-xmark" class="icon-red" />
+                                    <X :size="16" v-else class="icon-red" />
                                 </td>                                
                                 <td>
                                     <nuxt-link :to="'/dashboard/idols/edit/'+idol.id"
@@ -64,6 +64,7 @@
 </template>
 
 <script setup>
+import { Check, X } from '@lucide/vue';
 
 definePageMeta({
     middleware: [

@@ -6,10 +6,8 @@
     <div class="movie-content">
       <div class="movie-title">
         <h1 class="heading-primary">{{ props.data.code }}</h1>
-        <font-awesome-icon v-if="stateUser && !favoriteState" class="icon-color-light-green"
-          icon="fa-solid fa-heart-circle-plus" @click="addFavorite()" />
-        <font-awesome-icon v-if="stateUser && favoriteState" class="icon-color-light-blue"
-          icon="fa-solid fa-heart-circle-minus" @click="deleteFavorite()" />
+        <Heart :size="20" v-if="stateUser && !favoriteState" class="icon-color-light-green" @click="addFavorite()" />
+        <HeartOff :size="20" v-if="stateUser && favoriteState" class="icon-color-light-blue" @click="deleteFavorite()" />
       </div>
       <div class="movie-title">
         <div class="row">
@@ -33,6 +31,7 @@
 </template>
 
 <script setup>
+import { Heart, HeartOff } from '@lucide/vue';
 const props = defineProps(['data']);
 
 const runtimeConfig = useRuntimeConfig();
