@@ -1,62 +1,67 @@
 <template>
-  <footer class="footer mt-4">
-    <div class="copyright py-3">
-      <p>
-        © 2023 Copyright |
-        <NuxtLink to="/" tag="a"> | JAV4Free.watch || </NuxtLink>
-        <LogIn :size="16" v-if="!stateUser" type="button" data-bs-toggle="modal"
-          data-bs-target="#exampleModal" />
-        <NuxtLink to="/dashboard">
-          <User :size="16" v-if="stateUser" type="button" />
-        </NuxtLink>
-        ||
-        <LogOut :size="16" v-if="stateUser" @click="logOut()" type="button" />
-      </p>
-    </div>
-  </footer>
+    <footer class="app-footer">
+        <div class="app-footer__inner">
+            <div class="app-footer__brand">
+                <AppLogo />
+                <p class="app-footer__copy">© {{ year }} JAV4Free.watch</p>
+            </div>
+            <nav class="app-footer__nav" aria-label="Footer">
+                <NuxtLink to="/javs/1/Latest J4F Added">JAVs</NuxtLink>
+                <NuxtLink to="/weekly-top/1">Weekly top</NuxtLink>
+                <NuxtLink to="/categories">Categories</NuxtLink>
+                <NuxtLink to="/av-idol/1">AV Idol</NuxtLink>
+                <NuxtLink v-if="isAdmin" to="/dashboard">Dashboard</NuxtLink>
+            </nav>
+        </div>
+    </footer>
 </template>
 
 <script setup>
-import { LogIn, LogOut, User } from '@lucide/vue';
-const runtimeConfig = useRuntimeConfig();
-const api = runtimeConfig.public.apiBase;
-
-const cookieEmail = useCookie('email');
-const cookieToken = useCookie('token');
-
-let stateUser = false;
-
-if (cookieEmail.value != null && cookieToken.value != null) {
-  const myHeaders = new Headers();
-  myHeaders.append("authorization", cookieToken.value);
-
-  const { data, error } = await useFetch(api + '/users/currentAlive', {
-    method: 'POST',
-    headers: myHeaders,
-    body: { email: cookieEmail },
-
-  })
-
-  if (data.value.alive) {
-    stateUser = data.value.alive
-  } else {
-    stateUser = false;
-    cookieEmail.value = null;
-    cookieToken.value = null;
-  }
-
-} else {
-  stateUser = false;
-}
-
-const logOut = () => {
-  stateUser = false;
-  cookieEmail.value = null;
-  cookieToken.value = null;
-  reloadNuxtApp({
-    path: "/",
-    ttl: 1000, // default 10000
-  });
-}
-
+const { isAdmin } = await useAuthUser();
+const year = new Date().getFullYear();
 </script>
+
+<style scoped lang="scss">
+.app-footer {
+    margin-top: var(--space-12);
+    border-top: 1px solid var(--color-border);
+}
+
+.app-footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: var(--space-6) var(--content-padding);
+}
+
+.app-footer__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.app-footer__copy {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.app-footer__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+
+    a {
+        color: var(--color-text-secondary);
+        font-size: var(--font-size-sm);
+
+        &:hover {
+            color: var(--color-text);
+        }
+    }
+}
+</style>

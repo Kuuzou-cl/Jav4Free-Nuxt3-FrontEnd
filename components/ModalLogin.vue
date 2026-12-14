@@ -1,57 +1,66 @@
 <template>
-    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-body">
-                    <div class="division">
-                        <div class="row row-title my-4 py-2">
-                            <div class="col-lg-12 text-center">
-                                <h6 class="title">Jav4free Area</h6>
-                            </div>
-                        </div>
-                    </div>
-                    <form class="myform px-4">
-                        <div class="form-group">
-                            <input type="email" class="form-control" placeholder="Email" v-model="email">
-                        </div>
-                        <div class="form-group">
-                            <input type="password" class="form-control" placeholder="Password" v-model="password">
-                        </div>
-                        <div class="form-group mt-3">
-                            <button @click="login()" type="button" class="btn btn-block btn-primary btn-lg">
-                                <LogIn :size="18" /> Log In
-                            </button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
+    <UiModal id="login-modal" title="Log in" description="Access your favorites on every device." size="sm">
+        <form class="login-form" novalidate @submit.prevent="login">
+            <UiInput v-model="email" label="Email" type="email" autocomplete="email" required />
+            <UiInput v-model="password" label="Password" type="password" autocomplete="current-password" required />
+            <p v-if="errorMessage" class="login-form__error" role="alert">{{ errorMessage }}</p>
+            <UiButton type="submit" variant="primary" block :loading="loading">
+                <template #icon="{ size }"><LogIn :size="size" /></template>
+                Log in
+            </UiButton>
+        </form>
+    </UiModal>
 </template>
 
 <script setup>
 import { LogIn } from '@lucide/vue';
-let email = '';
-let password = '';
+
+const email = ref('');
+const password = ref('');
+const loading = ref(false);
+const errorMessage = ref('');
 
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
+const cookieEmail = useCookie('email');
+const cookieToken = useCookie('token');
 
+// Same request and cookie handling as before; adds loading and error feedback.
 const login = async () => {
-    const { data, error } = await useFetch(api + '/users/login', {
+    errorMessage.value = '';
+    if (!email.value || !password.value) {
+        errorMessage.value = 'Enter your email and password.';
+        return;
+    }
+    loading.value = true;
+    const data = await $fetch(api + '/users/login', {
         method: 'POST',
-        body: { email, password }
-    })
-    if (data._rawValue.token != null && !data._rawValue.error) {
-        const cookieEmail = useCookie('email');
-        cookieEmail.value = email;
-        const cookieToken = useCookie('token');
-        cookieToken.value = data._rawValue.token;
+        body: { email: email.value, password: password.value }
+    }).catch(() => null);
+    if (data?.token != null && !data.error) {
+        cookieEmail.value = email.value;
+        cookieToken.value = data.token;
         reloadNuxtApp({
             path: "/",
             ttl: 1000, // default 10000
         });
+    } else {
+        loading.value = false;
+        errorMessage.value = data ? 'Incorrect email or password.' : 'Could not reach the server. Try again.';
     }
 };
-
 </script>
+
+<style scoped lang="scss">
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.login-form__error {
+    margin: 0;
+    color: var(--color-error);
+    font-size: var(--font-size-sm);
+}
+</style>

@@ -203,74 +203,9 @@
     }
 }
 
-// Navbar — replaced in phase 4
-nav.navbar {
-    min-height: var(--navbar-height);
-    border-bottom: 1px solid var(--color-border);
-    background-color: var(--color-bg) !important;
-
-    .navbar-brand img {
-        max-width: 80px;
-    }
-
-    .nav-link {
-        color: var(--color-text-secondary);
-        font-weight: var(--font-weight-medium);
-
-        &:hover,
-        &.router-link-active {
-            color: var(--color-text);
-        }
-    }
-
-    .search {
-        display: flex;
-        overflow: hidden;
-        border: 1px solid var(--color-border-strong);
-        border-radius: var(--radius-button);
-        background: var(--color-surface);
-
-        .input-search {
-            flex: 1;
-            padding: var(--space-2) var(--space-3);
-            border: 0;
-            background: transparent;
-            color: var(--color-text);
-        }
-
-        .btn-search {
-            padding: var(--space-2) var(--space-3);
-            border: 0;
-            border-left: 1px solid var(--color-border);
-            background: transparent;
-            color: var(--color-text);
-
-            &:hover {
-                background: var(--color-surface-elevated);
-            }
-        }
-    }
-}
-
 .video-jav-player {
     width: 100% !important;
     height: auto;
-}
-
-// Footer — replaced in phase 4
-footer {
-    width: 100%;
-    text-align: center;
-
-    a {
-        color: var(--color-text);
-    }
-}
-
-.footer .copyright {
-    border-top: 1px solid var(--color-border);
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-xs);
 }
 
 // Pagination — replaced by UiPagination in phase 6

@@ -1,5 +1,5 @@
 <template>
-    <main id="main" class="page ds">
+    <div class="page ds">
         <UiSectionHeader :level="1" title="Design system" subtitle="Development only — synthetic data and media." />
 
         <section class="page-section">
@@ -103,7 +103,7 @@
                 </template>
             </UiModal>
         </section>
-    </main>
+    </div>
 </template>
 
 <script setup>
