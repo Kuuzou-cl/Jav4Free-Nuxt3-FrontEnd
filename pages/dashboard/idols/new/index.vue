@@ -65,10 +65,10 @@
                 <div class="row">
                     <div class="col-lg-6 text-center">
                         <div class="row">
-                            <h6 class="title">Image</h6>
+                            <h2 class="title">Image</h2>
                         </div>
                         <div class="row justify-content-center mb-4">
-                            <img class="preview-img-jav" ref="imgCodePreview" :src="imgPreview" />
+                            <img class="preview-img-jav" ref="imgCodePreview" alt="Image preview" :src="imgPreview" />
                         </div>
                     </div>
                 </div>

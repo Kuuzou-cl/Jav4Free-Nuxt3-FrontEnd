@@ -17,8 +17,7 @@
     }
 
     // Section titles and field labels used across the admin forms
-    h6.title,
-    .row-title h6 {
+    h2.title {
         margin: 0 0 var(--space-2);
         color: var(--color-text-secondary);
         font-size: var(--font-size-sm);

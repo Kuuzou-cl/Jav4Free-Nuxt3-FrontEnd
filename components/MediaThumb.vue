@@ -43,6 +43,7 @@ const props = defineProps({
     eager: { type: Boolean, default: false },
 });
 
+const placeholderMode = usePlaceholderMedia();
 const failed = ref(false);
 const previewReady = ref(false);
 const reducedMotion = ref(false);
@@ -58,12 +59,12 @@ onMounted(() => {
 watch(() => props.src, () => { failed.value = false; });
 
 const imageSrc = computed(() => {
-    if (props.src && !failed.value) return props.src;
+    if (props.src && !failed.value && !placeholderMode) return props.src;
     const [width, height] = props.ratio === 'portrait' ? [300, 400] : [640, 360];
     return placeholderImage(props.label || props.alt, { width, height, label: props.label });
 });
 
-const showPreview = computed(() => props.previewActive && !!props.previewSrc && !reducedMotion.value);
+const showPreview = computed(() => props.previewActive && !!props.previewSrc && !reducedMotion.value && !placeholderMode);
 
 watch(showPreview, (active) => {
     if (!active) previewReady.value = false;

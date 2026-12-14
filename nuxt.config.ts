@@ -20,7 +20,10 @@ export default defineNuxtConfig({
     public: {
       appEnv: 'production',
       apiBase: process.env.NUXT_PUBLIC_API_BASE,
-      apiTokenCloudflare: process.env.API_TOKEN_CLOUDFLARE_IMAGES
+      apiTokenCloudflare: process.env.API_TOKEN_CLOUDFLARE_IMAGES,
+      // NUXT_PUBLIC_PLACEHOLDER_MEDIA=true swaps every image and video for synthetic,
+      // non-explicit placeholders (development and testing only).
+      placeholderMedia: false
     }
   },
   // Inter is self-hosted (no requests to Google Fonts); the variable font covers every weight.

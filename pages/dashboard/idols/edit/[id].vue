@@ -21,7 +21,7 @@
                 <div class="col-lg-6 d-flex justify-content-center">
                     <div class="row">
                         <div class="col-lg-12 d-flex justify-content-center">
-                            <img class="preview-img-jav" ref="imgCodePreview"
+                            <img class="preview-img-jav" ref="imgCodePreview" alt="Image preview"
                                 :src="imgPreview" />
                         </div>
                         <button class="btn btn-warning" @click="changeUrlImg()">

@@ -79,25 +79,25 @@
                 <div class="row">
                     <div class="col-lg-6 text-center">
                         <div class="row">
-                            <h6 class="title">JAV Poster</h6>
+                            <h2 class="title">JAV Poster</h2>
                         </div>
                         <div class="row justify-content-center mb-4">
-                            <img ref="imgElementPreview" :src="imgPosterPreview" />
+                            <img ref="imgElementPreview" alt="Poster preview" :src="imgPosterPreview" />
                         </div>
                     </div>
                     <div class="col-lg-6 text-center">
                         <div class="row">
-                            <h6 class="title">JAV Static</h6>
+                            <h2 class="title">JAV Static</h2>
                         </div>
                         <div class="row justify-content-center mb-4">
-                            <img ref="imgElementStatic" :src="imgStaticPreview" />
+                            <img ref="imgElementStatic" alt="Static image preview" :src="imgStaticPreview" />
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-6 text-center">
                         <div class="row">
-                            <h6 class="title">JAV Preview</h6>
+                            <h2 class="title">JAV Preview</h2>
                         </div>
                         <div class="row justify-content-center mb-4">
                             <video ref="videoElementPreview" controls>
@@ -107,7 +107,7 @@
                     </div>
                     <div class="col-lg-6 text-center">
                         <div class="row">
-                            <h6 class="title">JAV</h6>
+                            <h2 class="title">JAV</h2>
                         </div>
                         <div class="row justify-content-center mb-4">
                             <video ref="videoElementFull" controls>

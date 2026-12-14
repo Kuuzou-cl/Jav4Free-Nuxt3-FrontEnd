@@ -1,8 +1,8 @@
 <template>
     <div class="page watch-page">
         <div class="player">
-            <video class="video-jav-player" id="jav_player" :poster="javData.static || undefined">
-                <source :src="javData.video" type='video/mp4' />
+            <video class="video-jav-player" id="jav_player" :poster="posterSrc">
+                <source v-if="!placeholderMode" :src="javData.video" type='video/mp4' />
             </video>
         </div>
 
@@ -10,7 +10,7 @@
 
         <section class="page-section watch-page__more" aria-labelledby="more-videos">
             <UiSectionHeader id="more-videos" title="More videos" to="/javs/1/Latest J4F Added" link-label="View all" />
-            <VideoGrid :items="randomJavData" :eager-count="0" />
+            <VideoGrid :items="randomJavData" :eager-count="0" :heading-level="3" />
         </section>
     </div>
 </template>
@@ -42,6 +42,12 @@ if (!getJav.value?.Response?.code || !getrandomJavs.value?.Response) {
 let javData = getJav.value.Response;
 let randomJavData = getrandomJavs.value.Response;
 
+// Placeholder-media mode (development): synthetic poster, no video or timeline thumbnails.
+const placeholderMode = usePlaceholderMedia();
+const posterSrc = placeholderMode
+    ? placeholderImage(javData.code, { width: 1280, height: 720, label: javData.code })
+    : javData.static || undefined;
+
 //Set Meta
 useHead({
     title: javData.code + " | Jav4Free | " + javData.title,
@@ -63,9 +69,9 @@ onMounted(() => {
             layout: "default",
             fillToContainer: false,
             preload: true,
-            posterImage: javData.static,
+            posterImage: posterSrc,
             timelinePreview: {
-                file: javData.vtt,
+                file: placeholderMode ? '' : javData.vtt,
                 type: "VTT",
             },
             allowTheatre: false,

@@ -17,9 +17,9 @@
             >
                 <span class="video-card__code">{{ data.code }}</span>
             </MediaThumb>
-            <h3 class="video-card__title">
+            <component :is="`h${headingLevel}`" class="video-card__title">
                 <span class="visually-hidden">{{ data.code }}: </span>{{ data.title }}
-            </h3>
+            </component>
         </NuxtLink>
         <p v-if="idolName" class="video-card__meta">{{ idolName }}</p>
     </article>
@@ -30,6 +30,7 @@
 const props = defineProps({
     data: { type: Object, required: true },
     eager: { type: Boolean, default: false }, // first row: load immediately (LCP)
+    headingLevel: { type: Number, default: 3 }, // keeps the page outline without skipped levels
 });
 
 const previewing = ref(false);

@@ -26,7 +26,7 @@
 
     <section class="page-section" aria-labelledby="home-latest">
       <UiSectionHeader id="home-latest" title="Latest videos added" to="/javs/1/Latest J4F Added" link-label="View more" />
-      <VideoGrid :items="latestHomeJavs" :eager-count="0" />
+      <VideoGrid :items="latestHomeJavs" :eager-count="0" :heading-level="3" />
     </section>
 
     <AdSlot v-if="isMobile" zone="5244434" :width="300" :height="250" />

@@ -3,6 +3,7 @@
         <span class="ad-slot__label" aria-hidden="true">Ad</span>
         <div class="ad-slot__frame" :style="{ width: `${width}px`, height: `${height}px` }">
             <iframe
+                v-if="!placeholderMode"
                 :src="`//a.magsrv.com/iframe.php?idzone=${zone}&size=${width}x${height}`"
                 :width="width"
                 :height="height"
@@ -19,6 +20,8 @@
 
 <script setup>
 // Existing ad zones, with their space reserved so the page does not jump.
+// In placeholder-media mode only the empty reserved box is shown.
+const placeholderMode = usePlaceholderMedia();
 defineProps({
     zone: { type: [String, Number], required: true },
     width: { type: Number, required: true },
