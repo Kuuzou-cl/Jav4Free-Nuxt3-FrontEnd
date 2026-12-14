@@ -118,6 +118,10 @@ Medidas sobre los colores reales:
   - El nivel del título se fija con `headingLevel`.
 - **`CardJav`**: tarjeta destacada de la home. Pasa a horizontal con una *container query* (≥ 560 px de ancho propio).
 - **`CardIdol`**: retrato 3:4 con las iniciales como placeholder.
+- **`BunnyPlayer`**: reproductor de la página de vídeo.
+  - Incrusta el reproductor de Bunny Stream en un iframe 16:9. Los controles, la calidad, los subtítulos y los anuncios se configuran en la librería de Bunny, no en el frontend.
+  - Acepta en la columna `video` el enlace `/play/{library}/{video}` o el `/embed/…` (de `player.mediadelivery.net` o `iframe.mediadelivery.net`); `utils/bunnyEmbed.ts` lo convierte en la URL de embed.
+  - Si el valor no es un enlace de Bunny válido, muestra el póster con "This video is not available right now."
 - **`CardJavFull`**: panel de detalles de la página de vídeo (código, título, fecha, categorías e idols).
 - **`VideoGrid`**: rejilla de `CardScene`, o `UiEmptyState` si no hay elementos.
   - Usa `headingLevel` 2 (por defecto) cuando va justo bajo el `h1`, y 3 dentro de una sección con `h2`.
@@ -188,7 +192,7 @@ Los tres errores están en `utils/pageErrors.ts`, son `fatal` y los muestra `err
 
   En este modo:
   - todas las miniaturas y el póster del reproductor son sintéticos;
-  - no se cargan vídeos, previews ni miniaturas VTT;
+  - no se carga el reproductor de Bunny ni los previews de vídeo;
   - los anuncios se sustituyen por su caja vacía.
 
   Útil para desarrollo, demos y capturas. Está desactivado por defecto y no afecta a producción.

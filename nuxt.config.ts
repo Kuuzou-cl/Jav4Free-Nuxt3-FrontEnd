@@ -12,8 +12,7 @@ export default defineNuxtConfig({
       viewport: 'width=device-width, initial-scale=1',
       htmlAttrs: { lang: 'en' },
       meta: [{ name: 'theme-color', content: '#0D0D12' }],
-      link: [{ rel: 'icon', type: 'image/png', href: '/faviconJ4F.ico' }],
-      script: [{ src: 'https://cdn.fluidplayer.com/v3/current/fluidplayer.min.js' }]
+      link: [{ rel: 'icon', type: 'image/png', href: '/faviconJ4F.ico' }]
     },
   },
   runtimeConfig: {

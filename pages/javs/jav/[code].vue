@@ -1,10 +1,6 @@
 <template>
     <div class="page watch-page">
-        <div class="player">
-            <video class="video-jav-player" id="jav_player" :poster="posterSrc">
-                <source v-if="!placeholderMode" :src="javData.video" type='video/mp4' />
-            </video>
-        </div>
+        <BunnyPlayer class="player" :src="javData.video" :title="'Video player: ' + javData.code" :poster="posterSrc" />
 
         <CardJavFull v-bind:data="javData" />
 
@@ -42,11 +38,10 @@ if (!getJav.value?.Response?.code || !getrandomJavs.value?.Response) {
 let javData = getJav.value.Response;
 let randomJavData = getrandomJavs.value.Response;
 
-// Placeholder-media mode (development): synthetic poster, no video or timeline thumbnails.
-const placeholderMode = usePlaceholderMedia();
-const posterSrc = placeholderMode
+// Poster behind the "not available" message; synthetic in placeholder-media mode.
+const posterSrc = usePlaceholderMedia()
     ? placeholderImage(javData.code, { width: 1280, height: 720, label: javData.code })
-    : javData.static || undefined;
+    : javData.static || '';
 
 //Set Meta
 useHead({
@@ -61,37 +56,6 @@ useHead({
         }
     ]
 })
-
-//Mount Video Player
-onMounted(() => {
-    var player = fluidPlayer('jav_player', {
-        layoutControls: {
-            layout: "default",
-            fillToContainer: false,
-            preload: true,
-            posterImage: posterSrc,
-            timelinePreview: {
-                file: placeholderMode ? '' : javData.vtt,
-                type: "VTT",
-            },
-            allowTheatre: false,
-            contextMenu: {
-                controls: false
-            }
-        },
-        vastOptions: {
-            adList: [
-                {
-                    "roll": "preRoll",
-                    "vastTag": "https://s.magsrv.com/splash.php?idzone=5243940"
-                },
-            ]
-        },
-        onBeforeXMLHttpRequest: (request) => {
-            request.withCredentials = false;
-        },
-    });
-});
 
 //Cookie history
 let historyCookie = useCookie('history')
@@ -111,22 +75,11 @@ historyCookie.value = JSON.stringify(tempCookie);
     max-width: 1280px;
 }
 
-/* Video-first: the player keeps its 16:9 box before Fluid Player mounts. */
+/* Video-first: on phones the player spans the full width, flush with the navbar. */
 .player {
-    overflow: hidden;
-    border-radius: var(--radius-card);
-    background: #000;
-    aspect-ratio: var(--thumb-ratio);
-
     @media (max-width: 575.98px) {
         margin: calc(var(--space-6) * -1) calc(var(--content-padding) * -1) 0;
         border-radius: 0;
-    }
-
-    :deep(.fluid_video_wrapper),
-    :deep(video) {
-        width: 100% !important;
-        height: 100% !important;
     }
 }
 
