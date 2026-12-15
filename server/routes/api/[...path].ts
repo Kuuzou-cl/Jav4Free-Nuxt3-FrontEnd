@@ -1,14 +1,28 @@
 // Pages call the API through this route (/api/...), both during SSR and from the
-// browser, so the API itself never needs to be reachable from the internet.
-// In production nginx currently answers /api/ itself with the full public API; once
-// that block is removed (deploy/nginx.conf), browser requests arrive here instead.
-// Only what the site uses gets through: reads, plus the one POST that is a read.
+// browser: the API only listens on the server's loopback interface and is not reachable
+// from the internet. Only the endpoints the pages use get through; a page that needs a
+// new one must add it here.
+const ENDPOINTS: Record<string, 'GET' | 'POST'> = {
+  '/categories/getCategories': 'GET',
+  '/categories/getHotCategories': 'GET',
+  '/categories/getJavsByCategories': 'GET',
+  '/idols/getidolbypage': 'GET',
+  '/idols/getjavbyidol': 'GET',
+  '/idols/getrandombylimit': 'GET',
+  '/javs/getjavbycode': 'GET',
+  '/javs/getjavbypage': 'GET',
+  '/javs/getjavbyviews': 'GET',
+  '/javs/getlatest': 'GET',
+  '/javs/getrandom': 'GET',
+  '/javs/historyJav': 'POST',
+  '/search/userSearch': 'GET'
+}
+
 export default defineEventHandler((event) => {
   const path = event.path.replace(/^\/api/, '')
-  const pathname = path.split('?')[0]
+  const pathname = path.split('?')[0] ?? ''
 
-  const allowed = event.method === 'GET' || (event.method === 'POST' && pathname === '/javs/historyJav')
-  if (!allowed) {
+  if (!Object.hasOwn(ENDPOINTS, pathname) || ENDPOINTS[pathname] !== event.method) {
     throw createError({ statusCode: 404, statusMessage: 'Not Found' })
   }
 

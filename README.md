@@ -11,12 +11,13 @@ npm run dev            # http://localhost:3000
 ```
 
 Pages call the API at `/api`, and the Nuxt server forwards those requests to
-`NUXT_API_INTERNAL_URL` (`server/routes/api/[...path].ts`). Only reads are forwarded.
+`NUXT_API_INTERNAL_URL` (`server/routes/api/[...path].ts`). Only the endpoints
+the pages use are forwarded.
 
 ## Deployment (VPS)
 
 The site runs on the same VPS as the API, in `/opt/jav4free-web` (pm2 on port 3000,
-behind nginx). nginx serves the site on `/` and the API on `/api/`.
+behind nginx). nginx serves only the site.
 
 First-time setup, as root, once the API is installed:
 
@@ -28,13 +29,17 @@ bash web-setup.sh
 After that, every push to `main` deploys automatically: `.github/workflows/deploy.yml`
 connects over SSH with a key that can only run `scripts/deploy.sh`, which pulls `main`,
 builds and reloads pm2, and goes back to the previous release if the new one fails its
-health check. It needs the repository secrets `VPS_HOST`, `VPS_SSH_KEY` and
+health check. It also applies `deploy/nginx.conf`. It needs the repository secrets `VPS_HOST`, `VPS_SSH_KEY` and
 `VPS_KNOWN_HOSTS` (see the workflow file). The key is not the API's: each repository has
 its own. A deploy can also be started by hand from the Actions tab (Run workflow).
 
-### Making the API internal
+### The API is internal
 
-Delete the `location /api/` block from `deploy/nginx.conf` and from
-`/etc/nginx/sites-available/jav4free` on the server, then `systemctl reload nginx`.
-The site keeps working: Nuxt answers `/api/` with the reads it needs. Local development
-against the VPS API keeps working too, through that same limited `/api`.
+Only the website is reachable from the internet. The API listens on `127.0.0.1:8080`, nginx
+has no route to it, and Nuxt answers `/api/` with just the endpoints listed in
+`server/routes/api/[...path].ts` (add new ones there when a page needs them). Browsers do
+use `/api/`, so those reads are visible; the rest of the API is not.
+
+`deploy/nginx.conf` is applied by `scripts/deploy.sh` on every deploy. Local development
+against the VPS (`NUXT_API_INTERNAL_URL=http://<VPS>/api`) goes through that same limited
+`/api`.
