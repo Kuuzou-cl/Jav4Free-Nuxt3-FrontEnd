@@ -124,7 +124,7 @@ Medidas sobre los colores reales:
 - **`VideoGrid`**: rejilla de `CardScene`, o `UiEmptyState` si no hay elementos.
   - Usa `headingLevel` 2 (por defecto) cuando va justo bajo el `h1`, y 3 dentro de una sección con `h2`.
 - **`Navbar`**, **`SearchBar`**, **`Footer`**, **`AppLogo`**: estructura de la web pública.
-- **`AdSlot`**: zona de anuncio con su tamaño reservado, para que la página no salte al cargar.
+- **`AdSlot`**: zona de anuncio con su tamaño reservado, para que la página no salte al cargar. Sus clases CSS se llaman `reserved-zone` a propósito: los bloqueadores ocultan `.ad-slot` y con ella se perdían la caja y la separación entre secciones.
 
 Iconos: [Lucide](https://lucide.dev) importados uno a uno desde `@lucide/vue` (`import { Play } from '@lucide/vue'`). Tamaño 16–20 px. Los iconos decorativos no llevan etiqueta; los botones solo con icono usan `UiIconButton`.
 

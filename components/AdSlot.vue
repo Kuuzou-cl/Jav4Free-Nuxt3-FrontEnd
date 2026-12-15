@@ -1,7 +1,7 @@
 <template>
-    <aside class="ad-slot" aria-label="Advertisement">
-        <span class="ad-slot__label" aria-hidden="true">Ad</span>
-        <div class="ad-slot__frame" :style="{ width: `${width}px`, height: `${height}px` }">
+    <aside class="reserved-zone" aria-label="Advertisement">
+        <span class="reserved-zone__label" aria-hidden="true">Ad</span>
+        <div class="reserved-zone__frame" :style="{ width: `${width}px`, height: `${height}px` }">
             <iframe
                 v-if="!placeholderMode"
                 :src="`//a.magsrv.com/iframe.php?idzone=${zone}&size=${width}x${height}`"
@@ -21,6 +21,8 @@
 <script setup>
 // Existing ad zones, with their space reserved so the page does not jump.
 // In placeholder-media mode only the empty reserved box is shown.
+// The CSS classes avoid names like `ad-slot`: ad blockers hide those (EasyList), which
+// removed the reserved box and the spacing around it. The ad itself can still be blocked.
 const placeholderMode = usePlaceholderMedia();
 defineProps({
     zone: { type: [String, Number], required: true },
@@ -30,7 +32,7 @@ defineProps({
 </script>
 
 <style scoped lang="scss">
-.ad-slot {
+.reserved-zone {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -38,21 +40,21 @@ defineProps({
     margin: var(--space-8) 0;
 }
 
-.ad-slot__label {
+.reserved-zone__label {
     color: var(--color-text-disabled);
     font-size: var(--font-size-xs);
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
-.ad-slot__frame {
+.reserved-zone__frame {
     max-width: 100%;
     overflow: hidden;
     border-radius: var(--radius-sm);
     background: var(--color-surface);
 }
 
-.ad-slot__frame iframe {
+.reserved-zone__frame iframe {
     display: block;
 }
 </style>
