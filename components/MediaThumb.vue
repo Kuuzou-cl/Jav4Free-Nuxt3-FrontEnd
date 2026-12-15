@@ -1,5 +1,5 @@
 <template>
-    <div class="media-thumb" :class="[`media-thumb--${ratio}`, { 'is-previewing': previewReady }]">
+    <div class="media-thumb" :class="`media-thumb--${ratio}`">
         <img
             ref="img"
             class="media-thumb__img"
@@ -10,19 +10,6 @@
             decoding="async"
             @error="failed = true"
         >
-        <video
-            v-if="showPreview"
-            class="media-thumb__video"
-            :src="previewSrc"
-            muted
-            loop
-            autoplay
-            playsinline
-            preload="none"
-            aria-hidden="true"
-            tabindex="-1"
-            @playing="previewReady = true"
-        />
         <div v-if="$slots.default" class="media-thumb__overlay">
             <slot />
         </div>
@@ -30,14 +17,11 @@
 </template>
 
 <script setup>
-// 16:9 (or 3:4) image with a lazy hover preview. The parent card controls
-// `previewActive` (hover or keyboard focus). The <video> only exists while the
-// preview is active, so nothing is downloaded until someone asks for it.
+// 16:9 (or 3:4) lazy image. Falls back to a synthetic placeholder when the
+// image is missing or fails to load (and always in placeholder-media mode).
 const props = defineProps({
     src: { type: String, default: '' },
     alt: { type: String, default: '' },
-    previewSrc: { type: String, default: '' },
-    previewActive: { type: Boolean, default: false },
     ratio: { type: String, default: 'video' }, // video (16:9) | portrait (3:4)
     label: { type: String, default: '' },      // text drawn on the fallback image
     eager: { type: Boolean, default: false },
@@ -45,13 +29,10 @@ const props = defineProps({
 
 const placeholderMode = usePlaceholderMedia();
 const failed = ref(false);
-const previewReady = ref(false);
-const reducedMotion = ref(false);
 
 const img = ref(null);
 
 onMounted(() => {
-    reducedMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // A server-rendered <img> can fail before hydration, when @error is not yet bound.
     if (img.value?.complete && img.value.naturalWidth === 0) failed.value = true;
 });
@@ -62,12 +43,6 @@ const imageSrc = computed(() => {
     if (props.src && !failed.value && !placeholderMode) return props.src;
     const [width, height] = props.ratio === 'portrait' ? [300, 400] : [640, 360];
     return placeholderImage(props.label || props.alt, { width, height, label: props.label });
-});
-
-const showPreview = computed(() => props.previewActive && !!props.previewSrc && !reducedMotion.value && !placeholderMode);
-
-watch(showPreview, (active) => {
-    if (!active) previewReady.value = false;
 });
 </script>
 
@@ -84,22 +59,12 @@ watch(showPreview, (active) => {
     aspect-ratio: 3 / 4;
 }
 
-.media-thumb__img,
-.media-thumb__video {
+.media-thumb__img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-}
-
-.media-thumb__video {
-    opacity: 0;
-    transition: opacity var(--duration-base) var(--ease);
-}
-
-.is-previewing .media-thumb__video {
-    opacity: 1;
 }
 
 .media-thumb__overlay {

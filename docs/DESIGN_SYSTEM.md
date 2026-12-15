@@ -110,11 +110,9 @@ Medidas sobre los colores reales:
 ### De dominio (`components`)
 
 - **`MediaThumb`**: imagen 16:9 (o 3:4 con `ratio="portrait"`) con carga diferida.
-  - Crea el `<video>` de preview solo mientras `previewActive` está activo.
   - Si la imagen falla, también antes de la hidratación, la sustituye por un placeholder sintético.
-- **`CardScene`**: tarjeta de vídeo de los listados.
+- **`CardScene`**: tarjeta de vídeo de los listados, con la imagen `poster`.
   - Un único enlace, con el código en un badge y el título limitado a 2 líneas.
-  - El preview se activa con hover o con foco de teclado.
   - El nivel del título se fija con `headingLevel`.
 - **`CardJav`**: tarjeta destacada de la home. Pasa a horizontal con una *container query* (≥ 560 px de ancho propio).
 - **`CardIdol`**: retrato 3:4 con las iniciales como placeholder.
@@ -175,7 +173,7 @@ Los tres errores están en `utils/pageErrors.ts`, son `fatal` y los muestra `err
   - landmarks: `header`, `nav`, `main`, `aside`, `footer`;
   - `aria-current="page"` en la navegación y la paginación.
 - **Imágenes**: un `alt` descriptivo si aporta información; `alt=""` si el texto de al lado ya la describe (tarjetas).
-- **Movimiento**: con `prefers-reduced-motion` se desactivan las transiciones y no se reproducen los previews en hover.
+- **Movimiento**: con `prefers-reduced-motion` se desactivan las transiciones.
 - **Contraste**: revisa §3 antes de introducir un color nuevo.
 
 ## 7. Media de prueba (placeholders)
@@ -192,7 +190,7 @@ Los tres errores están en `utils/pageErrors.ts`, son `fatal` y los muestra `err
 
   En este modo:
   - todas las miniaturas y el póster del reproductor son sintéticos;
-  - no se carga el reproductor de Bunny ni los previews de vídeo;
+  - no se carga el reproductor de Bunny;
   - los anuncios se sustituyen por su caja vacía.
 
   Útil para desarrollo, demos y capturas. Está desactivado por defecto y no afecta a producción.

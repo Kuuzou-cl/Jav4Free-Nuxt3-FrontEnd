@@ -1,16 +1,8 @@
 <template>
-    <article
-        class="video-card"
-        @mouseenter="previewing = true"
-        @mouseleave="previewing = false"
-        @focusin="previewing = true"
-        @focusout="previewing = false"
-    >
+    <article class="video-card">
         <NuxtLink :to="'/javs/jav/' + data.code + '?' + data.title" class="video-card__link">
             <MediaThumb
-                :src="data.static"
-                :preview-src="data.preview"
-                :preview-active="previewing"
+                :src="data.poster"
                 :alt="''"
                 :label="data.code"
                 :eager="eager"
@@ -26,14 +18,13 @@
 </template>
 
 <script setup>
-// Video card: 16:9 thumbnail with hover/focus preview, code badge and title.
+// Video card: 16:9 poster thumbnail, code badge and title.
 const props = defineProps({
     data: { type: Object, required: true },
     eager: { type: Boolean, default: false }, // first row: load immediately (LCP)
     headingLevel: { type: Number, default: 3 }, // keeps the page outline without skipped levels
 });
 
-const previewing = ref(false);
 const idolName = computed(() => props.data.idols?.[0]?.name ?? '');
 </script>
 

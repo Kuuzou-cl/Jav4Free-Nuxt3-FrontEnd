@@ -90,7 +90,7 @@
             <UiSectionHeader title="Media thumbnails" to="#" link-label="View all" />
             <ul class="media-grid">
                 <li v-for="j in fixtureJavs.slice(0, 4)" :key="j.id">
-                    <MediaThumb :src="j.static" :alt="j.title" :label="j.code" />
+                    <MediaThumb :src="j.poster" :alt="j.title" :label="j.code" />
                 </li>
                 <li><MediaThumb src="/broken.jpg" alt="Broken image falls back" label="FALLBACK" /></li>
             </ul>

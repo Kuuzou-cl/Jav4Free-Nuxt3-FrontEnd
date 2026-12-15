@@ -41,7 +41,7 @@ let randomJavData = getrandomJavs.value.Response;
 // Poster behind the "not available" message; synthetic in placeholder-media mode.
 const posterSrc = usePlaceholderMedia()
     ? placeholderImage(javData.code, { width: 1280, height: 720, label: javData.code })
-    : javData.static || '';
+    : javData.poster || '';
 
 //Set Meta
 useHead({
