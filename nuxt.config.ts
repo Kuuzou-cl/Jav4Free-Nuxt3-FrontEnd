@@ -16,9 +16,12 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: {
+    // Where the server reaches the API (NUXT_API_INTERNAL_URL). Never sent to the browser.
+    apiInternalUrl: 'http://127.0.0.1:8080',
     public: {
       appEnv: 'production',
-      apiBase: process.env.NUXT_PUBLIC_API_BASE,
+      // Same-origin path handled by server/routes/api/[...path].ts.
+      apiBase: '/api',
       // NUXT_PUBLIC_PLACEHOLDER_MEDIA=true swaps every image and video for synthetic,
       // non-explicit placeholders (development and testing only).
       placeholderMedia: false
