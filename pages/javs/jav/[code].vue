@@ -31,7 +31,6 @@ if (error.value) {
 
 // An unknown code comes back as `Response: []` (no code).
 if (!getJav.value?.Response?.code || !getrandomJavs.value?.Response) {
-    console.log('NULL Jav');
     throw deadEndError();
 }
 
