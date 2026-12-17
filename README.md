@@ -19,7 +19,11 @@ the pages use are forwarded.
 The site runs on the same VPS as the API, in `/opt/jav4free-web` (pm2 on port 3000,
 behind nginx). nginx serves only the site.
 
-First-time setup, as root, once the API is installed:
+The site is https://jav4free.watch; HTTP and `www` redirect there, and the server's IP or any
+other domain gets no answer. The Let's Encrypt certificate is requested by
+`scripts/server-setup.sh` and renewed by `certbot.timer`.
+
+First-time setup, as root, once the API is installed and the DNS points to the server:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Kuuzou-cl/Jav4Free-Nuxt3-FrontEnd/main/scripts/server-setup.sh -o web-setup.sh
@@ -41,5 +45,5 @@ has no route to it, and Nuxt answers `/api/` with just the endpoints listed in
 use `/api/`, so those reads are visible; the rest of the API is not.
 
 `deploy/nginx.conf` is applied by `scripts/deploy.sh` on every deploy. Local development
-against the VPS (`NUXT_API_INTERNAL_URL=http://<VPS>/api`) goes through that same limited
+against the VPS (`NUXT_API_INTERNAL_URL=https://jav4free.watch/api`) goes through that same limited
 `/api`.

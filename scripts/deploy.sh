@@ -44,11 +44,11 @@ sync_nginx() {
   fi
 }
 
-# Through nginx, the site must answer and the API's own root must not (it returns 200).
+# Through nginx over HTTPS (so the certificate is checked too), the site must answer and the API's own root must not (it returns 200).
 public_ok() {
-  local site api
-  site=$(curl -s -o /dev/null -m 15 -w '%{http_code}' http://127.0.0.1/ || true)
-  api=$(curl -s -o /dev/null -m 15 -w '%{http_code}' http://127.0.0.1/api/ || true)
+  local site api url=https://jav4free.watch local_dns=jav4free.watch:443:127.0.0.1
+  site=$(curl -s -o /dev/null -m 15 -w '%{http_code}' --resolve "$local_dns" "$url/" || true)
+  api=$(curl -s -o /dev/null -m 15 -w '%{http_code}' --resolve "$local_dns" "$url/api/" || true)
   echo "via nginx: site HTTP $site (expected 200), API root HTTP $api (expected 404)"
   [ "$site" = "200" ] && [ "$api" = "404" ]
 }
