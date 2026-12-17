@@ -22,7 +22,11 @@ export function bunnyEmbedUrl(value: string | null | undefined): string | null {
 
     const [, libraryId, videoId] = match;
     const embed = new URL(`https://${url.hostname}/embed/${libraryId}/${videoId}`);
-    // Keep any player options already stored with the link (e.g. ?autoplay=false).
+    // Bunny bills per GB delivered: download nothing until playback starts, and no more
+    // quality than the player's size on screen needs.
+    embed.searchParams.set('preload', 'false');
+    embed.searchParams.set('levelCap', 'true');
+    // Player options already stored with the link (e.g. ?autoplay=false) win over these.
     url.searchParams.forEach((v, k) => embed.searchParams.set(k, v));
     return embed.toString();
 }
