@@ -134,7 +134,7 @@ Iconos: [Lucide](https://lucide.dev) importados uno a uno desde `@lucide/vue` (`
 
 - **`layouts/default.vue`** (único layout): enlace "Skip to content", `Navbar` fija de 64 px, `<main id="main">` y `Footer`. La web no tiene cuentas de usuario; el historial se guarda en una cookie del navegador durante un año, con los últimos 100 vídeos (`composables/useHistory.ts`).
 - **Breakpoints** (mobile-first, `min-width`): 576 px (datos del vídeo en dos columnas), 768 px (buscador en la barra y más padding) y 1024 px (navegación completa en la barra). Se comprueban las vistas a 375, 768 y 1440 px.
-- **Rejillas**: usa `.media-grid` (vídeos) o `.portrait-grid` (idols); para destacados, `UiCarousel`. Las columnas salen solas con `auto-fill`/`auto-fit`; no uses las clases `col-*` para el contenido.
+- **Rejillas**: usa `.media-grid` (vídeos) o `.portrait-grid` (idols); para destacados, `UiCarousel`. Las columnas salen solas con `auto-fill`/`auto-fit`; no uses las clases `col-*` para el contenido. La de idols tiene 2, 3, 4, 6 u 8 columnas, que dividen las 24 idols por página de la API (`listPerPageIdols`): si cambias una cosa, revisa la otra.
 
 Esqueleto de una página pública nueva:
 
