@@ -18,7 +18,7 @@
 </template>
 
 <script setup>
-// Video card: 16:9 poster thumbnail, code badge and title (the code until the video has one).
+// Video card: whole cover, code badge and title (the code until the video has one).
 const props = defineProps({
     data: { type: Object, required: true },
     eager: { type: Boolean, default: false }, // first row: load immediately (LCP)

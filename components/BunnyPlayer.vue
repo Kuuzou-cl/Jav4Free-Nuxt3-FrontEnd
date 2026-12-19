@@ -40,7 +40,7 @@ const embedUrl = computed(() => (placeholderMode ? null : bunnyEmbedUrl(props.sr
     overflow: hidden;
     border-radius: var(--radius-card);
     background: #000;
-    aspect-ratio: var(--thumb-ratio);
+    aspect-ratio: var(--player-ratio);
 }
 
 .bunny-player__frame,

@@ -73,6 +73,7 @@ defineProps({
     .feature-card__media :deep(.media-thumb) {
         height: 100%;
         min-height: 100%;
+        background: none; // the cover is centred when the text is taller
     }
 }
 

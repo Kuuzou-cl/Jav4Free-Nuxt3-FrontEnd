@@ -17,12 +17,12 @@
 </template>
 
 <script setup>
-// 16:9 (or 3:4) lazy image. Falls back to a synthetic placeholder when the
+// Lazy image: a video cover, always whole, or a 3:4 portrait, cropped to fill. Falls back to a synthetic placeholder when the
 // image is missing or fails to load (and always in placeholder-media mode).
 const props = defineProps({
     src: { type: String, default: '' },
     alt: { type: String, default: '' },
-    ratio: { type: String, default: 'video' }, // video (16:9) | portrait (3:4)
+    ratio: { type: String, default: 'video' }, // video (cover) | portrait (3:4)
     label: { type: String, default: '' },      // text drawn on the fallback image
     eager: { type: Boolean, default: false },
 });
@@ -41,7 +41,7 @@ watch(() => props.src, () => { failed.value = false; });
 
 const imageSrc = computed(() => {
     if (props.src && !failed.value && !placeholderMode) return props.src;
-    const [width, height] = props.ratio === 'portrait' ? [300, 400] : [640, 360];
+    const [width, height] = props.ratio === 'portrait' ? [300, 400] : [640, 430];
     return placeholderImage(props.label || props.alt, { width, height, label: props.label });
 });
 </script>
@@ -52,7 +52,7 @@ const imageSrc = computed(() => {
     overflow: hidden;
     border-radius: var(--radius-card);
     background: var(--color-surface-elevated);
-    aspect-ratio: var(--thumb-ratio);
+    aspect-ratio: var(--cover-ratio);
 }
 
 .media-thumb--portrait {
@@ -64,6 +64,10 @@ const imageSrc = computed(() => {
     inset: 0;
     width: 100%;
     height: 100%;
+    object-fit: contain;
+}
+
+.media-thumb--portrait .media-thumb__img {
     object-fit: cover;
 }
 

@@ -108,7 +108,8 @@ $radius-modal: 12px;
     --content-max-width: 1600px;
     --content-padding: var(--space-4);
     --grid-gap: 16px;
-    --thumb-ratio: 16 / 9;
+    --player-ratio: 16 / 9;
+    --cover-ratio: 800 / 538; // size of nearly every video cover
     --control-height: 40px;
     --control-height-sm: 32px;
 

@@ -57,7 +57,7 @@ defineProps({
 }
 
 .ui-skeleton--thumb {
-    aspect-ratio: var(--thumb-ratio);
+    aspect-ratio: var(--cover-ratio);
     margin-bottom: var(--space-1);
     border-radius: var(--radius-card);
 }

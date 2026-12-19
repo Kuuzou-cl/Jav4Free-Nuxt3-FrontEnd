@@ -59,7 +59,7 @@ Regla: los estilos de un componente van en su `<style scoped>` y usan `var(--…
   - `--content-max-width` 1600px
   - `--content-padding`: 16px, 24px desde 768px
   - `--grid-gap` 16px
-  - `--thumb-ratio` 16/9
+  - `--cover-ratio` 800/538 (portadas) y `--player-ratio` 16/9 (reproductor)
   - `--control-height` 40px y `--control-height-sm` 32px
 
 ### Movimiento, sombras, foco y capas
@@ -111,7 +111,7 @@ Medidas sobre los colores reales:
 
 ### De dominio (`components`)
 
-- **`MediaThumb`**: imagen 16:9 (o 3:4 con `ratio="portrait"`) con carga diferida.
+- **`MediaThumb`**: portada de vídeo, siempre entera (o retrato 3:4 recortado con `ratio="portrait"`), con carga diferida.
   - Si la imagen falla, también antes de la hidratación, la sustituye por un placeholder sintético.
 - **`CardScene`**: tarjeta de vídeo de los listados, con la imagen `poster`.
   - Un único enlace, con el código en un badge y el título limitado a 2 líneas.
@@ -134,7 +134,7 @@ Iconos: [Lucide](https://lucide.dev) importados uno a uno desde `@lucide/vue` (`
 
 - **`layouts/default.vue`** (único layout): enlace "Skip to content", `Navbar` fija de 64 px, `<main id="main">` y `Footer`. La web no tiene cuentas de usuario; el historial se guarda en una cookie del navegador durante un año, con los últimos 100 vídeos (`composables/useHistory.ts`).
 - **Breakpoints** (mobile-first, `min-width`): 576 px (datos del vídeo en dos columnas), 768 px (buscador en la barra y más padding) y 1024 px (navegación completa en la barra). Se comprueban las vistas a 375, 768 y 1440 px.
-- **Rejillas**: usa `.media-grid` (vídeos 16:9) o `.portrait-grid` (idols); para destacados, `UiCarousel`. Las columnas salen solas con `auto-fill`/`auto-fit`; no uses las clases `col-*` para el contenido.
+- **Rejillas**: usa `.media-grid` (vídeos) o `.portrait-grid` (idols); para destacados, `UiCarousel`. Las columnas salen solas con `auto-fill`/`auto-fit`; no uses las clases `col-*` para el contenido.
 
 Esqueleto de una página pública nueva:
 
