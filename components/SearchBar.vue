@@ -1,6 +1,6 @@
 <template>
     <form class="search-bar" role="search" @submit.prevent="searchQuery">
-        <label :for="inputId" class="visually-hidden">Search code or idols</label>
+        <label :for="inputId" class="visually-hidden">Search by code, idol, category or title</label>
         <Search class="search-bar__icon" :size="18" aria-hidden="true" />
         <input
             :id="inputId"
@@ -8,7 +8,7 @@
             v-model="searching"
             class="search-bar__input"
             type="search"
-            placeholder="Search code or idols"
+            placeholder="Code, idol, category, title"
             autocomplete="off"
             enterkeyhint="search"
             required

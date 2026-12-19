@@ -2,10 +2,22 @@
     <div class="page">
         <UiSectionHeader :level="1" :title="`Results for “${query}”`" :subtitle="subtitle" />
 
+        <p v-if="javbysearch.corrected" class="search-note" role="status">Showing results for “{{ javbysearch.corrected }}”.</p>
+        <p v-if="javbysearch.partial" class="search-note" role="status">No video matches every word. These match some of them.</p>
+
+        <ul v-if="related.length" class="chip-list search-related" aria-label="Matching idols and categories">
+            <li v-for="item in related" :key="item.to">
+                <UiChip :to="item.to" :variant="item.idol ? 'accent' : 'neutral'">
+                    <template #icon="{ size }"><component :is="item.idol ? UserRound : Tags" :size="size" /></template>
+                    {{ item.name }}
+                </UiChip>
+            </li>
+        </ul>
+
         <VideoGrid
             :items="javbysearch.Javs"
             empty-title="No results found"
-            :empty-description="`Nothing matches “${query}”. Try a video code (e.g. ABC-123), an idol name or a category.`"
+            :empty-description="`Nothing matches “${query}”. Try a video code (e.g. ABC-123), an idol, a category or a word of the title.`"
         >
             <template #icon="{ size }"><SearchX :size="size" /></template>
             <template #empty-action>
@@ -18,7 +30,7 @@
 </template>
 
 <script setup>
-import { SearchX } from '@lucide/vue';
+import { SearchX, Tags, UserRound } from '@lucide/vue';
 
 const route = useRoute();
 
@@ -52,7 +64,17 @@ if (getSearch.value.Response == null) {
 
 const javbysearch = getSearch.value.Response;
 
-const subtitle = javbysearch.lastPage > 1 ? `Page ${page} of ${javbysearch.lastPage}` : '';
+const subtitle = [
+    javbysearch.total && `${javbysearch.total} ${javbysearch.total === 1 ? 'video' : 'videos'}`,
+    javbysearch.lastPage > 1 && `Page ${page} of ${javbysearch.lastPage}`,
+].filter(Boolean).join(' · ');
+
+// Idols and categories named in the search, as shortcuts to their pages.
+const MAX_RELATED = 6;
+const related = [
+    ...(javbysearch.Idols ?? []).slice(0, MAX_RELATED).map(({ name }) => ({ name, to: idolPath(name), idol: true })),
+    ...(javbysearch.Categories ?? []).slice(0, MAX_RELATED).map(({ name }) => ({ name, to: categoryPath(name), idol: false })),
+];
 
 useHead({
     title: '"' + query + '" | Jav4Free | Watch Adult Porn Videos ',
@@ -63,3 +85,15 @@ useHead({
     ]
 })
 </script>
+
+
+<style scoped lang="scss">
+.search-note {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-secondary);
+}
+
+.search-related {
+    margin-bottom: var(--space-6);
+}
+</style>
