@@ -14,7 +14,7 @@
             </template>
         </VideoGrid>
 
-        <UiPagination :page="page" :last-page="javsbyidol.lastPage" :to="(p) => '/av-idol/' + javsbyidol.Idol.name + '/' + p" />
+        <UiPagination :page="page" :last-page="javsbyidol.lastPage" :to="(p) => idolPath(javsbyidol.Idol.name, p)" />
     </div>
 </template>
 
@@ -34,7 +34,7 @@ if (page == null || page == "" || page < 1) {
     page = 1;
 }
 
-const { data: getIdol, error } = await useFetch(api + '/idols/getjavbyidol?page=' + page + '&name=' + name);
+const { data: getIdol, error } = await useFetch(api + '/idols/getjavbyidol?page=' + page + '&name=' + encodeURIComponent(name));
 
 if (error.value) {
     throw loadFailedError();

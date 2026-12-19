@@ -1,6 +1,6 @@
 <template>
     <article class="video-card">
-        <NuxtLink :to="'/javs/jav/' + data.code + '?' + data.title" class="video-card__link">
+        <NuxtLink :to="'/javs/jav/' + data.code" class="video-card__link">
             <MediaThumb
                 :src="data.poster"
                 :alt="''"
@@ -10,7 +10,7 @@
                 <span class="video-card__code">{{ data.code }}</span>
             </MediaThumb>
             <component :is="`h${headingLevel}`" class="video-card__title">
-                <span class="visually-hidden">{{ data.code }}: </span>{{ data.title }}
+                <span v-if="data.title" class="visually-hidden">{{ data.code }}: </span>{{ data.title || data.code }}
             </component>
         </NuxtLink>
         <p v-if="idolName" class="video-card__meta">{{ idolName }}</p>
@@ -18,7 +18,7 @@
 </template>
 
 <script setup>
-// Video card: 16:9 poster thumbnail, code badge and title.
+// Video card: 16:9 poster thumbnail, code badge and title (the code until the video has one).
 const props = defineProps({
     data: { type: Object, required: true },
     eager: { type: Boolean, default: false }, // first row: load immediately (LCP)

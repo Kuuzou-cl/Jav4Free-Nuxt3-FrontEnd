@@ -19,7 +19,7 @@
       <UiSectionHeader id="home-categories" title="Hot categories" to="/categories" link-label="All categories" />
       <ul class="chip-list">
         <li v-for="category in hotCategories" :key="category.id">
-          <UiChip :to="'/categories/' + category.name + '/1'">{{ category.name }}</UiChip>
+          <UiChip :to="categoryPath(category.name)">{{ category.name }}</UiChip>
         </li>
       </ul>
     </section>

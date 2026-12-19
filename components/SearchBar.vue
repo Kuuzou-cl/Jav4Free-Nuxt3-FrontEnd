@@ -34,7 +34,7 @@ const searching = ref(route.name === 'search-query-page' ? String(route.params.q
 const searchQuery = () => {
     const query = searching.value.trim();
     if (!query) return;
-    router.push({ path: '/search/' + query + '/1' });
+    router.push(searchPath(query));
     emit('submitted');
 };
 

@@ -15,7 +15,7 @@
             </template>
         </VideoGrid>
 
-        <UiPagination :page="page" :last-page="getJavs.lastPage" :to="(p) => '/categories/' + name + '/' + p" />
+        <UiPagination :page="page" :last-page="getJavs.lastPage" :to="(p) => categoryPath(name, p)" />
     </div>
 </template>
 
@@ -37,7 +37,7 @@ if (page == null || page == "" || page < 1) {
     page = 1;
 }
 
-const { data: CategoryData, error } = await useFetch(api + '/categories/getJavsByCategories?page=' + page + '&name=' + name);
+const { data: CategoryData, error } = await useFetch(api + '/categories/getJavsByCategories?page=' + page + '&name=' + encodeURIComponent(name));
 
 if (error.value) {
     throw loadFailedError();

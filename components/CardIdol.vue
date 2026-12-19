@@ -1,5 +1,5 @@
 <template>
-    <NuxtLink :to="'/av-idol/' + data.name + '/1'" class="idol-card">
+    <NuxtLink :to="idolPath(data.name)" class="idol-card">
         <MediaThumb :src="data.poster" alt="" ratio="portrait" :label="initials" />
         <span class="idol-card__name">{{ data.name }}</span>
         <span v-if="data.quantity != null" class="idol-card__count">

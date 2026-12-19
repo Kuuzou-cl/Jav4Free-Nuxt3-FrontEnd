@@ -3,8 +3,8 @@
     <div class="jav-details__main">
       <div class="jav-details__heading">
         <div class="jav-details__titles">
-          <p class="jav-details__code">{{ data.code }}</p>
-          <h1 id="jav-title" class="jav-details__title">{{ data.title }}</h1>
+          <p v-if="data.title" class="jav-details__code">{{ data.code }}</p>
+          <h1 id="jav-title" class="jav-details__title">{{ data.title || data.code }}</h1>
         </div>
       </div>
 
@@ -18,7 +18,7 @@
           <dd>
             <ul class="chip-list">
               <li v-for="category in data.categories" :key="category.id">
-                <UiChip size="sm" :to="'/categories/' + category.name + '/1'">{{ category.name }}</UiChip>
+                <UiChip size="sm" :to="categoryPath(category.name)">{{ category.name }}</UiChip>
               </li>
             </ul>
           </dd>
@@ -28,7 +28,7 @@
           <dd>
             <ul class="chip-list">
               <li v-for="idol in data.idols" :key="idol.id">
-                <UiChip size="sm" variant="accent" :to="'/av-idol/' + idol.name + '/1'">
+                <UiChip size="sm" variant="accent" :to="idolPath(idol.name)">
                   <template #icon="{ size }"><UserRound :size="size" /></template>
                   {{ idol.name }}
                 </UiChip>

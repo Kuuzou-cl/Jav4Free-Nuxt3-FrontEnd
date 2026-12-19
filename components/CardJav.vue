@@ -8,17 +8,17 @@
                 <span class="feature-card__code">{{ data.code }}</span>
                 <h3 class="feature-card__title">
                     <NuxtLink :to="'/javs/jav/' + data.code" class="feature-card__title-link">
-                        <span class="visually-hidden">{{ data.code }}: </span>{{ data.title }}
+                        <span v-if="data.title" class="visually-hidden">{{ data.code }}: </span>{{ data.title || data.code }}
                     </NuxtLink>
                 </h3>
                 <ul v-if="data.categories?.length" class="chip-list" aria-label="Categories">
                     <li v-for="category in data.categories.slice(0, 4)" :key="category.id">
-                        <UiChip size="sm" :to="'/categories/' + category.name + '/1'">{{ category.name }}</UiChip>
+                        <UiChip size="sm" :to="categoryPath(category.name)">{{ category.name }}</UiChip>
                     </li>
                 </ul>
                 <p v-if="data.idols?.[0]" class="feature-card__idol">
                     <UserRound :size="14" />
-                    <NuxtLink :to="'/av-idol/' + data.idols[0].name + '/1'">{{ data.idols[0].name }}</NuxtLink>
+                    <NuxtLink :to="idolPath(data.idols[0].name)">{{ data.idols[0].name }}</NuxtLink>
                 </p>
             </div>
         </div>

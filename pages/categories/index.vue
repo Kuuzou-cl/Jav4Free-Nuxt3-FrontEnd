@@ -10,7 +10,7 @@
 
         <ul v-if="visibleCategories.length" class="category-grid">
             <li v-for="category in visibleCategories" :key="category.id">
-                <NuxtLink :to="'/categories/' + category.name + '/1'" class="category-tile">
+                <NuxtLink :to="categoryPath(category.name)" class="category-tile">
                     <span>{{ category.name }}</span>
                     <ChevronRight :size="16" class="category-tile__icon" />
                 </NuxtLink>

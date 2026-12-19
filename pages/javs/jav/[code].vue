@@ -44,13 +44,11 @@ const posterSrc = usePlaceholderMedia()
 
 //Set Meta
 useHead({
-    title: javData.code + " | Jav4Free | " + javData.title,
+    title: [javData.code, "Jav4Free", javData.title].filter(Boolean).join(" | "),
     meta: [
         {
             name: 'description', content: "Jav4Free, watch " +
-                javData.code +
-                " , " +
-                javData.title +
+                [javData.code, javData.title].filter(Boolean).join(" , ") +
                 " , Here you can find almost every Idol and Actress of japanese adult videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality."
         }
     ]

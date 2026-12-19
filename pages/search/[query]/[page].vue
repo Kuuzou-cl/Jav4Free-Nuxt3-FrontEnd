@@ -13,7 +13,7 @@
             </template>
         </VideoGrid>
 
-        <UiPagination :page="page" :last-page="javbysearch.lastPage" :to="(p) => '/search/' + query + '/' + p" />
+        <UiPagination :page="page" :last-page="javbysearch.lastPage" :to="(p) => searchPath(query, p)" />
     </div>
 </template>
 
@@ -40,7 +40,7 @@ if (query == null || query == "") {
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
 
-const { data: getSearch, error } = await useFetch(api+'/search/userSearch?keyword=' + query + '&page=' + page);
+const { data: getSearch, error } = await useFetch(api+'/search/userSearch?keyword=' + encodeURIComponent(query) + '&page=' + page);
 
 if (error.value) {
     throw loadFailedError();
