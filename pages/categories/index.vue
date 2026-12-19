@@ -11,8 +11,8 @@
         <ul v-if="visibleCategories.length" class="category-grid">
             <li v-for="category in visibleCategories" :key="category.id">
                 <NuxtLink :to="categoryPath(category.name)" class="category-tile">
-                    <span>{{ category.name }}</span>
-                    <ChevronRight :size="16" class="category-tile__icon" />
+                    <span class="category-tile__name">{{ category.name }}</span>
+                    <span class="category-tile__count">{{ category.countJav }}<span class="visually-hidden">{{ category.countJav === 1 ? ' video' : ' videos' }}</span></span>
                 </NuxtLink>
             </li>
         </ul>
@@ -28,7 +28,7 @@
 </template>
 
 <script setup>
-import { ChevronRight, ListFilter, Tags } from '@lucide/vue';
+import { ListFilter, Tags } from '@lucide/vue';
 
 useHead({
     title: 'Categories on Jav4Free | Japanese Adult Videos for Free',
@@ -95,7 +95,7 @@ const visibleCategories = computed(() => {
         background-color var(--duration-fast) var(--ease),
         border-color var(--duration-fast) var(--ease);
 
-    span {
+    .category-tile__name {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -106,14 +106,16 @@ const visibleCategories = computed(() => {
         background: var(--color-surface-elevated);
         color: var(--color-text);
 
-        .category-tile__icon {
+        .category-tile__count {
             color: var(--color-primary-light);
         }
     }
 }
 
-.category-tile__icon {
-    color: var(--color-text-disabled);
+.category-tile__count {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-variant-numeric: tabular-nums;
     transition: color var(--duration-fast) var(--ease);
 }
 </style>

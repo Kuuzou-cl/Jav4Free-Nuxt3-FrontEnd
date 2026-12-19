@@ -100,9 +100,10 @@ Medidas sobre los colores reales:
 | `UiButton` | Toda acción con texto. Si recibe `to` renderiza `NuxtLink`, si recibe `href` un `<a>` y si no un `<button>`. | `variant` primary · secondary · ghost · danger; `size` sm · md · lg; `loading`, `disabled`, `block`; slots `icon` / `icon-end` |
 | `UiIconButton` | Acción solo con icono. | `label` (**obligatorio**: se usa como `aria-label` y `title`), `variant` ghost · secondary · overlay, `size`, `to`, `pressed` |
 | `UiInput` | Campo de texto con etiqueta asociada. | `v-model`, `label`, `hideLabel`, `hint`, `error` (añade `aria-invalid` y `aria-describedby`), slot `icon` |
+| `UiSelect` | Orden o filtro de un listado. | `v-model`, `label` (solo para lectores de pantalla), `options` (`{ value, label }`), slot `icon` |
 | `UiChip` | Categorías, idols, filtros. | `to`, `variant` neutral · accent, `size`, `active` |
 | `UiSectionHeader` | Título de página o de sección, con enlace o acciones opcionales. | `title`, `subtitle`, `level` (1–3), `id`, `to` + `linkLabel`, slot `actions` |
-| `UiCarousel` | Sección con título y tarjetas que se desplazan en horizontal (táctil, teclado o flechas). Muestra 1, 2 o 3 tarjetas según su ancho. | `items` (con `id`), `title`, `level`, `id`, `to` + `linkLabel`, slot por defecto `{ item, index }` |
+| `UiCarousel` | Sección con título y tarjetas que se desplazan en horizontal (táctil, teclado o flechas). Muestra 1, 2 o 3 tarjetas según su ancho; con `compact`, para tarjetas pequeñas (`CardScene`), hasta 5. | `compact`, `items` (con `id`), `title`, `level`, `id`, `to` + `linkLabel`, slot por defecto `{ item, index }` |
 | `UiPagination` | Paginación con enlaces reales. Se oculta si solo hay una página. | `page`, `lastPage`, `to(p)` → ruta, `window`, `label` |
 | `UiSkeleton` | Estado de carga. | `variant` video · idol · text |
 | `UiEmptyState` | Estado vacío o de error. | `title`, `description`, `tone` neutral · error (`role="alert"`), slots `icon` y por defecto (acciones) |
@@ -131,7 +132,7 @@ Iconos: [Lucide](https://lucide.dev) importados uno a uno desde `@lucide/vue` (`
 
 ## 5. Layouts y patrones de página
 
-- **`layouts/default.vue`** (único layout): enlace "Skip to content", `Navbar` fija de 64 px, `<main id="main">` y `Footer`. La web no tiene cuentas de usuario; el historial se guarda en una cookie del navegador (`utils/historyCookie.ts`).
+- **`layouts/default.vue`** (único layout): enlace "Skip to content", `Navbar` fija de 64 px, `<main id="main">` y `Footer`. La web no tiene cuentas de usuario; el historial se guarda en una cookie del navegador durante un año, con los últimos 100 vídeos (`composables/useHistory.ts`).
 - **Breakpoints** (mobile-first, `min-width`): 576 px (datos del vídeo en dos columnas), 768 px (buscador en la barra y más padding) y 1024 px (navegación completa en la barra). Se comprueban las vistas a 375, 768 y 1440 px.
 - **Rejillas**: usa `.media-grid` (vídeos 16:9) o `.portrait-grid` (idols); para destacados, `UiCarousel`. Las columnas salen solas con `auto-fill`/`auto-fit`; no uses las clases `col-*` para el contenido.
 
@@ -146,6 +147,14 @@ Esqueleto de una página pública nueva:
     </div>
 </template>
 ```
+
+### Orden y filtros
+
+El orden y los filtros van en la query (`/javs?sort=release`, `/categories/Drama/1?idol=…`), y se cambian sin recargar:
+
+- las rutas se construyen con las funciones de `utils/routes.ts`, que codifican los nombres;
+- los valores de la query se leen con `queryOption` y `queryText` (`utils/listQuery.ts`), que admiten cualquier cosa;
+- `useListFetch(endpoint, () => query)` carga la lista, la vuelve a pedir cuando cambia la query y mantiene la anterior en pantalla mientras tanto.
 
 ### Estados
 

@@ -40,10 +40,9 @@
                 <UiInput label="Search" hide-label placeholder="Search code or idols">
                     <template #icon="{ size }"><Search :size="size" /></template>
                 </UiInput>
-                <div>
-                    <label class="form-label" for="ds-select">Order by (native select)</label>
-                    <select id="ds-select" class="form-select"><option>Latest added</option><option>Release date</option></select>
-                </div>
+                <UiSelect v-model="demoOrder" label="Order by" :options="[{ value: 'latest', label: 'Latest added' }, { value: 'release', label: 'Release date' }]">
+                    <template #icon="{ size }"><ArrowUpDown :size="size" /></template>
+                </UiSelect>
                 <div class="form-check">
                     <input id="ds-check" class="form-check-input" type="checkbox" checked>
                     <label class="form-check-label" for="ds-check">Hidden</label>
@@ -63,6 +62,12 @@
         <section class="page-section">
             <UiCarousel :items="fixtureJavs" title="Featured cards (UiCarousel + CardJav)">
                 <template #default="{ item }"><CardJav :data="item" /></template>
+            </UiCarousel>
+        </section>
+
+        <section class="page-section">
+            <UiCarousel :items="fixtureJavs" title="Small cards (UiCarousel compact + CardScene)" compact>
+                <template #default="{ item }"><CardScene :data="item" /></template>
             </UiCarousel>
         </section>
 
@@ -132,12 +137,13 @@
 </template>
 
 <script setup>
-import { Menu, Play, Search, Volume2, VolumeX } from '@lucide/vue';
+import { ArrowUpDown, Menu, Play, Search, Volume2, VolumeX } from '@lucide/vue';
 import { fixtureCategories, fixtureIdols, fixtureJavs } from './fixtures';
 
 useHead({ title: 'Design system | Jav4Free', meta: [{ name: 'robots', content: 'noindex' }] });
 
 const demoText = ref('');
+const demoOrder = ref('latest');
 const colors = [
     'bg', 'surface', 'surface-elevated', 'border', 'border-strong',
     'primary', 'primary-hover', 'primary-strong', 'primary-light', 'on-primary',

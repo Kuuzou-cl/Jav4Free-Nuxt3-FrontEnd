@@ -9,7 +9,7 @@
         >
             <template #icon="{ size }"><Flame :size="size" /></template>
             <template #empty-action>
-                <UiButton to="/javs/1/Latest J4F Added" variant="primary">Browse videos</UiButton>
+                <UiButton :to="javsPath()" variant="primary">Browse videos</UiButton>
             </template>
         </VideoGrid>
 

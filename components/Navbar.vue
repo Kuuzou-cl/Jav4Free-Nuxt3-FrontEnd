@@ -71,7 +71,7 @@ import { ClockArrowLeft, Film, Flame, Menu, Search, Tags, UserRound, X } from '@
 
 const route = useRoute();
 const links = [
-    { label: 'JAVs', to: '/javs/1/Latest J4F Added', match: '/javs', icon: Film },
+    { label: 'JAVs', to: javsPath(), match: '/javs', icon: Film },
     { label: 'Weekly top', to: '/weekly-top/1', match: '/weekly-top', icon: Flame },
     { label: 'Categories', to: '/categories', match: '/categories', icon: Tags },
     { label: 'AV Idol', to: '/av-idol/1', match: '/av-idol', icon: UserRound },

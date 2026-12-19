@@ -3,13 +3,19 @@
     <h1 class="visually-hidden">Jav4Free</h1>
 
     <section class="page-section" aria-labelledby="home-newest">
-      <UiCarousel v-if="newestJavs.length" id="home-newest" :items="newestJavs" title="Newest JAV added" to="/javs/1/Latest J4F Added" link-label="View more">
+      <UiCarousel v-if="newestJavs.length" id="home-newest" :items="newestJavs" title="Newest JAV added" :to="javsPath('release')" link-label="View more">
         <template #default="{ item, index }"><CardJav :data="item" :eager="index < 2" /></template>
       </UiCarousel>
       <template v-else>
-        <UiSectionHeader id="home-newest" title="Newest JAV added" to="/javs/1/Latest J4F Added" link-label="View more" />
+        <UiSectionHeader id="home-newest" title="Newest JAV added" :to="javsPath('release')" link-label="View more" />
         <UiEmptyState title="No videos yet" description="Check back soon: new videos are added every day." />
       </template>
+    </section>
+
+    <section v-if="continueWatching.length" class="page-section" aria-labelledby="home-continue">
+      <UiCarousel id="home-continue" :items="continueWatching" title="Continue watching" to="/history/1" link-label="History" compact>
+        <template #default="{ item }"><CardScene :data="item" /></template>
+      </UiCarousel>
     </section>
 
     <AdSlot v-if="isMobile" zone="5244428" :width="300" :height="250" />
@@ -24,8 +30,8 @@
       </ul>
     </section>
 
-    <section class="page-section" aria-labelledby="home-latest">
-      <UiSectionHeader id="home-latest" title="Latest videos added" to="/javs/1/Latest J4F Added" link-label="View more" />
+    <section v-if="latestHomeJavs.length" class="page-section" aria-labelledby="home-latest">
+      <UiSectionHeader id="home-latest" title="Latest videos added" :to="javsPath()" link-label="View more" />
       <VideoGrid :items="latestHomeJavs" :eager-count="0" :heading-level="3" />
     </section>
 
@@ -33,7 +39,7 @@
     <AdSlot v-if="isDesktop" zone="5243932" :width="728" :height="90" />
 
     <section v-if="randomIdols.length" class="page-section" aria-labelledby="home-idols">
-      <UiSectionHeader id="home-idols" title="Hot pornstars" to="/av-idol/1" link-label="Most viewed" />
+      <UiSectionHeader id="home-idols" title="Hot pornstars" to="/av-idol/1" link-label="All idols" />
       <ul class="portrait-grid">
         <li v-for="idol in randomIdols" :key="idol.id">
           <CardIdol :data="idol" />
@@ -53,22 +59,34 @@ const api = runtimeConfig.public.apiBase;
 // "Newest JAV added": the last releases, completed with the last videos added.
 const NEWEST_TOTAL = 8;
 const NEWEST_BY_RELEASE = 4;
+// "Latest videos added": the ones that follow, without those already in the carousel.
+const LATEST_TOTAL = 12;
+const CONTINUE_TOTAL = 10;
 
 const { data: getnewestJavs } = await useFetch(api + '/javs/getlatest?limit=' + NEWEST_BY_RELEASE);
-const { data: getnewestJavsbyId } = await useFetch(api + '/javs/getlatest?limit=' + NEWEST_TOTAL + '&order=id');
 const { data: getCategories } = await useFetch(api + '/categories/getHotCategories?limit=' + 6);
-const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + 12 + '&order=id');
+const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + (NEWEST_TOTAL + LATEST_TOTAL) + '&order=id');
 const { data: getIdols } = await useFetch(api + '/idols/getrandombylimit?limit=' + 6);
+
+// Optional: if it fails, the page simply goes without this section.
+const historyIds = useHistory().recent();
+const { data: getHistory } = await useFetch(api + '/javs/historyJav', {
+  method: 'POST',
+  body: { history: historyIds, page: 1 },
+  immediate: historyIds.length > 0,
+});
+const continueWatching = getHistory.value?.Response?.Javs?.slice(0, CONTINUE_TOTAL) ?? [];
 
 if (!getnewestJavs.value && !getJavs.value && !getCategories.value) {
   throw loadFailedError();
 }
 
 const newestReleases = getnewestJavs.value?.Response ?? [];
-const newestAdded = (getnewestJavsbyId.value?.Response ?? [])
+const lastAdded = (getJavs.value?.Response ?? [])
   .filter((jav) => !newestReleases.some((release) => release.id === jav.id));
-const newestJavs = [...newestReleases, ...newestAdded].slice(0, NEWEST_TOTAL);
+const inCarousel = NEWEST_TOTAL - newestReleases.length;
+const newestJavs = [...newestReleases, ...lastAdded.slice(0, inCarousel)];
+const latestHomeJavs = lastAdded.slice(inCarousel, inCarousel + LATEST_TOTAL);
 let hotCategories = getCategories.value?.Response ?? [];
-let latestHomeJavs = getJavs.value?.Response ?? [];
 let randomIdols = getIdols.value?.Response ?? [];
 </script>

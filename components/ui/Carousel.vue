@@ -11,7 +11,7 @@
             </div>
         </template>
     </UiSectionHeader>
-    <div class="ui-carousel">
+    <div class="ui-carousel" :class="{ 'ui-carousel--compact': compact }">
         <ul :id="trackId" ref="track" class="ui-carousel__track" :aria-label="title" @scroll.passive="update">
             <li v-for="(item, index) in items" :key="item.id" class="ui-carousel__item">
                 <slot :item="item" :index="index" />
@@ -32,6 +32,7 @@ defineProps({
     id: { type: String, default: undefined },
     to: { type: [String, Object], default: null },
     linkLabel: { type: String, default: 'View all' },
+    compact: { type: Boolean, default: false }, // small cards (CardScene): up to 5 at once
 });
 
 const trackId = useId();
@@ -99,12 +100,39 @@ onBeforeUnmount(() => observer?.disconnect());
     }
 }
 
+// Small cards: as many as a `.media-grid` of the same width would show.
+.ui-carousel--compact .ui-carousel__track {
+    --peek: 25%;
+
+    @container (min-width: 480px) {
+        --columns: 2;
+        --peek: var(--space-8);
+    }
+
+    @container (min-width: 812px) {
+        --columns: 3;
+        --peek: 0px;
+    }
+
+    @container (min-width: 1088px) {
+        --columns: 4;
+    }
+
+    @container (min-width: 1364px) {
+        --columns: 5;
+    }
+}
+
 .ui-carousel__item {
     min-width: 0;
     scroll-snap-align: start;
 
     &:only-child {
         width: calc(100% + var(--peek));
+
+        .ui-carousel--compact & {
+            width: 100%;
+        }
     }
 }
 

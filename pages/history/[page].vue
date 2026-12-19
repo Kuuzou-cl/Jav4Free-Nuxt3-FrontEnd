@@ -9,7 +9,7 @@
         >
             <template #icon="{ size }"><ClockArrowLeft :size="size" /></template>
             <template #empty-action>
-                <UiButton to="/javs/1/Latest J4F Added" variant="primary">Browse videos</UiButton>
+                <UiButton :to="javsPath()" variant="primary">Browse videos</UiButton>
             </template>
         </VideoGrid>
 
@@ -21,7 +21,6 @@
 import { ClockArrowLeft } from '@lucide/vue';
 
 const route = useRoute();
-let historyCookie = useCookie('history')
 
 let page = route.params.page;
 
@@ -38,13 +37,13 @@ const api = runtimeConfig.public.apiBase;
 
 // No history cookie yet: show the empty state instead of an error page.
 let javbypage = { Javs: [], lastPage: 0 };
-const historyIds = parseHistoryCookie(historyCookie.value);
+const historyIds = useHistory().recent();
 
 if (historyIds.length) {
     const { data: getJavs, error } = await useFetch(api + '/javs/historyJav', {
             method: 'POST',
             body: {
-                history: historyIds.reverse(),
+                history: historyIds,
                 page: page
             }
         })

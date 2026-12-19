@@ -1,6 +1,6 @@
 <template>
     <div class="page">
-        <UiSectionHeader :level="1" :title="name" subtitle="Recently added videos in this category.">
+        <UiSectionHeader :level="1" :title="name" :subtitle="subtitle">
             <template #actions>
                 <UiButton to="/categories" variant="ghost" size="sm">
                     <template #icon="{ size }"><Tags :size="size" /></template>
@@ -9,25 +9,31 @@
             </template>
         </UiSectionHeader>
 
+        <div class="list-filters">
+            <UiSelect :model-value="sort" label="Order by" :options="SORTS" @update:model-value="(value) => show(value, idol)">
+                <template #icon="{ size }"><ArrowUpDown :size="size" /></template>
+            </UiSelect>
+            <UiSelect v-if="idolOptions.length > 2 || idol" :model-value="idol" label="Filter by idol" :options="idolOptions" @update:model-value="(value) => show(sort, value)">
+                <template #icon="{ size }"><UserRound :size="size" /></template>
+            </UiSelect>
+        </div>
+
         <VideoGrid :items="getJavs.Javs" empty-title="No videos in this category yet">
             <template #empty-action>
                 <UiButton to="/categories" variant="primary">Browse other categories</UiButton>
             </template>
         </VideoGrid>
 
-        <UiPagination :page="page" :last-page="getJavs.lastPage" :to="(p) => categoryPath(name, p)" />
+        <UiPagination :page="page" :last-page="getJavs.lastPage" :to="(p) => categoryPath(name, p, listQuery(sort, idol))" />
     </div>
 </template>
 
 <script setup>
-import { Tags } from '@lucide/vue';
+import { ArrowUpDown, Tags, UserRound } from '@lucide/vue';
 
 const route = useRoute();
 let page = route.params.page;
 let name = route.params.name;
-
-const runtimeConfig = useRuntimeConfig();
-const api = runtimeConfig.public.apiBase;
 
 if (isNaN(page) || !name || name.trim().length === 0) {
     throw invalidParamsError();
@@ -37,27 +43,49 @@ if (page == null || page == "" || page < 1) {
     page = 1;
 }
 
-const { data: CategoryData, error } = await useFetch(api + '/categories/getJavsByCategories?page=' + page + '&name=' + encodeURIComponent(name));
+const SORTS = [
+    { value: 'release', label: 'Release date' },
+    { value: 'popular', label: 'Most viewed' },
+];
 
-if (error.value) {
-    throw loadFailedError();
-}
+const sort = computed(() => queryOption(SORTS, route.query.sort).value);
+const idol = computed(() => queryText(route.query.idol));
 
-if (CategoryData.value.Response == null) {
-    throw deadEndError();
-}
+// The default order stays out of the address.
+const listQuery = (sort, idol) => ({ sort: sort === SORTS[0].value ? undefined : sort, idol });
+const show = (sort, idol) => navigateTo(categoryPath(name, 1, listQuery(sort, idol)));
 
-const getJavs = CategoryData.value.Response;
+const getJavs = await useListFetch('/categories/getJavsByCategories', () => ({ page, name, sort: sort.value, idol: idol.value }));
+
+const idolOptions = computed(() => [
+    { value: '', label: 'All idols' },
+    ...getJavs.value.Idols.map(({ name, quantity }) => ({ value: name, label: `${name} (${quantity})` })),
+]);
+
+const subtitle = computed(() => [
+    videoCount(getJavs.value.total),
+    idol.value,
+    getJavs.value.lastPage > 1 && `Page ${page} of ${getJavs.value.lastPage}`,
+].filter(Boolean).join(' · '));
 
 
 useHead({
     title: "Watch the latest porn videos in the " + name + " category | Jav4Free",
     meta: [
         {
-            name: 'description', content: "Jav4Free, Here you can watch" +
+            name: 'description', content: "Jav4Free, Here you can watch " +
             name +
                 " porn videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality."
         }
     ]
 })
 </script>
+
+<style scoped lang="scss">
+.list-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+}
+</style>

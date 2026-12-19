@@ -4,9 +4,9 @@
 
         <CardJavFull v-bind:data="javData" />
 
-        <section class="page-section watch-page__more" aria-labelledby="more-videos">
-            <UiSectionHeader id="more-videos" title="More videos" to="/javs/1/Latest J4F Added" link-label="View all" />
-            <VideoGrid :items="randomJavData" :eager-count="0" :heading-level="3" />
+        <section v-if="relatedJavs.length" class="page-section watch-page__more" aria-labelledby="more-videos">
+            <UiSectionHeader id="more-videos" title="Related videos" :to="javsPath()" link-label="View all" />
+            <VideoGrid :items="relatedJavs" :eager-count="0" :heading-level="3" />
         </section>
     </div>
 </template>
@@ -22,20 +22,21 @@ if (!code || code.trim().length === 0) {
     throw invalidParamsError();
 }
 
-const { data: getJav, error } = await useFetch(api + '/javs/getjavbycode?code=' + code);
-const { data: getrandomJavs } = await useFetch(api + '/javs/getrandom?limit=' + 8);
+const { data: getJav, error } = await useFetch(api + '/javs/getjavbycode?code=' + encodeURIComponent(code));
+// Same idols first, then the most similar categories. Without them the video still plays.
+const { data: getRelated } = await useFetch(api + '/javs/getrelated?limit=' + 8 + '&code=' + encodeURIComponent(code));
 
 if (error.value) {
     throw loadFailedError();
 }
 
 // An unknown code comes back as `Response: []` (no code).
-if (!getJav.value?.Response?.code || !getrandomJavs.value?.Response) {
+if (!getJav.value?.Response?.code) {
     throw deadEndError();
 }
 
 let javData = getJav.value.Response;
-let randomJavData = getrandomJavs.value.Response;
+const relatedJavs = getRelated.value?.Response ?? [];
 
 // Poster behind the "not available" message; synthetic in placeholder-media mode.
 const posterSrc = usePlaceholderMedia()
@@ -54,16 +55,7 @@ useHead({
     ]
 })
 
-//Cookie history
-let historyCookie = useCookie('history')
-let tempCookie = parseHistoryCookie(historyCookie.value);
-for (let index = 0; index < tempCookie.length; index++) {
-    if (tempCookie[index] == javData.id) {
-        tempCookie.splice(index,1);
-    }
-}
-tempCookie.push(javData.id);
-historyCookie.value = JSON.stringify(tempCookie);
+useHistory().add(javData.id);
 
 </script>
 

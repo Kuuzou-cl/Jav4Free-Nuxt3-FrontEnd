@@ -6,7 +6,7 @@
                 <p class="app-footer__copy">© {{ year }} JAV4Free.watch</p>
             </div>
             <nav class="app-footer__nav" aria-label="Footer">
-                <NuxtLink to="/javs/1/Latest J4F Added">JAVs</NuxtLink>
+                <NuxtLink :to="javsPath()">JAVs</NuxtLink>
                 <NuxtLink to="/weekly-top/1">Weekly top</NuxtLink>
                 <NuxtLink to="/categories">Categories</NuxtLink>
                 <NuxtLink to="/av-idol/1">AV Idol</NuxtLink>
