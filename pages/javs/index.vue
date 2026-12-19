@@ -42,12 +42,11 @@ const subtitle = computed(() => [
 // The router keeps the scroll position when only the query changes.
 watch(page, () => window.scrollTo({ top: 0 }));
 
-useHead({
-    title: "Recently Videos | Jav4Free | Japanese Adult Videos for Free",
-    meta: [
-        {
-            name: 'description', content: "Jav4Free, Uploads every day, free streaming videos, Here you can find almost every Idol and Actress of japanese adult videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality."
-        }
-    ]
-})
+usePageSeo(() => ({
+    title: 'Latest JAV videos',
+    description: `Browse all ${list.value.total} Japanese adult videos on Jav4Free, streaming free: the latest added, by release date or by code.`,
+    path: page.value > 1 ? `/javs?page=${page.value}` : '/javs',
+    page: page.value,
+    index: sort.value === SORTS[0] && list.value.Javs.length > 0,
+}));
 </script>

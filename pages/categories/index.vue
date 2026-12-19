@@ -30,12 +30,6 @@
 <script setup>
 import { ListFilter, Tags } from '@lucide/vue';
 
-useHead({
-    title: 'Categories on Jav4Free | Japanese Adult Videos for Free',
-    meta: [
-        { name: 'description', content: 'Jav4Free, Here you can watch free adult porn videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality.' }
-    ]
-})
 
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
@@ -51,6 +45,12 @@ if (getCategories.value.Response == null) {
 }
 
 const allCategories = getCategories.value.Response;
+
+usePageSeo({
+    title: 'JAV categories',
+    description: `Find Japanese adult videos by category: ${allCategories.length} categories on Jav4Free, streaming free.`,
+    path: '/categories',
+});
 
 // Client-side filter over the list already loaded (no extra requests).
 const filter = ref('');

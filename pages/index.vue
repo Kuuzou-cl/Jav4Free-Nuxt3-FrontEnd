@@ -81,6 +81,12 @@ if (!getnewestJavs.value && !getJavs.value && !getCategories.value) {
   throw loadFailedError();
 }
 
+usePageSeo({
+  title: 'Jav4Free | Japanese Adult Videos for Free',
+  description: 'Stream Japanese adult videos free on Jav4Free: new JAV every day, by idol, category or code.',
+  path: '/',
+});
+
 const newestReleases = getnewestJavs.value?.Response ?? [];
 const lastAdded = (getJavs.value?.Response ?? [])
   .filter((jav) => !newestReleases.some((release) => release.id === jav.id));

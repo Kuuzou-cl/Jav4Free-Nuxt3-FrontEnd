@@ -15,6 +15,7 @@ function queryString(query: Query): string {
 const path = (base: string, text: string, page: number | string, query: Query = {}) =>
     `/${base}/${encodeURIComponent(text)}/${page}${queryString(query)}`;
 
+export const javPath = (code: string) => `/javs/jav/${encodeURIComponent(code)}`;
 export const javsPath = (sort = 'latest', page: number | string = 1) =>
     `/javs${queryString({ sort, page: Number(page) > 1 ? page : undefined })}`;
 export const idolsPath = (page: number | string = 1, query: Query = {}) => `/av-idol/${page}${queryString(query)}`;

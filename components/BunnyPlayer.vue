@@ -1,7 +1,7 @@
 <template>
     <div class="bunny-player">
         <iframe
-            v-if="embedUrl"
+            v-if="embedUrl && !ageGate.required.value"
             class="bunny-player__frame"
             :src="embedUrl"
             :title="title"
@@ -10,7 +10,7 @@
         />
         <template v-else>
             <img v-if="poster" class="bunny-player__poster" :src="poster" alt="">
-            <p v-if="!placeholderMode" class="bunny-player__message" role="status">
+            <p v-if="!placeholderMode && !embedUrl" class="bunny-player__message" role="status">
                 <VideoOff :size="24" aria-hidden="true" />
                 This video is not available right now.
             </p>
@@ -31,6 +31,7 @@ const props = defineProps({
 });
 
 const placeholderMode = usePlaceholderMedia();
+const ageGate = useAgeGate(); // the player loads once the age notice is accepted
 const embedUrl = computed(() => (placeholderMode ? null : bunnyEmbedUrl(props.src)));
 </script>
 

@@ -76,14 +76,12 @@ const related = [
     ...(javbysearch.Categories ?? []).slice(0, MAX_RELATED).map(({ name }) => ({ name, to: categoryPath(name), idol: false })),
 ];
 
-useHead({
-    title: '"' + query + '" | Jav4Free | Watch Adult Porn Videos ',
-    meta: [
-        {
-            name: 'description', content: "Jav4Free, watch , Here you can find almost every Idol and Actress of japanese adult videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality."
-        }
-    ]
-})
+usePageSeo({
+    title: `Results for “${query}”`,
+    description: `Videos, idols and categories that match “${query}” on Jav4Free.`,
+    path: searchPath(query, page),
+    index: false,
+});
 </script>
 
 

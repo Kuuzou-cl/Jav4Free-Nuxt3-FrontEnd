@@ -64,16 +64,16 @@ const javsbyidol = getIdol.value.Response;
 
 const initials = (javsbyidol.Idol.name || '').split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase();
 
-useHead({
-    title: name + " Porn Videos | Jav4Free",
-    meta: [
-        {
-            name: 'description', content: "Jav4Free, Here you can watch every porn video of " +
-                name +
-                ", find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality."
-        }
-    ]
-})
+usePageSeo({
+    title: `${javsbyidol.Idol.name} JAV videos`,
+    description: [
+        `Watch ${videoCount(javsbyidol.total)} of ${javsbyidol.Idol.name} free on Jav4Free.`,
+        javsbyidol.Categories.length && `Categories: ${javsbyidol.Categories.slice(0, 5).map((category) => category.name).join(', ')}.`,
+    ].filter(Boolean).join(' '),
+    path: idolPath(javsbyidol.Idol.name, page),
+    page,
+    index: javsbyidol.Javs.length > 0,
+});
 </script>
 
 <style scoped lang="scss">

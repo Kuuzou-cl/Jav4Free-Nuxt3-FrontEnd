@@ -1,10 +1,10 @@
 <template>
     <div class="page">
-        <UiSectionHeader :level="1" title="Weekly top" subtitle="The most watched videos this week." />
+        <UiSectionHeader :level="1" title="Weekly top" subtitle="The most watched videos of the last 7 days." />
 
         <VideoGrid
             :items="javbypage.Javs"
-            empty-title="No views this week yet"
+            empty-title="No views in the last 7 days"
             empty-description="The ranking fills up as videos are watched. Browse the latest videos meanwhile."
         >
             <template #icon="{ size }"><Flame :size="size" /></template>
@@ -47,12 +47,11 @@ if (getJavs.value.Response == null) {
 
 const javbypage = getJavs.value.Response;
 
-useHead({
-    title: "Recently Videos | Jav4Free | Japanese Adult Videos for Free",
-    meta: [
-        {
-            name: 'description', content: "Jav4Free, Uploads every day, free streaming videos, Here you can find almost every Idol and Actress of japanese adult videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality."
-        }
-    ]
-})
+usePageSeo({
+    title: 'Weekly top: most watched JAV',
+    description: 'The most watched Japanese adult videos on Jav4Free in the last 7 days, streaming free.',
+    path: `/weekly-top/${page}`,
+    page,
+    index: javbypage.Javs.length > 0,
+});
 </script>

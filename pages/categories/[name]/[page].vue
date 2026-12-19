@@ -69,16 +69,14 @@ const subtitle = computed(() => [
 ].filter(Boolean).join(' · '));
 
 
-useHead({
-    title: "Watch the latest porn videos in the " + name + " category | Jav4Free",
-    meta: [
-        {
-            name: 'description', content: "Jav4Free, Here you can watch " +
-            name +
-                " porn videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality."
-        }
-    ]
-})
+usePageSeo(() => ({
+    title: `${name} JAV videos`,
+    description: `Watch ${videoCount(getJavs.value.total)} in the ${name} category: Japanese adult videos streaming free on Jav4Free.`,
+    path: categoryPath(name, page),
+    page,
+    // Orders and filters repeat the videos of the page without them.
+    index: sort.value === SORTS[0].value && !idol.value && getJavs.value.Javs.length > 0,
+}));
 </script>
 
 <style scoped lang="scss">

@@ -12,6 +12,15 @@
                 <NuxtLink to="/av-idol/1">AV Idol</NuxtLink>
                 <NuxtLink to="/history/1">History</NuxtLink>
             </nav>
+            <div class="app-footer__legal">
+                <p class="app-footer__copy">Adults only (18+).</p>
+                <nav class="app-footer__nav" aria-label="Legal">
+                    <NuxtLink to="/terms">Terms</NuxtLink>
+                    <NuxtLink to="/privacy">Privacy</NuxtLink>
+                    <NuxtLink to="/content-removal">Content removal</NuxtLink>
+                    <NuxtLink to="/contact">Contact</NuxtLink>
+                </nav>
+            </div>
         </div>
     </footer>
 </template>
@@ -41,6 +50,16 @@ const year = new Date().getFullYear();
     display: flex;
     align-items: center;
     gap: var(--space-4);
+}
+
+.app-footer__legal {
+    display: flex;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
 }
 
 .app-footer__copy {

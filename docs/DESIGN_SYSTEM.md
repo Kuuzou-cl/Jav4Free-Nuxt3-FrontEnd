@@ -126,6 +126,8 @@ Medidas sobre los colores reales:
 - **`VideoGrid`**: rejilla de `CardScene`, o `UiEmptyState` si no hay elementos.
   - Usa `headingLevel` 2 (por defecto) cuando va justo bajo el `h1`, y 3 dentro de una sección con `h2`.
 - **`Navbar`**, **`SearchBar`**, **`Footer`**, **`AppLogo`**: estructura de la web pública.
+- **`AgeGate`**: aviso de mayoría de edad. Cubre la página hasta que el visitante lo acepta (`composables/useAgeGate.ts`, cookie de un año); mientras tanto no se cargan ni los anuncios ni el reproductor. Una página lo evita con `definePageMeta({ ageGate: false })`, como las legales.
+- **`LegalPage`**: título, fecha y estilos de las páginas de texto (`/terms`, `/privacy`, `/content-removal`, `/contact`).
 - **`AdSlot`**: zona de anuncio con su tamaño reservado, para que la página no salte al cargar. Sus clases CSS se llaman `reserved-zone` a propósito: los bloqueadores ocultan `.ad-slot` y con ella se perdían la caja y la separación entre secciones.
 
 Iconos: [Lucide](https://lucide.dev) importados uno a uno desde `@lucide/vue` (`import { Play } from '@lucide/vue'`). Tamaño 16–20 px. Los iconos decorativos no llevan etiqueta; los botones solo con icono usan `UiIconButton`.
@@ -155,6 +157,10 @@ El orden y los filtros van en la query (`/javs?sort=release`, `/categories/Drama
 - las rutas se construyen con las funciones de `utils/routes.ts`, que codifican los nombres;
 - los valores de la query se leen con `queryOption` y `queryText` (`utils/listQuery.ts`), que admiten cualquier cosa;
 - `useListFetch(endpoint, () => query)` carga la lista, la vuelve a pedir cuando cambia la query y mantiene la anterior en pantalla mientras tanto.
+
+### Buscadores
+
+Cada página llama a `usePageSeo({ title, description, path, page, index })`, que pone el título, la descripción, la URL canónica y las etiquetas `og:`. Con `index: false` (búsquedas, historial, listados con filtros o vacíos) pide que no se indexe. `/sitemap.xml` (`server/routes/sitemap.xml.ts`) lista los vídeos, idols y categorías publicados.
 
 ### Estados
 

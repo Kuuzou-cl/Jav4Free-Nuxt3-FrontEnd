@@ -59,12 +59,10 @@ if (historyIds.length) {
     javbypage = getJavs.value.Response;
 }
 
-useHead({
-    title: "Recently Videos | Jav4Free | Japanese Adult Videos for Free",
-    meta: [
-        {
-            name: 'description', content: "Jav4Free, Uploads every day, free streaming videos, Here you can find almost every Idol and Actress of japanese adult videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality."
-        }
-    ]
-})
+usePageSeo({
+    title: 'History',
+    description: 'The videos you watched on this device.',
+    path: `/history/${page}`,
+    index: false,
+});
 </script>

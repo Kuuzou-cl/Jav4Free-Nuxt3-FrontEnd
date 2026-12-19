@@ -43,17 +43,16 @@ const posterSrc = usePlaceholderMedia()
     ? placeholderImage(javData.code, { width: 1280, height: 720, label: javData.code })
     : javData.poster || '';
 
-//Set Meta
-useHead({
-    title: [javData.code, "Jav4Free", javData.title].filter(Boolean).join(" | "),
-    meta: [
-        {
-            name: 'description', content: "Jav4Free, watch " +
-                [javData.code, javData.title].filter(Boolean).join(" , ") +
-                " , Here you can find almost every Idol and Actress of japanese adult videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality."
-        }
-    ]
-})
+const idolNames = (javData.idols ?? []).map((idol) => idol.name).filter((name) => name !== 'Unknown/Amateur');
+usePageSeo({
+    title: [javData.code, javData.title].filter(Boolean).join(' '),
+    description: [
+        `Watch ${javData.code} free on Jav4Free${idolNames.length ? `, with ${idolNames.slice(0, 5).join(', ')}` : ''}.`,
+        javData.title,
+        javData.categories?.length && `Categories: ${javData.categories.slice(0, 5).map((category) => category.name).join(', ')}.`,
+    ].filter(Boolean).join(' '),
+    path: javPath(javData.code),
+});
 
 useHistory().add(javData.id);
 

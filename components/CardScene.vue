@@ -1,6 +1,6 @@
 <template>
     <article class="video-card">
-        <NuxtLink :to="'/javs/jav/' + data.code" class="video-card__link">
+        <NuxtLink :to="javPath(data.code)" class="video-card__link">
             <MediaThumb
                 :src="data.poster"
                 :alt="''"

@@ -11,7 +11,12 @@ export default defineNuxtConfig({
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
       htmlAttrs: { lang: 'en' },
-      meta: [{ name: 'theme-color', content: '#0D0D12' }],
+      meta: [
+        { name: 'theme-color', content: '#0D0D12' },
+        // Adult site, for search engines and parental controls (RTA label, rtalabel.org).
+        { name: 'rating', content: 'adult' },
+        { key: 'rta', name: 'rating', content: 'RTA-5042-1996-1400-1577-RTA' }
+      ],
       link: [{ rel: 'icon', type: 'image/png', href: '/faviconJ4F.ico' }]
     },
   },
@@ -21,6 +26,10 @@ export default defineNuxtConfig({
     public: {
       // Same-origin path handled by server/routes/api/[...path].ts.
       apiBase: '/api',
+      // Address of the site in canonical links and the sitemap.
+      siteUrl: 'https://jav4free.watch',
+      // Shown in the contact, content removal and privacy pages (NUXT_PUBLIC_CONTACT_EMAIL).
+      contactEmail: 'contact@jav4free.watch',
       // NUXT_PUBLIC_PLACEHOLDER_MEDIA=true swaps every image and video for synthetic,
       // non-explicit placeholders (development and testing only).
       placeholderMedia: false

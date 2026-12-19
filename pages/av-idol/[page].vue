@@ -67,12 +67,13 @@ const subtitle = computed(() => {
     return [`${total} ${total === 1 ? 'idol' : 'idols'}`, lastPage > 1 && `Page ${page} of ${lastPage}`].filter(Boolean).join(' · ');
 });
 
-useHead({
-    title: "Search for your favorite Idol on Jav4Free | Japanese Adult Videos for Free",
-    meta: [
-        { name: 'description', content: 'Jav4Free, Here you can find almost every Idol and Actress of japanese adult videos, find the latest japanese adult videos in high quality, various Idols and categories. Every video stream quickly and with amazing quality.' }
-    ]
-})
+usePageSeo(() => ({
+    title: 'AV idols and JAV actresses',
+    description: 'Find your favourite Japanese AV idol and watch all her videos free on Jav4Free.',
+    path: idolsPath(page),
+    page,
+    index: sort.value === SORTS[0].value && !search.value && idolsbypage.value.Idols.length > 0,
+}));
 </script>
 
 <style scoped lang="scss">
