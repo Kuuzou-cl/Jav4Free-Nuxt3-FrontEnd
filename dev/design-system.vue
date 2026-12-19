@@ -61,10 +61,9 @@
         </section>
 
         <section class="page-section">
-            <UiSectionHeader title="Featured cards (CardJav)" />
-            <ul class="media-grid media-grid--featured">
-                <li v-for="j in fixtureJavs.slice(0, 2)" :key="j.id"><CardJav :data="j" /></li>
-            </ul>
+            <UiCarousel :items="fixtureJavs" title="Featured cards (UiCarousel + CardJav)">
+                <template #default="{ item }"><CardJav :data="item" /></template>
+            </UiCarousel>
         </section>
 
         <section class="page-section">

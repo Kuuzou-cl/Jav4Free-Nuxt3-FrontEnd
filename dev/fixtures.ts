@@ -28,7 +28,7 @@ export function fixtureJav(i: number) {
         poster: placeholderImage(`poster-${i}`, { width: 800, height: 538, label: code }),
         video: '',
         hide: 0,
-        categories: [fixtureCategories[i % 8], fixtureCategories[(i + 3) % 8]],
+        categories: [0, 3, 4, 6].slice(0, 1 + (i % 4)).map((step) => fixtureCategories[(i + step) % 8]),
         idols: i % 4 === 3 ? [] : [{ id: (i % 6) + 1, name: PERFORMER_NAMES[i % 6] }],
     };
 }

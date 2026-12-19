@@ -52,6 +52,12 @@ const NuxtLink = resolveComponent('NuxtLink');
     }
 }
 
+// Not `disabled`, which would drop the keyboard focus (carousel arrows at the end).
+.ui-icon-btn[aria-disabled='true'] {
+    color: var(--color-text-disabled);
+    cursor: default;
+}
+
 .ui-icon-btn--sm {
     width: var(--control-height-sm);
     height: var(--control-height-sm);

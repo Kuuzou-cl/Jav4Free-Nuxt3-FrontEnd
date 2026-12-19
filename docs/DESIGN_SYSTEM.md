@@ -102,6 +102,7 @@ Medidas sobre los colores reales:
 | `UiInput` | Campo de texto con etiqueta asociada. | `v-model`, `label`, `hideLabel`, `hint`, `error` (añade `aria-invalid` y `aria-describedby`), slot `icon` |
 | `UiChip` | Categorías, idols, filtros. | `to`, `variant` neutral · accent, `size`, `active` |
 | `UiSectionHeader` | Título de página o de sección, con enlace o acciones opcionales. | `title`, `subtitle`, `level` (1–3), `id`, `to` + `linkLabel`, slot `actions` |
+| `UiCarousel` | Sección con título y tarjetas que se desplazan en horizontal (táctil, teclado o flechas). Muestra 1, 2 o 3 tarjetas según su ancho. | `items` (con `id`), `title`, `level`, `id`, `to` + `linkLabel`, slot por defecto `{ item, index }` |
 | `UiPagination` | Paginación con enlaces reales. Se oculta si solo hay una página. | `page`, `lastPage`, `to(p)` → ruta, `window`, `label` |
 | `UiSkeleton` | Estado de carga. | `variant` video · idol · text |
 | `UiEmptyState` | Estado vacío o de error. | `title`, `description`, `tone` neutral · error (`role="alert"`), slots `icon` y por defecto (acciones) |
@@ -114,7 +115,7 @@ Medidas sobre los colores reales:
 - **`CardScene`**: tarjeta de vídeo de los listados, con la imagen `poster`.
   - Un único enlace, con el código en un badge y el título limitado a 2 líneas.
   - El nivel del título se fija con `headingLevel`.
-- **`CardJav`**: tarjeta destacada de la home. Pasa a horizontal con una *container query* (≥ 560 px de ancho propio).
+- **`CardJav`**: tarjeta destacada de la home (carrusel), con hasta 4 categorías. Pasa a horizontal con una *container query* (≥ 560 px de ancho propio).
 - **`CardIdol`**: retrato 3:4 con las iniciales como placeholder.
 - **`BunnyPlayer`**: reproductor de la página de vídeo.
   - Incrusta el reproductor de Bunny Stream en un iframe 16:9. Los controles, la calidad, los subtítulos y los anuncios se configuran en la librería de Bunny, no en el frontend.
@@ -132,7 +133,7 @@ Iconos: [Lucide](https://lucide.dev) importados uno a uno desde `@lucide/vue` (`
 
 - **`layouts/default.vue`** (único layout): enlace "Skip to content", `Navbar` fija de 64 px, `<main id="main">` y `Footer`. La web no tiene cuentas de usuario; el historial se guarda en una cookie del navegador (`utils/historyCookie.ts`).
 - **Breakpoints** (mobile-first, `min-width`): 576 px (datos del vídeo en dos columnas), 768 px (buscador en la barra y más padding) y 1024 px (navegación completa en la barra). Se comprueban las vistas a 375, 768 y 1440 px.
-- **Rejillas**: usa `.media-grid` (vídeos 16:9), `.media-grid--featured` (destacados) o `.portrait-grid` (idols). Las columnas salen solas con `auto-fill`/`auto-fit`; no uses las clases `col-*` para el contenido.
+- **Rejillas**: usa `.media-grid` (vídeos 16:9) o `.portrait-grid` (idols); para destacados, `UiCarousel`. Las columnas salen solas con `auto-fill`/`auto-fit`; no uses las clases `col-*` para el contenido.
 
 Esqueleto de una página pública nueva:
 

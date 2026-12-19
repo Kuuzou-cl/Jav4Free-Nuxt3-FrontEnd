@@ -12,7 +12,7 @@
                     </NuxtLink>
                 </h3>
                 <ul v-if="data.categories?.length" class="chip-list" aria-label="Categories">
-                    <li v-for="category in data.categories.slice(0, 2)" :key="category.id">
+                    <li v-for="category in data.categories.slice(0, 4)" :key="category.id">
                         <UiChip size="sm" :to="'/categories/' + category.name + '/1'">{{ category.name }}</UiChip>
                     </li>
                 </ul>
@@ -28,7 +28,7 @@
 <script setup>
 import { UserRound } from '@lucide/vue';
 
-// Featured video (home page): cover, code, title, two categories and an idol.
+// Featured video (home page): cover, code, title, up to four categories and an idol.
 defineProps({
     data: { type: Object, required: true },
     eager: { type: Boolean, default: false },

@@ -3,13 +3,13 @@
     <h1 class="visually-hidden">Jav4Free</h1>
 
     <section class="page-section" aria-labelledby="home-newest">
-      <UiSectionHeader id="home-newest" title="Newest JAV added" to="/javs/1/Latest J4F Added" link-label="View more" />
-      <ul v-if="newestJavs.length" class="media-grid media-grid--featured">
-        <li v-for="(jav, index) in newestJavs" :key="jav.id">
-          <CardJav :data="jav" :eager="index < 2" />
-        </li>
-      </ul>
-      <UiEmptyState v-else title="No videos yet" description="Check back soon: new videos are added every day." />
+      <UiCarousel v-if="newestJavs.length" id="home-newest" :items="newestJavs" title="Newest JAV added" to="/javs/1/Latest J4F Added" link-label="View more">
+        <template #default="{ item, index }"><CardJav :data="item" :eager="index < 2" /></template>
+      </UiCarousel>
+      <template v-else>
+        <UiSectionHeader id="home-newest" title="Newest JAV added" to="/javs/1/Latest J4F Added" link-label="View more" />
+        <UiEmptyState title="No videos yet" description="Check back soon: new videos are added every day." />
+      </template>
     </section>
 
     <AdSlot v-if="isMobile" zone="5244428" :width="300" :height="250" />
@@ -50,8 +50,12 @@ const { isDesktop, isMobile } = useDevice();
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
 
-const { data: getnewestJavs } = await useFetch(api + '/javs/getlatest?limit=' + 2);
-const { data: getnewestJavsbyId } = await useFetch(api + '/javs/getlatest?limit=' + 4 + '&order=id');
+// "Newest JAV added": the last releases, completed with the last videos added.
+const NEWEST_TOTAL = 8;
+const NEWEST_BY_RELEASE = 4;
+
+const { data: getnewestJavs } = await useFetch(api + '/javs/getlatest?limit=' + NEWEST_BY_RELEASE);
+const { data: getnewestJavsbyId } = await useFetch(api + '/javs/getlatest?limit=' + NEWEST_TOTAL + '&order=id');
 const { data: getCategories } = await useFetch(api + '/categories/getHotCategories?limit=' + 6);
 const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + 12 + '&order=id');
 const { data: getIdols } = await useFetch(api + '/idols/getrandombylimit?limit=' + 6);
@@ -60,15 +64,11 @@ if (!getnewestJavs.value && !getJavs.value && !getCategories.value) {
   throw loadFailedError();
 }
 
-let newestJavs = getnewestJavs.value?.Response ?? [];
-let newestJavsbyId = getnewestJavsbyId.value?.Response ?? [];
+const newestReleases = getnewestJavs.value?.Response ?? [];
+const newestAdded = (getnewestJavsbyId.value?.Response ?? [])
+  .filter((jav) => !newestReleases.some((release) => release.id === jav.id));
+const newestJavs = [...newestReleases, ...newestAdded].slice(0, NEWEST_TOTAL);
 let hotCategories = getCategories.value?.Response ?? [];
 let latestHomeJavs = getJavs.value?.Response ?? [];
 let randomIdols = getIdols.value?.Response ?? [];
-
-for (let index = 0; index < newestJavsbyId.length; index++) {
-  if (!newestJavs.find((obj) => obj.id === newestJavsbyId[index].id) && newestJavs.length < 4 ) {
-    newestJavs.push(newestJavsbyId[index]);
-  }
-}
 </script>

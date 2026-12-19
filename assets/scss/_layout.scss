@@ -35,11 +35,6 @@
     }
 }
 
-// Featured videos: wider cards; columns stretch to fill the row.
-.media-grid--featured {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
-}
-
 // Portrait grid (idols).
 .portrait-grid {
     display: grid;
