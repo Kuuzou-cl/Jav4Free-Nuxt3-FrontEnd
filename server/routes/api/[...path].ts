@@ -9,6 +9,7 @@ const ENDPOINTS: Record<string, 'GET' | 'POST'> = {
   '/idols/getidolbypage': 'GET',
   '/idols/getjavbyidol': 'GET',
   '/idols/getrandombylimit': 'GET',
+  '/javs/addview': 'POST',
   '/javs/getjavbycode': 'GET',
   '/javs/getjavbypage': 'GET',
   '/javs/getjavbyviews': 'GET',

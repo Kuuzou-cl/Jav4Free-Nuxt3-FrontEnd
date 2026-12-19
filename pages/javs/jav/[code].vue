@@ -55,6 +55,7 @@ usePageSeo({
 });
 
 useHistory().add(javData.id);
+useViewCount(javData.id);
 
 </script>
 

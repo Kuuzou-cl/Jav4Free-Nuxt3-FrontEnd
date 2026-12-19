@@ -2,7 +2,7 @@
 // page on client-side navigation too, not only on the server.
 
 export const invalidParamsError = () =>
-    createError({ statusCode: 500, statusMessage: 'It seems that you are using invalid parameters!', fatal: true });
+    createError({ statusCode: 404, statusMessage: 'This address is not right.', fatal: true });
 
 export const deadEndError = () =>
     createError({ statusCode: 404, statusMessage: 'You found a dead end!', fatal: true });

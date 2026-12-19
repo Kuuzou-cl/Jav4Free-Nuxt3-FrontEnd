@@ -170,7 +170,7 @@ Cada página llama a `usePageSeo({ title, description, path, page, index })`, qu
 | Vacío | `UiEmptyState`, con un título que dice qué falta y una acción si existe (p. ej. "Browse videos" en un historial vacío). |
 | Error de carga | `throw loadFailedError()` (503). |
 | No existe | `throw deadEndError()` (404). |
-| Parámetros inválidos | `throw invalidParamsError()` (500). |
+| Parámetros inválidos | `throw invalidParamsError()` (404). |
 
 Los tres errores están en `utils/pageErrors.ts`, son `fatal` y los muestra `error.vue` con "Go to home" y "Try again".
 

@@ -2,7 +2,8 @@
     <LegalPage title="Privacy policy" updated="December 19, 2026">
         <p>Jav4Free has no user accounts and does not ask for your name or email to watch videos. This is the data involved.</p>
 
-        <h2>Cookies we set</h2>
+        <h2>Data in your browser</h2>
+        <p>We set two cookies:</p>
         <ul>
             <li><strong>adult</strong>: remembers that you said you are an adult. It lasts one year.</li>
             <li>
@@ -11,7 +12,11 @@
                 do not store it. It lasts one year from the last video you open.
             </li>
         </ul>
-        <p>You can delete both at any time in the settings of your browser.</p>
+        <p>
+            Your browser also keeps which videos you opened in the last 24 hours (<strong>views</strong>, in its local storage), so that we
+            count each one only once. That list is not sent to us.
+        </p>
+        <p>You can delete all of it at any time in the settings of your browser.</p>
 
         <h2>Data on our server</h2>
         <ul>
