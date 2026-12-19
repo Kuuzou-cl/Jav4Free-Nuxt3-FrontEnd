@@ -39,8 +39,8 @@
     <AdSlot v-if="isDesktop" zone="5243932" :width="728" :height="90" />
 
     <section v-if="randomIdols.length" class="page-section" aria-labelledby="home-idols">
-      <UiSectionHeader id="home-idols" title="Hot pornstars" to="/av-idol/1" link-label="All idols" />
-      <ul class="portrait-grid">
+      <UiSectionHeader id="home-idols" title="Hot Idols" to="/av-idol/1" link-label="All idols" />
+      <ul class="portrait-grid portrait-grid--short">
         <li v-for="idol in randomIdols" :key="idol.id">
           <CardIdol :data="idol" />
         </li>
@@ -66,7 +66,7 @@ const CONTINUE_TOTAL = 10;
 const { data: getnewestJavs } = await useFetch(api + '/javs/getlatest?limit=' + NEWEST_BY_RELEASE);
 const { data: getCategories } = await useFetch(api + '/categories/getHotCategories?limit=' + 6);
 const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + (NEWEST_TOTAL + LATEST_TOTAL) + '&order=id');
-const { data: getIdols } = await useFetch(api + '/idols/getrandombylimit?limit=' + 6);
+const { data: getIdols } = await useFetch(api + '/idols/getrandombylimit?limit=' + 8);
 
 // Optional: if it fails, the page simply goes without this section.
 const historyIds = useHistory().recent();

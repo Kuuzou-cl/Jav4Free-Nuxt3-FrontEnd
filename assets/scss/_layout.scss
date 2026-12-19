@@ -64,6 +64,13 @@
     }
 }
 
+// A short selection of 8 idols: with 3 or 6 columns only 6 show, so that its rows are full too.
+.portrait-grid--short > :nth-child(n + 7) {
+    @media (min-width: 480px) and (max-width: 639.98px), (min-width: 1024px) and (max-width: 1319.98px) {
+        display: none;
+    }
+}
+
 // Wrapping list of chips (categories, tags).
 .chip-list {
     display: flex;

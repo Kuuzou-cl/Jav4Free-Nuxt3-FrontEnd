@@ -26,7 +26,7 @@
 
         <section v-if="javsbyidol.Related.length" class="page-section idol-related" aria-labelledby="related-idols">
             <UiSectionHeader id="related-idols" title="Related idols" to="/av-idol/1" link-label="All idols" />
-            <ul class="portrait-grid">
+            <ul class="portrait-grid portrait-grid--short">
                 <li v-for="idol in javsbyidol.Related" :key="idol.id"><CardIdol :data="idol" /></li>
             </ul>
         </section>
