@@ -10,6 +10,7 @@
             decoding="async"
             @error="failed = true"
         >
+        <PreviewClip v-if="preview" :key="preview" :src="preview" />
         <div v-if="$slots.default" class="media-thumb__overlay">
             <slot />
         </div>
@@ -25,6 +26,7 @@ const props = defineProps({
     ratio: { type: String, default: 'video' }, // video (cover) | portrait (3:4)
     label: { type: String, default: '' },      // text drawn on the fallback image
     eager: { type: Boolean, default: false },
+    preview: { type: String, default: '' },    // clip to play over the image now (useHoverPreview)
 });
 
 const placeholderMode = usePlaceholderMedia();

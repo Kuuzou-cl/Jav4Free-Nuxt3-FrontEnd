@@ -1,11 +1,12 @@
 <template>
-    <article class="video-card">
+    <article class="video-card" v-on="clip.handlers">
         <NuxtLink :to="javPath(data.code)" class="video-card__link">
             <MediaThumb
                 :src="data.poster"
                 :alt="''"
                 :label="data.code"
                 :eager="eager"
+                :preview="clip.src.value"
             >
                 <span class="video-card__code">{{ data.code }}</span>
             </MediaThumb>
@@ -25,6 +26,7 @@ const props = defineProps({
     headingLevel: { type: Number, default: 3 }, // keeps the page outline without skipped levels
 });
 
+const clip = useHoverPreview(() => props.data.preview);
 const idolName = computed(() => props.data.idols?.[0]?.name ?? '');
 </script>
 
