@@ -3,7 +3,7 @@
         <span class="reserved-zone__label" aria-hidden="true">Ad</span>
         <div class="reserved-zone__frame" :style="{ width: `${width}px`, height: `${height}px` }">
             <iframe
-                v-if="!placeholderMode && !ageGate.required.value"
+                v-if="!placeholderMode && !ageGate.required.value && !ageGate.crawler.value"
                 :src="`//a.magsrv.com/iframe.php?idzone=${zone}&size=${width}x${height}`"
                 :width="width"
                 :height="height"
@@ -24,7 +24,7 @@
 // The CSS classes avoid names like `ad-slot`: ad blockers hide those (EasyList), which
 // removed the reserved box and the spacing around it. The ad itself can still be blocked.
 const placeholderMode = usePlaceholderMedia();
-const ageGate = useAgeGate(); // nothing from the ad network before the age notice is accepted
+const ageGate = useAgeGate(); // nothing from the ad network before the age notice is accepted, nor for crawlers
 defineProps({
     zone: { type: [String, Number], required: true },
     width: { type: Number, required: true },
