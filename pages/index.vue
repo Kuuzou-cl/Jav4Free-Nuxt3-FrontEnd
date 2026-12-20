@@ -30,7 +30,7 @@
       </ul>
     </section>
 
-    <section v-if="latestHomeJavs.length" class="page-section" aria-labelledby="home-latest">
+    <section v-if="latestHomeJavs.length" class="page-section home-latest" aria-labelledby="home-latest">
       <UiSectionHeader id="home-latest" title="Latest videos added" :to="javsPath()" link-label="View more" />
       <VideoGrid :items="latestHomeJavs" :eager-count="0" :heading-level="3" />
     </section>
@@ -60,7 +60,8 @@ const api = runtimeConfig.public.apiBase;
 const NEWEST_TOTAL = 8;
 const NEWEST_BY_RELEASE = 4;
 // "Latest videos added": the ones that follow, without those already in the carousel.
-const LATEST_TOTAL = 12;
+// 15 fill three rows of 5 columns; with fewer columns only 12 show (see the styles).
+const LATEST_TOTAL = 15;
 const CONTINUE_TOTAL = 10;
 
 const { data: getnewestJavs } = await useFetch(api + '/javs/getlatest?limit=' + NEWEST_BY_RELEASE);
@@ -96,3 +97,17 @@ const latestHomeJavs = lastAdded.slice(inCarousel, inCarousel + LATEST_TOTAL);
 let hotCategories = getCategories.value?.Response ?? [];
 let randomIdols = getIdols.value?.Response ?? [];
 </script>
+
+<style scoped lang="scss">
+.home-latest {
+  container-type: inline-size;
+}
+
+// .media-grid has 5 columns from this width (5 cards of 260px and 4 gaps of 16px). With 1 to 4
+// columns, 12 videos fill every row.
+@container (max-width: 1363.98px) {
+  .home-latest :deep(.media-grid > :nth-child(n + 13)) {
+    display: none;
+  }
+}
+</style>
