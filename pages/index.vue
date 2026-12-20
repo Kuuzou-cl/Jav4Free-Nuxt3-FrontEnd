@@ -3,11 +3,11 @@
     <h1 class="visually-hidden">Jav4Free</h1>
 
     <section class="page-section" aria-labelledby="home-newest">
-      <UiCarousel v-if="newestJavs.length" id="home-newest" :items="newestJavs" title="Newest JAV added" :to="javsPath('release')" link-label="View more">
+      <UiCarousel v-if="newestJavs.length" id="home-newest" :items="newestJavs" title="Newest JAV" :to="javsPath('release')" link-label="View more">
         <template #default="{ item, index }"><CardJav :data="item" :eager="index < 2" /></template>
       </UiCarousel>
       <template v-else>
-        <UiSectionHeader id="home-newest" title="Newest JAV added" :to="javsPath('release')" link-label="View more" />
+        <UiSectionHeader id="home-newest" title="Newest JAV" :to="javsPath('release')" link-label="View more" />
         <UiEmptyState title="No videos yet" description="Check back soon: new videos are added every day." />
       </template>
     </section>
@@ -56,17 +56,16 @@ const { isDesktop, isMobile } = useDevice();
 const runtimeConfig = useRuntimeConfig();
 const api = runtimeConfig.public.apiBase;
 
-// "Newest JAV added": the last releases, completed with the last videos added.
+// "Newest JAV": the last ones by release date, whenever they were added.
 const NEWEST_TOTAL = 8;
-const NEWEST_BY_RELEASE = 4;
-// "Latest videos added": the ones that follow, without those already in the carousel.
+// "Latest videos added": the last ones added, also if they are in the carousel.
 // 15 fill three rows of 5 columns; with fewer columns only 12 show (see the styles).
 const LATEST_TOTAL = 15;
 const CONTINUE_TOTAL = 10;
 
-const { data: getnewestJavs } = await useFetch(api + '/javs/getlatest?limit=' + NEWEST_BY_RELEASE);
+const { data: getnewestJavs } = await useFetch(api + '/javs/getlatest?limit=' + NEWEST_TOTAL);
 const { data: getCategories } = await useFetch(api + '/categories/getHotCategories?limit=' + 6);
-const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + (NEWEST_TOTAL + LATEST_TOTAL) + '&order=id');
+const { data: getJavs } = await useFetch(api + '/javs/getlatest?limit=' + LATEST_TOTAL + '&order=id');
 const { data: getIdols } = await useFetch(api + '/idols/getrandombylimit?limit=' + 8);
 
 // Optional: if it fails, the page simply goes without this section.
@@ -88,12 +87,8 @@ usePageSeo({
   path: '/',
 });
 
-const newestReleases = getnewestJavs.value?.Response ?? [];
-const lastAdded = (getJavs.value?.Response ?? [])
-  .filter((jav) => !newestReleases.some((release) => release.id === jav.id));
-const inCarousel = NEWEST_TOTAL - newestReleases.length;
-const newestJavs = [...newestReleases, ...lastAdded.slice(0, inCarousel)];
-const latestHomeJavs = lastAdded.slice(inCarousel, inCarousel + LATEST_TOTAL);
+const newestJavs = getnewestJavs.value?.Response ?? [];
+const latestHomeJavs = getJavs.value?.Response ?? [];
 let hotCategories = getCategories.value?.Response ?? [];
 let randomIdols = getIdols.value?.Response ?? [];
 </script>
