@@ -19,6 +19,7 @@
     </section>
 
     <AdSlot v-if="isMobile" zone="5244428" :width="300" :height="250" />
+    <AdSlot v-if="isMobile" zone="6147212" :width="300" :height="50" />
     <AdSlot v-if="isDesktop" zone="4445412" :width="728" :height="90" />
 
     <section v-if="hotCategories.length" class="page-section" aria-labelledby="home-categories">
@@ -36,6 +37,7 @@
     </section>
 
     <AdSlot v-if="isMobile" zone="5244434" :width="300" :height="250" />
+    <AdSlot v-if="isMobile" zone="6147214" :width="300" :height="50" />
     <AdSlot v-if="isDesktop" zone="5243932" :width="728" :height="90" />
 
     <section v-if="randomIdols.length" class="page-section" aria-labelledby="home-idols">
