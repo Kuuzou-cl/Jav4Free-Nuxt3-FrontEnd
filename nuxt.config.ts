@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
 export default defineNuxtConfig({
@@ -23,6 +24,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Where the server reaches the API (NUXT_API_INTERNAL_URL). Never sent to the browser.
     apiInternalUrl: 'http://127.0.0.1:8080',
+    // Signs the links of server/routes/spot. New in each build, the same for every process of it.
+    spotSecret: randomBytes(32).toString('hex'),
     public: {
       // Same-origin path handled by server/routes/api/[...path].ts.
       apiBase: '/api',

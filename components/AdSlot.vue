@@ -1,9 +1,12 @@
 <template>
     <aside class="reserved-zone" aria-label="Advertisement">
         <span class="reserved-zone__label" aria-hidden="true">Ad</span>
-        <div class="reserved-zone__frame" :style="{ width: `${width}px`, height: `${height}px` }">
+        <div ref="frame" class="reserved-zone__frame" :style="{ width: `${width}px`, height: `${height}px` }">
+            <a v-if="canLoad && own" :href="own.href" target="_blank" rel="nofollow sponsored noopener">
+                <img :src="own.image" :width="width" :height="height" alt="Advertisement" @error="own = null">
+            </a>
             <iframe
-                v-if="mediaMatches && !placeholderMode && !ageGate.required.value && !ageGate.crawler.value"
+                v-else-if="canLoad && !blocked"
                 :src="`//a.magsrv.com/iframe.php?idzone=${zone}&size=${width}x${height}`"
                 :width="width"
                 :height="height"
@@ -44,6 +47,31 @@ onMounted(() => {
     mediaQuery.addEventListener('change', updateMedia);
 });
 onBeforeUnmount(() => mediaQuery?.removeEventListener('change', updateMedia));
+
+const canLoad = computed(() => mediaMatches.value && !placeholderMode && !ageGate.required.value && !ageGate.crawler.value);
+
+// With an ad blocker the iframe stays empty, so the ad is asked to this site's own server
+// (server/routes/spot). Like the lazy iframe, only when it is about to be seen: ExoClick
+// counts a view for each ad it gives.
+const frame = ref(null);
+const blocked = ref(false);
+const own = ref(null);
+let observer;
+onMounted(() => {
+    const stop = watch(canLoad, async (can) => {
+        if (!can) return;
+        nextTick(() => stop());
+        blocked.value = await useZoneBlocked();
+        if (!blocked.value || !frame.value) return;
+        observer = new IntersectionObserver(async (entries) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            observer.disconnect();
+            own.value = await $fetch(`/spot/${props.zone}`).catch(() => null) ?? null;
+        }, { rootMargin: '200px' });
+        observer.observe(frame.value);
+    }, { immediate: true });
+});
+onBeforeUnmount(() => observer?.disconnect());
 </script>
 
 <style scoped lang="scss">
@@ -67,6 +95,12 @@ onBeforeUnmount(() => mediaQuery?.removeEventListener('change', updateMedia));
     overflow: hidden;
     border-radius: var(--radius-sm);
     background: var(--color-surface);
+}
+
+.reserved-zone__frame img {
+    display: block;
+    max-width: 100%;
+    object-fit: contain;
 }
 
 .reserved-zone__frame iframe {

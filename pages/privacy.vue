@@ -31,7 +31,7 @@
         <p>Parts of the pages come from other companies, which receive your IP address and browser data and may set their own cookies:</p>
         <ul>
             <li><strong>Bunny.net</strong>, which hosts the images and the video player.</li>
-            <li><strong>ExoClick</strong>, which serves the advertising.</li>
+            <li><strong>ExoClick</strong>, which serves the advertising. If an ad blocker stops its requests, our server asks for the ad and passes on your IP address and browser data.</li>
         </ul>
         <p>Neither the player nor the ads load until you accept the age notice. See the privacy policies of those companies for what they do with the data.</p>
 
