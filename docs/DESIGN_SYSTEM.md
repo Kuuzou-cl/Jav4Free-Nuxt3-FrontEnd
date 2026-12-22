@@ -124,6 +124,7 @@ Medidas sobre los colores reales:
   - Incrusta el reproductor de Bunny Stream en un iframe 16:9. Los controles, la calidad, los subtítulos y los anuncios se configuran en la librería de Bunny, no en el frontend.
   - Acepta en la columna `video` el enlace `/play/{library}/{video}` o el `/embed/…` (de `player.mediadelivery.net` o `iframe.mediadelivery.net`); `utils/bunnyEmbed.ts` lo convierte en la URL de embed.
   - Si el valor no es un enlace de Bunny válido, muestra el póster con "This video is not available right now."
+  - Con un bloqueador de anuncios, el reproductor de Bunny no puede mostrar el suyo: `VideoIntro` lo muestra antes y, al terminar, saltarlo o fallar, carga el reproductor.
 - **`CardJavFull`**: panel de detalles de la página de vídeo (código, título, fecha, categorías e idols).
 - **`VideoGrid`**: rejilla de `CardScene`, o `UiEmptyState` si no hay elementos.
   - Usa `headingLevel` 2 (por defecto) cuando va justo bajo el `h1`, y 3 dentro de una sección con `h2`.

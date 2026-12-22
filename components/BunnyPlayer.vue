@@ -1,9 +1,10 @@
 <template>
     <div class="bunny-player">
+        <VideoIntro v-if="canPlay && intro === 'on'" :key="src" :poster="poster" @done="intro = 'done'" />
         <iframe
-            v-if="embedUrl && !ageGate.required.value"
+            v-else-if="canPlay"
             class="bunny-player__frame"
-            :src="embedUrl"
+            :src="frameUrl"
             :title="title"
             allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
@@ -33,6 +34,24 @@ const props = defineProps({
 const placeholderMode = usePlaceholderMedia();
 const ageGate = useAgeGate(); // the player loads once the age notice is accepted
 const embedUrl = computed(() => (placeholderMode ? null : bunnyEmbedUrl(props.src)));
+const canPlay = computed(() => Boolean(embedUrl.value) && !ageGate.required.value);
+
+// With an ad blocker Bunny's player cannot show its ad: VideoIntro shows it before the player.
+const intro = ref('off'); // off | on | done
+// The visitor already pressed play to see the ad.
+const frameUrl = computed(() => {
+    if (intro.value !== 'done') return embedUrl.value;
+    const url = new URL(embedUrl.value);
+    url.searchParams.set('autoplay', 'true');
+    return url.toString();
+});
+
+onMounted(() => {
+    watch([canPlay, () => props.src], async ([can]) => {
+        intro.value = 'off';
+        if (can && !ageGate.crawler.value && await usePlayerZoneBlocked()) intro.value = 'on';
+    }, { immediate: true });
+});
 </script>
 
 <style scoped lang="scss">
