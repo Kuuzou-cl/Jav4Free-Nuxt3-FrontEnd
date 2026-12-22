@@ -18,9 +18,8 @@
       </UiCarousel>
     </section>
 
-    <AdSlot v-if="isMobile" zone="5244428" :width="300" :height="250" />
     <AdSlot v-if="isMobile" zone="6147212" :width="300" :height="50" />
-    <AdSlot v-if="isDesktop" zone="4445412" :width="728" :height="90" />
+    <AdSlot v-if="isDesktop" zone="6147220" :width="728" :height="90" />
 
     <section v-if="hotCategories.length" class="page-section" aria-labelledby="home-categories">
       <UiSectionHeader id="home-categories" title="Hot categories" to="/categories" link-label="All categories" />
@@ -36,9 +35,9 @@
       <VideoGrid :items="latestHomeJavs" :eager-count="0" :heading-level="3" />
     </section>
 
-    <AdSlot v-if="isMobile" zone="5244434" :width="300" :height="250" />
     <AdSlot v-if="isMobile" zone="6147214" :width="300" :height="50" />
-    <AdSlot v-if="isDesktop" zone="5243932" :width="728" :height="90" />
+    <!-- Only in windows where its 900px fit (see the styles). -->
+    <AdSlot v-if="isDesktop" class="home-ad-wide" zone="6147218" media="(min-width: 992px)" :width="900" :height="250" />
 
     <section v-if="randomIdols.length" class="page-section" aria-labelledby="home-idols">
       <UiSectionHeader id="home-idols" title="Hot Idols" to="/av-idol/1" link-label="All idols" />
@@ -96,6 +95,13 @@ let randomIdols = getIdols.value?.Response ?? [];
 </script>
 
 <style scoped lang="scss">
+// Opposite of the `media` of the ad, which keeps it from loading while it is hidden.
+@media (max-width: 991.98px) {
+  .page .home-ad-wide {
+    display: none;
+  }
+}
+
 .home-latest {
   container-type: inline-size;
 }

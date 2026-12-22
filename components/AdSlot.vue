@@ -3,7 +3,7 @@
         <span class="reserved-zone__label" aria-hidden="true">Ad</span>
         <div class="reserved-zone__frame" :style="{ width: `${width}px`, height: `${height}px` }">
             <iframe
-                v-if="!placeholderMode && !ageGate.required.value && !ageGate.crawler.value"
+                v-if="mediaMatches && !placeholderMode && !ageGate.required.value && !ageGate.crawler.value"
                 :src="`//a.magsrv.com/iframe.php?idzone=${zone}&size=${width}x${height}`"
                 :width="width"
                 :height="height"
@@ -25,11 +25,25 @@
 // removed the reserved box and the spacing around it. The ad itself can still be blocked.
 const placeholderMode = usePlaceholderMedia();
 const ageGate = useAgeGate(); // nothing from the ad network before the age notice is accepted, nor for crawlers
-defineProps({
+const props = defineProps({
     zone: { type: [String, Number], required: true },
     width: { type: Number, required: true },
     height: { type: Number, required: true },
+    // Media query: the ad loads only while it matches. Hiding the zone with CSS is not enough,
+    // because browsers may still load the hidden iframe and count a view nobody saw.
+    media: { type: String, default: '' },
 });
+
+const mediaMatches = ref(!props.media); // the server does not know the width of the window
+let mediaQuery;
+const updateMedia = () => { mediaMatches.value = mediaQuery.matches; };
+onMounted(() => {
+    if (!props.media) return;
+    mediaQuery = window.matchMedia(props.media);
+    updateMedia();
+    mediaQuery.addEventListener('change', updateMedia);
+});
+onBeforeUnmount(() => mediaQuery?.removeEventListener('change', updateMedia));
 </script>
 
 <style scoped lang="scss">
@@ -57,5 +71,8 @@ defineProps({
 
 .reserved-zone__frame iframe {
     display: block;
+    // The ads have no dark theme: inside a dark page the browser would paint white whatever
+    // they leave empty. With their own scheme that part is transparent.
+    color-scheme: light;
 }
 </style>
