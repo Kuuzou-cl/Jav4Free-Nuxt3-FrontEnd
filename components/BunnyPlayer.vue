@@ -3,11 +3,13 @@
         <VideoIntro v-if="canPlay && intro === 'on'" :key="src" :poster="poster" @done="intro = 'done'" />
         <iframe
             v-else-if="canPlay"
+            ref="frame"
             class="bunny-player__frame"
             :src="frameUrl"
             :title="title"
             allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowfullscreen
+            @load="listenToPlayer"
         />
         <template v-else>
             <img v-if="poster" class="bunny-player__poster" :src="poster" alt="">
@@ -52,6 +54,48 @@ onMounted(() => {
         if (can && !ageGate.crawler.value && await usePlayerZoneBlocked()) intro.value = 'on';
     }, { immediate: true });
 });
+
+// For the statistics: the first time each video plays. Bunny's player tells it with the
+// messages of player.js (https://docs.bunny.net/stream/playback-api).
+const frame = ref(null);
+const visitEvent = useVisitEvent();
+let played = '';
+
+function askPlayer(value) {
+    frame.value?.contentWindow?.postMessage(
+        JSON.stringify({ context: 'player.js', version: '0.0.11', method: 'addEventListener', value, listener: `visit-${value}` }),
+        new URL(embedUrl.value).origin,
+    );
+}
+
+// Asking twice does no harm: the player knows each listener by its name.
+function listenToPlayer() {
+    askPlayer('ready');
+    askPlayer('play');
+}
+
+function onMessage({ source, data }) {
+    if (!frame.value || source !== frame.value.contentWindow || typeof data !== 'string') return;
+    let message;
+    try {
+        message = JSON.parse(data);
+    } catch {
+        return;
+    }
+    if (message?.context !== 'player.js') return;
+    if (message.event === 'ready') askPlayer('play');
+    if (message.event === 'play' && played !== props.src) {
+        played = props.src;
+        visitEvent('play');
+    }
+}
+
+onMounted(() => {
+    window.addEventListener('message', onMessage);
+    // The server already sends the iframe: it may have loaded before this code ran.
+    if (frame.value) listenToPlayer();
+});
+onBeforeUnmount(() => window.removeEventListener('message', onMessage));
 </script>
 
 <style scoped lang="scss">

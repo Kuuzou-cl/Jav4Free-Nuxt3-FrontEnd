@@ -37,6 +37,29 @@ health check. It also applies `deploy/nginx.conf`. It needs the repository secre
 `VPS_KNOWN_HOSTS` (see the workflow file). The key is not the API's: each repository has
 its own. A deploy can also be started by hand from the Actions tab (Run workflow).
 
+### Visit statistics
+
+[Umami](https://umami.is) runs on the VPS (systemd service `umami`, `127.0.0.1:3001`, with its
+own PostgreSQL). Its panel is https://stats.jav4free.watch. `scripts/stats-setup.sh` installs
+it, and installs a newer version when `VERSION` changes in it; deploys do not touch it.
+
+The pages (`plugins/visits.client.ts`) send visits and clicks to `/visit`
+(`server/routes/visit.post.ts`), which hands them to Umami. There is no Umami script or cookie.
+Events, besides the pages:
+
+| Event | When |
+|---|---|
+| `age-accept`, `age-leave` | Answer to the age notice |
+| `play` | First time a video plays |
+| `click <part>` | Click on a link of the site; `<part>` is the id or label of its section, nav or list, `to` the address |
+| `time-on-page` | Leaving or hiding a page seen for 10 seconds or more, with the `seconds` |
+
+What visitors type in the search boxes is never sent (`utils/visitPath.ts`). `npm run dev` sends
+nothing.
+
+A dump of the database is kept in `/var/backups/umami` each day, for 14 days. To restore one:
+`gunzip -c <file> | sudo -u postgres psql umami`, on an empty database.
+
 ### The API is internal
 
 Only the website is reachable from the internet. The API listens on `127.0.0.1:8080`, nginx

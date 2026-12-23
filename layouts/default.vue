@@ -1,6 +1,6 @@
 <template>
     <div>
-    <AgeGate v-if="ageGate.required.value" @confirm="confirmAge" />
+    <AgeGate v-if="ageGate.required.value" @confirm="confirmAge" @leave="visitEvent('age-leave')" />
     <div class="app-shell" :inert="ageGate.required.value">
         <a href="#main" class="skip-link">Skip to content</a>
         <Navbar />
@@ -15,9 +15,11 @@
 <script setup>
 // Until the visitor says to be an adult, the page is covered and cannot be used.
 const ageGate = useAgeGate();
+const visitEvent = useVisitEvent();
 
 async function confirmAge() {
     ageGate.confirm();
+    visitEvent('age-accept');
     await nextTick();
     document.getElementById('main')?.focus();
 }

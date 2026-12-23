@@ -1,5 +1,5 @@
 <template>
-    <LegalPage title="Privacy policy" updated="December 19, 2026">
+    <LegalPage title="Privacy policy" updated="December 23, 2026">
         <p>Jav4Free has no user accounts and does not ask for your name or email to watch videos. This is the data involved.</p>
 
         <h2>Data in your browser</h2>
@@ -25,6 +25,13 @@
                 They are used to keep the site working and safe, and are deleted after about 14 days.
             </li>
             <li>Number of times each video is opened, with the date. It is not linked to you or to your IP address.</li>
+            <li>
+                Visit statistics: the pages you open and how long you see them, the links you click, whether you play the video, the site you
+                came from, your country, region and city (worked out from your IP address), and your browser, system, device type, screen size
+                and language. We measure this ourselves, with <strong>Umami</strong> on our own server: it sets no cookies, no other company
+                receives the data, and neither your IP address nor what you type in the search box is kept in it. To tell visits apart it
+                uses a code made from your IP address and browser, which changes every month.
+            </li>
         </ul>
 
         <h2>Other companies</h2>

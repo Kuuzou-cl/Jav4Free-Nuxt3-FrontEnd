@@ -9,7 +9,7 @@
             </p>
             <div class="age-gate__actions">
                 <UiButton variant="primary" size="lg" block @click="$emit('confirm')">I am 18 or older: enter</UiButton>
-                <UiButton href="https://www.google.com/" size="lg" block rel="nofollow">Leave</UiButton>
+                <UiButton href="https://www.google.com/" size="lg" block rel="nofollow" @click="$emit('leave')">Leave</UiButton>
             </div>
             <p class="age-gate__legal">
                 By entering you accept the <NuxtLink to="/terms">terms</NuxtLink> and the <NuxtLink to="/privacy">privacy policy</NuxtLink>.
@@ -20,7 +20,7 @@
 
 <script setup>
 // Covers the whole page, opaque, until the visitor confirms. The layout makes the rest inert.
-defineEmits(['confirm']);
+defineEmits(['confirm', 'leave']);
 
 const gate = ref(null);
 onMounted(() => gate.value?.focus());

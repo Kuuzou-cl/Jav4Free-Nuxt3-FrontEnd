@@ -24,6 +24,10 @@ export default defineNuxtConfig({
   runtimeConfig: {
     // Where the server reaches the API (NUXT_API_INTERNAL_URL). Never sent to the browser.
     apiInternalUrl: 'http://127.0.0.1:8080',
+    // Statistics of visits (server/routes/visit.post.ts): where the server reaches Umami, and the
+    // id that scripts/stats-setup.sh gives this site there.
+    statsUrl: 'http://127.0.0.1:3001',
+    statsWebsiteId: '7c0b8f52-3a1e-4d6b-9f27-5e84d1c6a930',
     // Signs the links of server/routes/spot. New in each build, the same for every process of it.
     spotSecret: randomBytes(32).toString('hex'),
     public: {
