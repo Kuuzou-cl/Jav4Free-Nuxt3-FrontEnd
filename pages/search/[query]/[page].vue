@@ -15,7 +15,8 @@
         </ul>
 
         <VideoGrid
-            :items="javbysearch.Javs"
+            v-if="complete.length || !some.length"
+            :items="complete"
             empty-title="No results found"
             :empty-description="`Nothing matches “${query}”. Try a video code (e.g. ABC-123), an idol, a category or a word of the title.`"
         >
@@ -24,6 +25,11 @@
                 <UiButton to="/categories" variant="primary">Browse categories</UiButton>
             </template>
         </VideoGrid>
+
+        <section v-if="some.length" class="search-some" aria-labelledby="search-some">
+            <UiSectionHeader id="search-some" title="Match some of your search" />
+            <VideoGrid :items="some" :eager-count="complete.length ? 0 : 4" :heading-level="3" />
+        </section>
 
         <UiPagination :page="page" :last-page="javbysearch.lastPage" :to="(p) => searchPath(query, p)" />
     </div>
@@ -64,8 +70,15 @@ if (getSearch.value.Response == null) {
 
 const javbysearch = getSearch.value.Response;
 
+// Videos with every word come first, then those in only some of the categories. When none has every
+// word (`partial`), the note above the list says so and there is a single group.
+const matchesAll = (jav) => javbysearch.partial || jav.matchesAll !== false;
+const complete = javbysearch.Javs.filter(matchesAll);
+const some = javbysearch.Javs.filter((jav) => !matchesAll(jav));
+
 const subtitle = [
     javbysearch.total && `${javbysearch.total} ${javbysearch.total === 1 ? 'video' : 'videos'}`,
+    javbysearch.complete > 0 && javbysearch.complete < javbysearch.total && `${javbysearch.complete} match everything`,
     javbysearch.lastPage > 1 && `Page ${page} of ${javbysearch.lastPage}`,
 ].filter(Boolean).join(' · ');
 
@@ -89,6 +102,10 @@ usePageSeo({
 .search-note {
     margin: 0 0 var(--space-4);
     color: var(--color-text-secondary);
+}
+
+.media-grid + .search-some {
+    margin-top: var(--space-8);
 }
 
 .search-related {
