@@ -11,6 +11,7 @@
                 <NuxtLink to="/privacy">Privacy</NuxtLink>
                 <NuxtLink to="/content-removal">Content removal</NuxtLink>
                 <NuxtLink to="/contact">Contact</NuxtLink>
+                <NuxtLink to="/login" rel="nofollow" no-prefetch>Log in</NuxtLink>
             </nav>
         </div>
     </footer>
@@ -37,7 +38,7 @@ const year = new Date().getFullYear();
     margin: 0 auto;
     padding: var(--space-3) var(--content-padding);
 
-    @media (max-width: 767.98px) {
+    @media (max-width: 1023.98px) {
         grid-template-columns: auto;
         justify-content: center;
         justify-items: center;
@@ -66,7 +67,7 @@ const year = new Date().getFullYear();
 .app-footer__nav--legal {
     justify-self: end;
 
-    @media (max-width: 767.98px) {
+    @media (max-width: 1023.98px) {
         justify-self: center;
     }
 }

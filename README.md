@@ -37,6 +37,16 @@ health check. It also applies `deploy/nginx.conf`. It needs the repository secre
 `VPS_KNOWN_HOSTS` (see the workflow file). The key is not the API's: each repository has
 its own. A deploy can also be started by hand from the Actions tab (Run workflow).
 
+### Administrators
+
+They log in at `/login` (last link of the footer). The accounts and sessions are in the database of
+the API, whose README tells how to create one (`npm run admin:user` there). The site only keeps the
+token of the session, in a cookie (`server/utils/adminSession.ts`). Pages of the admin area use
+`middleware: 'admin'`, and the API checks the token in each request.
+
+In development, logging in needs a local API (`NUXT_API_INTERNAL_URL=http://localhost:8080`): the
+public `/api` of the VPS does not give the token.
+
 ### Visit statistics
 
 [Umami](https://umami.is) runs on the VPS (systemd service `umami`, `127.0.0.1:3001`, with its
