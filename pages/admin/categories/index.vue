@@ -1,5 +1,5 @@
 <template>
-    <AdminList title="Categories" search-label="Search by name" :columns="COLUMNS" :source="source">
+    <AdminList title="Categories" search-label="Search by name" :columns="COLUMNS" :source="source" create-label="New category">
         <template #name="{ row }">
             <NuxtLink v-if="row.published" :to="categoryPath(row.name)">{{ row.name }}</NuxtLink>
             <template v-else>{{ row.name }}</template>

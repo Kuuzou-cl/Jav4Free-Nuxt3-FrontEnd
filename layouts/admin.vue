@@ -36,12 +36,13 @@
 </template>
 
 <script setup>
-import { ExternalLink, Film, LogOut, Tags, UserRound } from '@lucide/vue';
+import { Bot, ExternalLink, Film, LogOut, Tags, UserRound } from '@lucide/vue';
 
 const LINKS = [
     { label: 'JAVs', to: '/admin/javs', icon: Film },
     { label: 'Categories', to: '/admin/categories', icon: Tags },
     { label: 'Idols', to: '/admin/idols', icon: UserRound },
+    { label: 'Scripts', to: '/admin/scripts', icon: Bot },
 ];
 
 const route = useRoute();
@@ -139,6 +140,13 @@ async function logOut() {
 @media (max-width: 1023.98px) {
     .admin-side__link {
         gap: var(--space-2);
+    }
+
+    // The four links fit in a phone without their icons.
+    @media (max-width: 479.98px) {
+        .admin-side__nav .lucide {
+            display: none;
+        }
     }
 
     // Only the icon is seen; the name stays for screen readers.

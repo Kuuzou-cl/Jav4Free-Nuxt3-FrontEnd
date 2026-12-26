@@ -3,15 +3,7 @@
         <template #media><MediaThumb ratio="portrait" :src="form.poster.trim()" :label="idol.name" eager /></template>
 
         <AdminNameFields v-model:name="form.name" :saved="idol" :maxlength="150">
-            <UiInput
-                v-model="form.poster"
-                label="Portrait address"
-                type="url"
-                placeholder="https://"
-                maxlength="500"
-                autocomplete="off"
-                :hint="idol.fixedName ? '' : 'Leave it empty to have one made from a cover, within 2 hours.'"
-            />
+            <AdminPortraitField v-model="form.poster" :automatic="!idol.fixedName" />
         </AdminNameFields>
     </AdminItemForm>
 </template>

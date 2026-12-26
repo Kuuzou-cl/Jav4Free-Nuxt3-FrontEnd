@@ -2,5 +2,5 @@
 export default defineEventHandler(async (event) => {
   setHeader(event, 'Cache-Control', 'no-store');
   const path = adminItemPath(event);
-  return useAdminApi(event, path, Object(await readBody(event)));
+  return useAdminApi(event, path, 'PATCH', Object(await readBody(event)));
 });

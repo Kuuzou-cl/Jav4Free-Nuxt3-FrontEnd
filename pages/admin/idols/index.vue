@@ -1,5 +1,5 @@
 <template>
-    <AdminList title="Idols" search-label="Search by name" :columns="COLUMNS" :source="source">
+    <AdminList title="Idols" search-label="Search by name" :columns="COLUMNS" :source="source" create-label="New idol">
         <template #poster="{ row }">
             <MediaThumb class="idol-portrait" ratio="portrait" :src="row.poster ?? ''" />
         </template>

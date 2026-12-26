@@ -4,8 +4,10 @@ import type { H3Event } from 'h3';
 
 const COOKIE = 'admin';
 
+type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+
 /** Calls the API. null if it answers 401: wrong password, or a session that is over. */
-async function callApi<T>(event: H3Event, path: string, options: { method: 'GET' | 'POST' | 'PATCH' | 'DELETE', body?: object, query?: object, token?: string }): Promise<T | null> {
+async function callApi<T>(event: H3Event, path: string, options: { method: Method, body?: object, query?: object, token?: string }): Promise<T | null> {
   const { token, ...rest } = options;
   try {
     return await $fetch<T>(`/admin${path}`, {
@@ -31,10 +33,10 @@ export async function getAdminUser(event: H3Event): Promise<string | null> {
   return (await callApi<{ user: string }>(event, '/session', { method: 'GET', token }))?.user ?? null;
 }
 
-/** Reads from the administration of the API, or changes something with `body`. A 401 without a session. */
-export async function useAdminApi(event: H3Event, path: string, body?: object): Promise<unknown> {
+/** Reads from the administration of the API, or sends `body` to change something. A 401 without a session. */
+export async function useAdminApi(event: H3Event, path: string, method: Method = 'GET', body?: object): Promise<unknown> {
   const token = getCookie(event, COOKIE);
-  const response = token ? await callApi(event, path, body ? { method: 'PATCH', token, body } : { method: 'GET', token, query: getQuery(event) }) : null;
+  const response = token ? await callApi(event, path, { method, token, body, query: getQuery(event) }) : null;
   if (!response) throw createError({ statusCode: 401, statusMessage: 'Unauthorized' });
   return response;
 }

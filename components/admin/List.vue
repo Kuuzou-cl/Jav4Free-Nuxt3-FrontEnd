@@ -1,6 +1,13 @@
 <template>
     <div class="page">
-        <UiSectionHeader :level="1" :title="title" :subtitle="subtitle" />
+        <UiSectionHeader :level="1" :title="title" :subtitle="subtitle">
+            <template v-if="createLabel" #actions>
+                <UiButton :to="`/admin/${source.name}/new`" variant="primary">
+                    <template #icon="{ size }"><Plus :size="size" /></template>
+                    {{ createLabel }}
+                </UiButton>
+            </template>
+        </UiSectionHeader>
 
         <div class="admin-list__tools">
             <form class="admin-list__search" role="search" @submit.prevent="show({ q: typed.trim() })">
@@ -51,7 +58,7 @@
 </template>
 
 <script setup>
-import { ArrowUpDown, ListFilter, Pencil, Search } from '@lucide/vue';
+import { ArrowUpDown, ListFilter, Pencil, Plus, Search } from '@lucide/vue';
 
 // Table of a list of the admin area. Each column has a slot with its key, for what is not plain text.
 const props = defineProps({
@@ -59,6 +66,7 @@ const props = defineProps({
     searchLabel: { type: String, required: true },
     columns: { type: Array, required: true }, // { key, label, number }
     source: { type: Object, required: true }, // what useAdminList returns
+    createLabel: { type: String, default: '' }, // of the button to create one, if they can be created
 });
 
 const list = computed(() => props.source.list.value);
