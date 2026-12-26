@@ -1,5 +1,6 @@
 // Statistics of visits: pages, clicks and time, sent to server/routes/visit.post.ts. No cookies
-// and nothing stored in the browser. Not in development, nor for Google's crawler.
+// and nothing stored in the browser. Not in development, nor for Google's crawler,
+// nor in the admin area.
 const MIN_SECONDS = 10; // a page seen for less does not count as read
 
 export default defineNuxtPlugin((nuxtApp) => {
@@ -10,6 +11,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     let cache: string | undefined; // lets Umami recognise the visit; lost when the page closes
 
     async function send(data: Record<string, unknown>) {
+        if (/^\/admin(\/|$)/.test(url)) return; // the administrator is not a visitor
         try {
             const response = await fetch('/visit', {
                 method: 'POST',

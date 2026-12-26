@@ -3,13 +3,12 @@
 import type { H3Event } from 'h3';
 
 const COOKIE = 'admin';
-const ENDPOINT = '/admin/session';
 
 /** Calls the API. null if it answers 401: wrong password, or a session that is over. */
-async function callApi<T>(event: H3Event, options: { method: 'GET' | 'POST' | 'DELETE', body?: object, token?: string }): Promise<T | null> {
+async function callApi<T>(event: H3Event, path: string, options: { method: 'GET' | 'POST' | 'DELETE', body?: object, query?: object, token?: string }): Promise<T | null> {
   const { token, ...rest } = options;
   try {
-    return await $fetch<T>(ENDPOINT, {
+    return await $fetch<T>(`/admin${path}`, {
       ...rest,
       baseURL: useRuntimeConfig(event).apiInternalUrl,
       headers: token ? { Authorization: `Bearer ${token}` } : {},
@@ -19,7 +18,7 @@ async function callApi<T>(event: H3Event, options: { method: 'GET' | 'POST' | 'D
   } catch (error) {
     const { statusCode, message } = error as { statusCode?: number, message: string };
     if (statusCode === 401) return null;
-    console.error('Admin session:', message);
+    console.error('Admin:', message);
     throw createError({ statusCode: 503, statusMessage: 'Service Unavailable' });
   }
 }
@@ -28,12 +27,20 @@ async function callApi<T>(event: H3Event, options: { method: 'GET' | 'POST' | 'D
 export async function getAdminUser(event: H3Event): Promise<string | null> {
   const token = getCookie(event, COOKIE);
   if (!token) return null;
-  return (await callApi<{ user: string }>(event, { method: 'GET', token }))?.user ?? null;
+  return (await callApi<{ user: string }>(event, '/session', { method: 'GET', token }))?.user ?? null;
+}
+
+/** Reads from the administration of the API, with the query of the request. A 401 without a session. */
+export async function readAdminApi(event: H3Event, path: string): Promise<unknown> {
+  const token = getCookie(event, COOKIE);
+  const response = token ? await callApi(event, path, { method: 'GET', token, query: getQuery(event) }) : null;
+  if (!response) throw createError({ statusCode: 401, statusMessage: 'Unauthorized' });
+  return response;
 }
 
 /** Starts the session if the user and password are right, and returns the name of the user. */
 export async function logInAdmin(event: H3Event, user: string, password: string): Promise<string | null> {
-  const session = await callApi<{ user: string, token: string, maxAge: number }>(event, { method: 'POST', body: { user, password } });
+  const session = await callApi<{ user: string, token: string, maxAge: number }>(event, '/session', { method: 'POST', body: { user, password } });
   if (!session) return null;
   if (!session.token) {
     // The public /api of the site, which does not give the token (README.md, Administrators).
@@ -49,5 +56,5 @@ export async function logInAdmin(event: H3Event, user: string, password: string)
 export async function logOutAdmin(event: H3Event) {
   const token = getCookie(event, COOKIE);
   deleteCookie(event, COOKIE, { path: '/' });
-  if (token) await callApi(event, { method: 'DELETE', token });
+  if (token) await callApi(event, '/session', { method: 'DELETE', token });
 }
