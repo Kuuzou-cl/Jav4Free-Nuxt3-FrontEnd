@@ -119,6 +119,9 @@ $modal-fade-transform: translate(0, 8px);
 $transition-fade: opacity 150ms linear;
 $transition-collapse: height 200ms ease;
 
+// The knob of a switch that is off: the one of Bootstrap is black.
+$form-switch-color: $color-text-secondary;
+
 @import "bootstrap/scss/variables";
 @import "bootstrap/scss/maps";
 @import "bootstrap/scss/mixins";

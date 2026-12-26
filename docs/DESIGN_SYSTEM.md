@@ -137,7 +137,7 @@ Iconos: [Lucide](https://lucide.dev) importados uno a uno desde `@lucide/vue` (`
 
 ## 5. Layouts y patrones de página
 
-- **`layouts/admin.vue`**: páginas de `/admin`, con el menú en una barra lateral, que por debajo de 1024 px pasa arriba. Sus listados usan `useAdminList` (página, búsqueda, orden y filtro en la query) y `AdminList` (tabla con un slot por columna).
+- **`layouts/admin.vue`**: páginas de `/admin`, con el menú en una barra lateral, que por debajo de 1024 px pasa arriba. Sus listados usan `useAdminList` (página, búsqueda, orden y filtro en la query) y `AdminList` (tabla con un slot por columna). Los formularios eligen idols y categorías con `AdminPicker`.
 - **`layouts/default.vue`** (resto de la web): enlace "Skip to content", `Navbar` fija de 64 px, `<main id="main">` y `Footer`. Solo tienen cuenta los administradores (`/login`, `/admin`); el historial se guarda en una cookie del navegador durante un año, con los últimos 100 vídeos (`composables/useHistory.ts`).
 - **Breakpoints** (mobile-first, `min-width`): 576 px (datos del vídeo en dos columnas), 768 px (buscador en la barra y más padding) y 1024 px (navegación completa en la barra). Se comprueban las vistas a 375, 768 y 1440 px.
 - **Rejillas**: usa `.media-grid` (vídeos) o `.portrait-grid` (idols); para destacados, `UiCarousel`. Las columnas salen solas con `auto-fill`/`auto-fit`; no uses las clases `col-*` para el contenido. La de idols tiene 2, 3, 4, 6 u 8 columnas, que dividen las 24 idols por página de la API (`listPerPageIdols`): si cambias una cosa, revisa la otra. Para una selección corta de 8 idols, añade `.portrait-grid--short`.

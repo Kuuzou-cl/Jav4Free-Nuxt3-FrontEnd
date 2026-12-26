@@ -11,8 +11,8 @@
                     :key="link.to"
                     :to="link.to"
                     class="admin-side__link"
-                    :class="{ 'is-active': route.path === link.to }"
-                    :aria-current="route.path === link.to ? 'page' : undefined"
+                    :class="{ 'is-active': isActive(link) }"
+                    :aria-current="isActive(link) ? 'page' : undefined"
                 >
                     <component :is="link.icon" :size="18" />
                     {{ link.label }}
@@ -45,6 +45,7 @@ const LINKS = [
 ];
 
 const route = useRoute();
+const isActive = (link) => route.path === link.to || route.path.startsWith(`${link.to}/`);
 const leaving = ref(false);
 
 async function logOut() {

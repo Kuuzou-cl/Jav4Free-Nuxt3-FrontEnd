@@ -5,5 +5,5 @@ export default defineEventHandler((event) => {
   setHeader(event, 'Cache-Control', 'no-store');
   const list = getRouterParam(event, 'list') ?? '';
   if (!LISTS.includes(list)) throw createError({ statusCode: 404, statusMessage: 'Not Found' });
-  return readAdminApi(event, `/${list}`);
+  return useAdminApi(event, `/${list}`);
 });

@@ -17,10 +17,17 @@
             <span class="jav-status" :class="{ 'is-published': !row.hide }">{{ row.hide ? 'Hidden' : 'Published' }}</span>
             <span v-if="row.missing" class="jav-missing">Missing: {{ row.missing }}</span>
         </template>
+        <template #edit="{ row }">
+            <UiIconButton :to="`/admin/javs/${row.id}`" :label="`Edit ${row.code}`" size="sm">
+                <template #default="{ size }"><Pencil :size="size" /></template>
+            </UiIconButton>
+        </template>
     </AdminList>
 </template>
 
 <script setup>
+import { Pencil } from '@lucide/vue';
+
 definePageMeta({ layout: 'admin', ageGate: false, middleware: 'admin' });
 usePageSeo({ title: 'Admin: JAVs', description: 'Administration of Jav4Free.', path: '/admin/javs', index: false });
 
@@ -33,6 +40,7 @@ const COLUMNS = [
     { key: 'release_date', label: 'Release date' },
     { key: 'views', label: 'Views', number: true },
     { key: 'hide', label: 'Status' },
+    { key: 'edit', label: 'Edit' },
 ];
 
 const source = await useAdminList('javs', [
