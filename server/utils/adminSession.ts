@@ -18,7 +18,7 @@ async function callApi<T>(event: H3Event, path: string, options: { method: 'GET'
   } catch (error) {
     const { statusCode, message, data } = error as { statusCode?: number, message: string, data?: { message?: string } };
     if (statusCode === 401) return null;
-    if (statusCode === 400 || statusCode === 404) throw createError({ statusCode, message: data?.message });
+    if (statusCode === 400 || statusCode === 404 || statusCode === 409) throw createError({ statusCode, message: data?.message });
     console.error('Admin:', message);
     throw createError({ statusCode: 503, statusMessage: 'Service Unavailable' });
   }

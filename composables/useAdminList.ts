@@ -28,5 +28,5 @@ export async function useAdminList(name: 'javs' | 'categories' | 'idols', sorts:
     }
 
     const list = await useListFetch(`/admin/${name}`, state);
-    return { list, state, to, sorts, filters };
+    return { name, list, state, to, sorts, filters };
 }

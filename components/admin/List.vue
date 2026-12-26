@@ -23,6 +23,7 @@
                 <thead>
                     <tr>
                         <th v-for="column in columns" :key="column.key" scope="col" :class="{ 'is-number': column.number }">{{ column.label }}</th>
+                        <th scope="col">Edit</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -31,6 +32,11 @@
                             <slot :name="column.key" :row="row">
                                 {{ column.number ? row[column.key].toLocaleString('en') : row[column.key] }}
                             </slot>
+                        </td>
+                        <td>
+                            <UiIconButton :to="`/admin/${source.name}/${row.id}`" :label="`Edit ${row.code ?? row.name}`" size="sm">
+                                <template #default="{ size }"><Pencil :size="size" /></template>
+                            </UiIconButton>
                         </td>
                     </tr>
                 </tbody>
@@ -45,7 +51,7 @@
 </template>
 
 <script setup>
-import { ArrowUpDown, ListFilter, Search } from '@lucide/vue';
+import { ArrowUpDown, ListFilter, Pencil, Search } from '@lucide/vue';
 
 // Table of a list of the admin area. Each column has a slot with its key, for what is not plain text.
 const props = defineProps({

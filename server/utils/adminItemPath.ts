@@ -1,6 +1,6 @@
 import type { H3Event } from 'h3';
 
-const EDITABLE = ['javs'];
+const EDITABLE = ['javs', 'categories', 'idols'];
 
 /** Path in the API of the item of /api/admin/[list]/[id], or a 404. */
 export function adminItemPath(event: H3Event): string {
