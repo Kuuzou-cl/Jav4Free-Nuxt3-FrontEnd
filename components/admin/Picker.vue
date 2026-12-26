@@ -8,15 +8,15 @@
                 role="combobox"
                 autocomplete="off"
                 aria-autocomplete="list"
-                :aria-expanded="String(open)"
+                :aria-expanded="String(suggesting)"
                 :aria-controls="listId"
-                :aria-activedescendant="open && matches.length ? `${listId}-${active}` : undefined"
+                :aria-activedescendant="suggesting && matches.length ? `${listId}-${active}` : undefined"
                 @focus="open = true"
                 @click="open = true"
                 @input="open = true"
                 @keydown="onKeydown"
             />
-            <ul v-show="open" :id="listId" class="admin-picker__options" role="listbox" :aria-label="label">
+            <ul v-show="suggesting" :id="listId" class="admin-picker__options" role="listbox" :aria-label="label">
                 <li
                     v-for="(option, index) in matches"
                     :id="`${listId}-${index}`"
@@ -33,6 +33,11 @@
                 <li v-if="!matches.length" class="admin-picker__none">Nothing found</li>
             </ul>
         </div>
+        <UiButton class="admin-picker__browse" size="sm" :aria-expanded="String(browsing)" @click="toggleList">
+            {{ browsing ? 'Close the list' : `Browse all (${options.length})` }}
+            <template #icon-end="{ size }"><ChevronUp v-if="browsing" :size="size" /><ChevronDown v-else :size="size" /></template>
+        </UiButton>
+        <AdminPickerList v-if="browsing" v-model="model" :label="label" :options="found" />
         <ul v-if="chosen.length" class="chip-list" :aria-label="`Chosen: ${label}`">
             <li v-for="option in chosen" :key="option.id">
                 <button type="button" class="admin-picker__chip" :aria-label="`Remove ${option.name}`" @click="remove(option)">
@@ -44,9 +49,9 @@
 </template>
 
 <script setup>
-import { X } from '@lucide/vue';
+import { ChevronDown, ChevronUp, X } from '@lucide/vue';
 
-// Several options of a long list, found by typing. The model is the list of their ids.
+// Several options of a long list, found by typing or in the whole list, which typing filters too. The model is the list of their ids.
 const props = defineProps({
     label: { type: String, required: true },
     placeholder: { type: String, default: '' },
@@ -58,16 +63,22 @@ const MAX_MATCHES = 50;
 const listId = useId();
 const typed = ref('');
 const open = ref(false);
+const browsing = ref(false);
+const suggesting = computed(() => open.value && !browsing.value);
 const active = ref(0);
 
 const chosen = computed(() => props.options.filter(({ id }) => model.value.includes(id)));
-const matches = computed(() => {
+const found = computed(() => {
     const words = typed.value.toLowerCase().split(/\s+/).filter(Boolean);
-    return props.options
-        .filter(({ id, name }) => !model.value.includes(id) && words.every((word) => name.toLowerCase().includes(word)))
-        .slice(0, MAX_MATCHES);
+    return words.length ? props.options.filter(({ name }) => words.every((word) => name.toLowerCase().includes(word))) : props.options;
 });
+const matches = computed(() => found.value.filter(({ id }) => !model.value.includes(id)).slice(0, MAX_MATCHES));
 watch(typed, () => { active.value = 0; });
+
+function toggleList() {
+    browsing.value = !browsing.value;
+    open.value = false;
+}
 
 function add(option) {
     model.value = [...model.value, option.id];
@@ -93,7 +104,7 @@ function onKeydown(event) {
         move(event.key === 'ArrowDown' ? 1 : -1);
     } else if (event.key === 'Enter') {
         event.preventDefault(); // it chooses, it does not save the form
-        if (open.value && matches.value[active.value]) add(matches.value[active.value]);
+        if (suggesting.value && matches.value[active.value]) add(matches.value[active.value]);
     } else if (event.key === 'Escape') {
         open.value = false;
     }
@@ -109,6 +120,10 @@ function onFocusOut(event) {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+}
+
+.admin-picker__browse {
+    align-self: flex-start;
 }
 
 .admin-picker__field {
