@@ -122,8 +122,16 @@ function onFocusOut(event) {
     gap: var(--space-3);
 }
 
-.admin-picker__browse {
+// In the accent colour, not to be taken for one of the chosen options.
+.admin-picker .admin-picker__browse {
     align-self: flex-start;
+    border-color: transparent;
+    background: var(--color-primary-subtle);
+    color: var(--color-primary-light);
+
+    &:hover {
+        border-color: var(--color-primary-light);
+    }
 }
 
 .admin-picker__field {
