@@ -1,6 +1,6 @@
 <template>
     <div class="page">
-        <UiSectionHeader :level="1" title="Scripts" subtitle="What the server runs by itself, and how to run it by hand on the VPS." />
+        <UiSectionHeader :level="1" title="Scripts" subtitle="What the server runs by itself, and how to run it now, from here or by hand on the VPS." />
         <ul class="scripts">
             <li v-for="script in scripts" :key="script.name" class="scripts__card">
                 <div class="scripts__header">
@@ -8,6 +8,7 @@
                     <span class="scripts__schedule"><Clock :size="14" /> {{ script.schedule }}</span>
                 </div>
                 <AdminScriptInfo :script="script" />
+                <AdminScriptRun :name="script.name" :running="isRunning(script)" :error="errors[script.id]" @run="run(script)" />
             </li>
         </ul>
     </div>
@@ -20,6 +21,7 @@ definePageMeta({ layout: 'admin', ageGate: false, middleware: 'admin' });
 usePageSeo({ title: 'Admin: Scripts', description: 'Administration of Jav4Free.', path: '/admin/scripts', index: false });
 
 const scripts = await useListFetch('/admin/scripts', {});
+const { run, isRunning, errors } = useScriptRuns(scripts);
 </script>
 
 <style scoped lang="scss">

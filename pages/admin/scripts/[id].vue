@@ -4,7 +4,9 @@
             <template #icon="{ size }"><ArrowLeft :size="size" /></template>
             Scripts
         </UiButton>
-        <UiSectionHeader :level="1" :title="script.name" :subtitle="script.schedule" />
+        <UiSectionHeader :level="1" :title="script.name" :subtitle="script.schedule">
+            <template #actions><AdminScriptRun :name="script.name" :running="isRunning(script)" :error="errors[script.id]" @run="run(script)" /></template>
+        </UiSectionHeader>
         <AdminScriptInfo :script="script" class="script-page__info" />
 
         <section class="page-section" aria-labelledby="script-code">
@@ -28,10 +30,12 @@ definePageMeta({ layout: 'admin', ageGate: false, middleware: 'admin' });
 const { data, error } = await useFetch(`/api/admin/scripts/${encodeURIComponent(useRoute().params.id)}`);
 if (error.value) throw error.value.statusCode === 404 ? deadEndError() : loadFailedError();
 
-const script = data.value.Response;
-const others = script.files.slice(1);
+const scripts = shallowRef([data.value.Response]);
+const script = computed(() => scripts.value[0]);
+const others = computed(() => script.value.files.slice(1));
+const { run, isRunning, errors } = useScriptRuns(scripts);
 
-usePageSeo({ title: `Admin: ${script.name}`, description: 'Administration of Jav4Free.', path: '/admin/scripts', index: false });
+usePageSeo({ title: `Admin: ${script.value.name}`, description: 'Administration of Jav4Free.', path: '/admin/scripts', index: false });
 </script>
 
 <style scoped lang="scss">
