@@ -8,6 +8,12 @@
                     <span class="scripts__schedule"><Clock :size="14" /> {{ script.schedule }}</span>
                 </div>
                 <p v-if="script.description" class="scripts__description">{{ script.description }}</p>
+                <p v-if="script.lastRun" class="scripts__run" :class="`is-${script.lastRun.result}`">
+                    <component :is="RESULTS[script.lastRun.result].icon" :size="16" />
+                    <span :title="script.lastRun.startedAt">{{ RESULTS[script.lastRun.result].label }}, started {{ timeAgo(script.lastRun.secondsAgo) }}</span>
+                </p>
+                <p v-else class="scripts__run"><CircleHelp :size="16" /> Last run unknown</p>
+                <p v-if="script.lastRun?.error" class="scripts__error">{{ script.lastRun.error }}</p>
                 <dl class="scripts__details">
                     <dt>Path</dt>
                     <dd><code>{{ script.path }}</code></dd>
@@ -22,10 +28,25 @@
 </template>
 
 <script setup>
-import { Clock } from '@lucide/vue';
+import { CircleCheck, CircleHelp, CircleX, Clock, LoaderCircle } from '@lucide/vue';
 
 definePageMeta({ layout: 'admin', ageGate: false, middleware: 'admin' });
 usePageSeo({ title: 'Admin: Scripts', description: 'Administration of Jav4Free.', path: '/admin/scripts', index: false });
+
+const RESULTS = {
+    ok: { label: 'Finished well', icon: CircleCheck },
+    failed: { label: 'Failed', icon: CircleX },
+    running: { label: 'Running', icon: LoaderCircle },
+};
+
+/** From the seconds that the API gives, so that the server and the browser write the same. */
+function timeAgo(seconds) {
+    const units = [[86400, 'day'], [3600, 'hour'], [60, 'minute']];
+    const [size, name] = units.find(([size]) => seconds >= size) ?? [];
+    if (!size) return 'less than a minute ago';
+    const count = Math.floor(seconds / size);
+    return `${count} ${name}${count === 1 ? '' : 's'} ago`;
+}
 
 const scripts = await useListFetch('/admin/scripts', {});
 </script>
@@ -80,6 +101,36 @@ const scripts = await useListFetch('/admin/scripts', {});
 .scripts__description {
     margin: 0;
     color: var(--color-text-secondary);
+}
+
+.scripts__run {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+
+    &.is-ok {
+        color: var(--color-success);
+    }
+
+    &.is-failed {
+        color: var(--color-error);
+    }
+
+    &.is-running {
+        color: var(--color-primary-light);
+    }
+}
+
+.scripts__error {
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--color-error-subtle);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
 }
 
 .scripts__details {

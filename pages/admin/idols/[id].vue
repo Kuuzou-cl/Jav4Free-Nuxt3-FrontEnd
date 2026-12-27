@@ -5,6 +5,9 @@
         <AdminNameFields v-model:name="form.name" :saved="idol" :maxlength="150">
             <AdminPortraitField v-model="form.poster" :automatic="!idol.fixedName" />
         </AdminNameFields>
+        <template #after>
+            <AdminMerge v-if="!idol.fixedName" list="idols" :saved="idol" :disabled="item.changed.value" />
+        </template>
     </AdminItemForm>
 </template>
 

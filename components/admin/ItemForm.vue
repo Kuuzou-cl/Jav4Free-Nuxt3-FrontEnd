@@ -21,6 +21,7 @@
                 </div>
             </form>
         </div>
+        <slot name="after" />
     </div>
 </template>
 
