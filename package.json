@@ -21,5 +21,8 @@
     "@popperjs/core": "^2.11.8",
     "bootstrap": "^5.3.9",
     "highlight.js": "^11.13.0"
+  },
+  "overrides": {
+    "tar": "^8.2.3"
   }
 }
