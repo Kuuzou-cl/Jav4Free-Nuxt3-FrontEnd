@@ -6,7 +6,7 @@
 const API = 'https://syndication-adblock.exoclick.com/ads-multi.php';
 
 // The zones used in the pages: a new one must be added here to be served this way.
-const ZONES = new Set(['6147212', '6147214', '6147218', '6147220']);
+const ZONES = new Set(['6147212', '6147214', '6147218', '6147220', '6158002']);
 
 interface Zone {
   data?: { image?: string, url?: string };
