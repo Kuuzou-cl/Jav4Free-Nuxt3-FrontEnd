@@ -10,9 +10,7 @@
         </div>
 
         <UiInput v-model="form.title" label="Title" maxlength="500" autocomplete="off" />
-        <div class="jav-edit__date">
-            <UiInput v-model="form.release_date" label="Release date" type="date" min="1000-01-01" max="9999-12-31" />
-        </div>
+        <AdminDateField v-model="form.release_date" label="Release date" />
         <AdminPicker v-model="form.idols" label="Idols" placeholder="Add an idol" :options="jav.options.idols" />
         <AdminPicker v-model="form.categories" label="Categories" placeholder="Add a category" :options="jav.options.categories" />
 
@@ -59,11 +57,6 @@ const notes = computed(() => [
 </script>
 
 <style scoped lang="scss">
-.jav-edit__date :deep(input) {
-    max-width: 200px;
-    color-scheme: dark;
-}
-
 .jav-edit__notes {
     display: flex;
     gap: var(--space-3);
