@@ -18,6 +18,7 @@
             </li>
         </ul>
         <AdminPublish :javs="summary.javs" @published="summary = $event" />
+        <AdminReview :javs="summary.javs" @reviewed="summary = $event" />
     </div>
 </template>
 
