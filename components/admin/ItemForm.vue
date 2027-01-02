@@ -1,9 +1,10 @@
 <template>
     <div class="page">
         <NuxtLink :to="item.back.value" class="item-form__back"><ArrowLeft :size="16" /> {{ label }}</NuxtLink>
-        <UiSectionHeader :level="1" :title="title">
-            <template v-if="site" #actions>
-                <UiButton :to="site" size="sm">
+        <UiSectionHeader class="item-form__header" :level="1" :title="title">
+            <template v-if="site || $slots.actions" #actions>
+                <slot name="actions" />
+                <UiButton v-if="site" :to="site" size="sm">
                     <template #icon="{ size }"><ExternalLink :size="size" /></template>
                     View on site
                 </UiButton>
@@ -28,7 +29,7 @@
 <script setup>
 import { ArrowLeft, ExternalLink } from '@lucide/vue';
 
-// Page to edit one item of the admin area: the fields go in the default slot.
+// Page to edit one item of the admin area: the fields go in the default slot, and other buttons in `actions`.
 const props = defineProps({
     item: { type: Object, required: true },    // what useAdminItem returns
     label: { type: String, required: true },   // of the list to go back to
@@ -53,6 +54,17 @@ const result = computed(() => {
 
     &:hover {
         color: var(--color-text);
+    }
+}
+
+// On a phone the buttons go below the title when they do not fit beside it.
+.item-form__header {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+
+    :deep(.ui-section-header__actions) {
+        flex-shrink: 1;
+        flex-wrap: wrap;
     }
 }
 

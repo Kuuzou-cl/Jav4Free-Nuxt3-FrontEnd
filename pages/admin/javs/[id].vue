@@ -1,5 +1,6 @@
 <template>
     <AdminItemForm :item="item" label="JAVs" :title="jav.code" :site="jav.hide ? '' : javPath(jav.code)">
+        <template #actions><AdminReviewed :id="jav.id" :reviewed="Boolean(jav.reviewed)" @change="jav = { ...jav, reviewed: $event }" /></template>
         <template #media><MediaThumb :src="jav.poster ?? ''" :label="jav.code" eager /></template>
 
         <div v-if="notes.length" class="jav-edit__notes">
